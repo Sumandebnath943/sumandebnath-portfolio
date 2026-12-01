@@ -80,6 +80,14 @@ const commands: Command[] = [
     icon: "🌙",
   },
   {
+    id: "finn",
+    command: "/finn",
+    label: "Finn — AI Calling Agent",
+    description: "Brief Finn by voice, then follow a real phone call from mission plan to recap",
+    href: "/agents/finn",
+    icon: "🦊",
+  },
+  {
     id: "forget-anything",
     command: "/forget",
     label: "Forget Anything?",

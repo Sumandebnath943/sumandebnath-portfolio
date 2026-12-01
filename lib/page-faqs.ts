@@ -148,6 +148,25 @@ export const PAGE_FAQS: Record<string, PageFaq[]> = {
     },
   ],
 
+  "/agents/finn": [
+    {
+      q: "What is Finn, the personal AI calling agent?",
+      a: "Finn is a voice-first web app by Suman Debnath that makes outbound calls to approved Indian phone numbers. The owner speaks or types a request, reviews the call plan, and can schedule the call in India Standard Time. Finn returns key answers, a transcript and the call cost.",
+    },
+    {
+      q: "Can Finn make phone calls in Hindi and Hinglish?",
+      a: "Finn can make calls in English, Hindi and Hinglish and switch languages during the conversation. Finn introduces himself as an AI assistant and can pause when the recipient interrupts.",
+    },
+    {
+      q: "When does Finn need approval to make a call?",
+      a: "Finn’s default Controlled setting can auto-approve low-risk information gathering with allowlisted contacts within spending limits. Bookings, payments and commitments require explicit approval, and a new contact must be added and allowlisted before Finn can dial it. The Supervised setting requires manual approval for every call.",
+    },
+    {
+      q: "What can visitors try in the Finn demo?",
+      a: "Finn’s public Showcase Mode lets visitors explore sample contacts, call plans and results. Live phone calls and changes to real contacts or missions are available to the owner after unlocking the app.",
+    },
+  ],
+
   // ── Applied systems ──────────────────────────────────────────────────────
   // The first three were previously hand-rolled as FAQPage JSON-LD inside
   // app/banking/rm-copilot/page.tsx with **no visible counterpart anywhere on

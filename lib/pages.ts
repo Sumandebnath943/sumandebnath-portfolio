@@ -119,6 +119,14 @@ export const PAGES: PageEntry[] = [
     accent: "#FF6F3C",
     dossier: true,
   },
+  {
+    href: "/agents/finn",
+    label: "Finn",
+    blurb: "Suman Debnath’s personal AI calling agent for outbound calls to approved Indian numbers in English, Hindi and Hinglish, with editable call plans, transcripts and recaps",
+    group: "agents",
+    accent: "#FF8BAC",
+    dossier: true,
+  },
 
   // ── Models ───────────────────────────────────────────────────────────────
   {
@@ -384,6 +392,7 @@ const RELATED: Record<string, string[]> = {
   "/agents/pentashell": ["/slms/pentacmd", "/agents/pact-agent", "/llms/qdex-1.5b"],
   "/agents/migi": ["/apps/migi-app", "/agents/pact-agent", "/banking/rm-copilot"],
   "/agents/milo": ["/agents/migi", "/agents/pact-agent", "/apps/migi-app"],
+  "/agents/finn": ["/agents/milo", "/agents/migi", "/agents/pact-agent"],
 
   "/slms/pentacmd": ["/agents/pentashell", "/llms/qdex-1.5b", "/notebook"],
   "/llms/qdex-1.5b": ["/slms/pentacmd", "/agents/pentashell", "/projects"],

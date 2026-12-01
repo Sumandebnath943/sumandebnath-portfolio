@@ -70,6 +70,7 @@ const navLinks: NavLink[] = [
           { label: "Pentashell", href: "/agents/pentashell", color: "#2FE2F0" },
           { label: "Migi — Personal Suite of AI Agents", href: "/agents/migi", color: "#C6F24E" },
           { label: "Milo — Voice-First Agent Maker", href: "/agents/milo", color: "#FF6F3C" },
+          { label: "Finn — AI Calling Agent", href: "/agents/finn", color: "#FF8BAC" },
         ],
       },
       {
