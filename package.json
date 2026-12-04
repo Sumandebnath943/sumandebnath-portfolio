@@ -3,8 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "tsx scripts/build-portfolio-index.mts --prepare && next build && tsx scripts/build-portfolio-index.mts && tsx scripts/portfolio-chat-check.mts",
+    "dev": "node scripts/build-static-images.mjs && next dev",
+    "build": "node scripts/build-static-images.mjs && tsx scripts/build-portfolio-index.mts --prepare && next build && node scripts/verify-static-images.mjs && tsx scripts/build-portfolio-index.mts && tsx scripts/portfolio-chat-check.mts",
+    "optimize:images": "node scripts/build-static-images.mjs",
+    "check:images": "node scripts/verify-static-images.mjs",
     "check:portfolio-chat": "tsx scripts/portfolio-chat-check.mts",
     "start": "next start",
     "lint": "eslint"

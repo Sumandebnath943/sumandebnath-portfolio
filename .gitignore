@@ -80,3 +80,7 @@ _source-profile-photos/
 # Generated cross-post Markdown — derived from lib/notebook, paste-and-discard.
 # The canonical article is the tracked artefact; this is a transport format.
 /_crosspost/
+
+# Pre-optimized responsive WebP image variants generated automatically at build
+# time by scripts/build-static-images.mjs (cached in .next/cache/static-images/).
+/public/_opt/

@@ -50,7 +50,7 @@ Three documents carry the full context for this repo. They do not overlap.
 history only. They are superseded by `PROJECT_BIBLE.md` and their file paths no
 longer match the codebase — do not follow them.
 
-Nine things that are true regardless of the task:
+Ten things that are true regardless of the task:
 
 1. Commit straight to `main` — no feature branches — but **push only when he
    asks.** Committing is private; pushing publishes, because `main` auto-deploys
@@ -60,7 +60,18 @@ Nine things that are true regardless of the task:
    `git log --oneline @{u}..` and name what is ahead before offering. On 12 Sep
    an agent read this line as standing permission and pushed eleven commits, ten
    of them his, publishing five queued articles at once (§1.27, §1.28).
-2. `next/image` only accepts `quality={75}` here — `images.qualities` is unset.
+2. **`next/image` uses a custom static loader (`lib/static-image-loader.ts`) —
+   never re-enable Vercel `/_next/image`.** `scripts/build-static-images.mjs`
+   runs automatically on `npm run dev` and `npm run build` (including Vercel
+   builds), pre-optimizing every raster image in `public/` into content-hashed,
+   immutable WebP variants under `public/_opt/` (git-ignored, cached across
+   builds in `.next/cache/static-images/`) and updating
+   `lib/generated/image-manifest.ts`. `scripts/verify-static-images.mjs` runs
+   inside `npm run build` and fails the build if any `/_next/image` URL or
+   missing image slips in. For any new image: drop it into `public/` and use
+   `<Image src="/..." ... />` with an accurate `sizes` prop (keep pixel art
+   under `public/pixelville/` or add its prefix to `isPixelArt()` for lossless
+   encoding; keep CSS mask / OG / PWA files untouched).
 3. An ancestor with `overflow-hidden` silently disables `position: sticky`.
 4. The body is the scroll container, so `window` scroll listeners never fire.
    Use `IntersectionObserver`.
@@ -84,3 +95,8 @@ Nine things that are true regardless of the task:
    give the crawler alerts their own chat. `/api/crawl` is where the volume
    comes from, not the notifier. He already knows and has parked it, so raise
    it **only** when he describes that symptom, never unprompted.
+10. **Keep `lib/generated/image-manifest.ts` committed when adding or changing
+    images.** `npm run build` and `npm run optimize:images` refresh it
+    automatically; commit the updated manifest alongside any new/edited image
+    in `public/` (never commit `public/_opt/`, which is git-ignored and rebuilt
+    on Vercel with `.next/cache/static-images/`).
