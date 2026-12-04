@@ -86,6 +86,7 @@ export default function CiteDossier() {
                   src="/tools/cite_v2.png" 
                   alt="CITE — tactical career intelligence engine by Suman Debnath, with market surveillance, entity extraction, and knowledge graphs"
                   fill 
+                  sizes="(max-width: 768px) 100vw, 1050px"
                   className="object-contain drop-shadow-[0_0_30px_rgba(123,97,255,0.3)] scale-100 md:scale-[1.5]"
                   onError={() => setLogoError(true)}
                 />

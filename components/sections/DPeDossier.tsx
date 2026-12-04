@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { m, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import DossierMeta from "./DossierMeta";
@@ -17,7 +17,6 @@ const capabilities = [
 
 export default function DPeDossier() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [logoError, setLogoError] = useState(false);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"],
@@ -79,21 +78,9 @@ export default function DPeDossier() {
             {/* Logo Atmospheric Glow */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-[radial-gradient(ellipse_at_center,rgba(123,97,255,0.2)_0%,transparent_70%)] blur-[60px] opacity-60 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none" />
             
-            {!logoError ? (
-              <div className="relative w-full max-w-[480px] md:max-w-[700px] h-48 md:h-64 mb-8 z-10 mix-blend-screen">
-                <Image 
-                  src="/tools/D-PE.ai_v2.png" 
-                  alt="D-PE.ai — God-Tier Prompt Engineering by Suman Debnath, with market surveillance, entity extraction, and knowledge graphs"
-                  fill 
-                  className="object-contain drop-shadow-[0_0_30px_rgba(123,97,255,0.3)] scale-100 md:scale-[1.5]"
-                  onError={() => setLogoError(true)}
-                />
-              </div>
-            ) : (
-              <h2 className="font-serif italic text-4xl sm:text-6xl md:text-8xl lg:text-9xl text-white tracking-tight mb-8 drop-shadow-[0_0_30px_rgba(123,97,255,0.2)] z-10 relative">
-                D-PE.ai
-              </h2>
-            )}
+            <h2 className="font-serif italic text-4xl sm:text-6xl md:text-8xl lg:text-9xl text-white tracking-tight mb-8 drop-shadow-[0_0_30px_rgba(123,97,255,0.2)] z-10 relative">
+              D-PE.ai
+            </h2>
           </div>
           <p className="font-manrope text-lg md:text-xl text-[#86868B] max-w-2xl mx-auto leading-relaxed">
             A premium, developer-focused workspace that transforms raw ideas into structured, robust AI prompts.

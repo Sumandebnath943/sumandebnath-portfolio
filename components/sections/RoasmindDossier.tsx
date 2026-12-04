@@ -71,6 +71,7 @@ export default function RoasmindDossier() {
                   src="/tools/roasmind.png" 
                   alt="ROASmind — next-generation AI-native operating system by Suman Debnath, 200,000+ lines of orchestrated architecture currently in stealth"
                   fill 
+                  sizes="(max-width: 768px) 320px, 480px"
                   className="object-contain drop-shadow-[0_0_40px_rgba(244,163,0,0.2)]"
                   onError={() => setLogoError(true)}
                 />

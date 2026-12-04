@@ -16,8 +16,17 @@ const nextConfig: NextConfig = {
   images: {
     // Allow local /public images and add external domains here when needed
     remotePatterns: [],
-    // Optimized for Vercel deployment
-    formats: ["image/avif", "image/webp"],
+    // Single modern format cuts transformation & cache-write cardinality in half
+    // (AVIF also encodes ~50% slower on misses).
+    formats: ["image/webp"],
+    // /public string paths default to 4h (14400s) in Next.js 16, causing
+    // repeated re-transformations up to ~180x/month per variant. 31 days fits
+    // static portfolio assets; use a new filename (e.g. -v2) if replacing one.
+    minimumCacheTTL: 2678400, // 31 days
+    // Trim redundant breakpoints and drop 2048/3840 (no layout slot needs >1920px,
+    // and dropping them eliminates w=3840 fallback/bot transformations).
+    deviceSizes: [640, 828, 1080, 1200, 1920],
+    imageSizes: [64, 128, 256, 384],
   },
   // ── Immutable static assets ────────────────────────────────────────────
   // /public is served `Cache-Control: public, max-age=0`, so every repeat visit

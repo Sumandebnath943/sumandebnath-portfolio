@@ -388,7 +388,7 @@ export function CoverflowGallery() {
               {isCenter ? (
                 <PhoneFrame className="w-[190px] sm:w-[212px]">
                   {SCREENS.map((ss, k) => (
-                    <Image key={ss.src} src={ss.src} alt={`${ss.title} screen`} fill sizes="212px" className="object-cover object-top transition-opacity duration-500" style={{ opacity: k === idx ? 1 : 0 }} priority={k === 0} />
+                    <Image key={ss.src} src={ss.src} alt={`${ss.title} screen`} fill sizes="212px" className="object-cover object-top transition-opacity duration-500" style={{ opacity: k === idx ? 1 : 0 }} />
                   ))}
                 </PhoneFrame>
               ) : (
@@ -463,7 +463,7 @@ export function SpotlightDeck() {
               <button key={p.src} aria-label={isCenter ? `Open ${p.title}` : `Show ${p.title}`} onClick={() => (isCenter ? setOpen(i) : setIdx(i))}
                 className="absolute w-[300px] lg:w-[330px] rounded-[20px] overflow-hidden border focus:outline-none"
                 style={{ ...style, aspectRatio: `${p.w} / ${p.h}`, borderColor: isCenter ? "rgba(212,175,55,0.45)" : "rgba(255,255,255,0.1)", boxShadow: isCenter ? "0 50px 120px -30px rgba(0,0,0,0.85), 0 0 0 1px rgba(212,175,55,0.2)" : "0 30px 70px -30px rgba(0,0,0,0.8)" }}>
-                <Image src={p.src} alt={p.title} fill sizes="330px" className="object-cover object-top" priority={i === CENTER_START} />
+                <Image src={p.src} alt={p.title} fill sizes="330px" className="object-cover object-top" />
                 {isCenter && <div className="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-[20px] pointer-events-none" />}
               </button>
             );

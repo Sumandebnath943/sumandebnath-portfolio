@@ -710,7 +710,7 @@ export default function PactAgentPage() {
                 <div className="relative rounded-[2rem] border border-[#CF5C36]/25 bg-gradient-to-b from-[#140e0b] to-[#0c0908] overflow-hidden">
                   {/* faint neon backdrop */}
                   <div aria-hidden className="absolute inset-0 opacity-[0.12]">
-                    <Image src="/pact-images/pact-neon.png" alt="" fill className="object-cover object-center mix-blend-screen" />
+                    <Image src="/pact-images/pact-neon.png" alt="" fill sizes="(max-width: 768px) 100vw, 1100px" className="object-cover object-center mix-blend-screen" />
                   </div>
                   <div aria-hidden className="absolute -top-1/3 left-1/2 -translate-x-1/2 w-[80%] h-[80%] rounded-full blur-[100px] bg-[radial-gradient(ellipse_at_center,rgba(255,85,0,0.18),transparent_65%)]" style={{ animation: "pact-drift 16s ease-in-out infinite" }} />
                   <div className="relative grid md:grid-cols-[1fr_auto] gap-10 items-center p-8 sm:p-12 [&>*]:min-w-0">

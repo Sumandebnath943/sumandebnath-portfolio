@@ -79,6 +79,7 @@ export default function GeekCollectiblesDossier() {
                   src="/tools/geekcollectibles_v2.png" 
                   alt="Geek Collectibles — high-ticket collector commerce ecosystem by Suman Debnath, sourcing authentic hobby culture directly from Japan"
                   fill 
+                  sizes="(max-width: 768px) 350px, 500px"
                   className="object-contain drop-shadow-[0_0_30px_rgba(255,0,51,0.3)]"
                   onError={() => setLogoError(true)}
                 />

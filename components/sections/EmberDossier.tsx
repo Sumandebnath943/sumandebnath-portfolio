@@ -74,6 +74,7 @@ export default function EmberDossier() {
                   src="/tools/ember.png" 
                   alt="EMBER — audio journaling and burnout recovery companion by Suman Debnath, built around cognitive relief and quiet warmth"
                   fill 
+                  sizes="(max-width: 768px) 100vw, 1050px"
                   className="object-contain drop-shadow-[0_10px_40px_rgba(232,106,51,0.25)] scale-100 md:scale-[1.5]"
                   onError={() => setLogoError(true)}
                 />

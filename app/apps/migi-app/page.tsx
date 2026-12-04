@@ -900,7 +900,7 @@ export default function MigiAppPage() {
           <div className="relative z-10 mx-auto max-w-4xl text-center">
             <Reveal>
               <div className="relative mx-auto mb-8 flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl border border-[#C6F24E]/25 bg-[#0E1310] p-4 shadow-[0_0_60px_rgba(198,242,78,0.18)]">
-                <Image src="/migi-app/images/migi-app-icon.png" alt="MIGI app icon" fill className="object-cover" />
+                <Image src="/migi-app/images/migi-app-icon.png" alt="MIGI app icon" fill sizes="96px" className="object-cover" />
               </div>
             </Reveal>
 

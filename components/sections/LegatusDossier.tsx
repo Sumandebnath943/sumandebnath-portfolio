@@ -82,6 +82,7 @@ export default function LegatusDossier() {
                   src="/tools/legatus.png" 
                   alt="LEGATUS — immutable digital inheritance vault by Suman Debnath, securing end-of-life digital assets with AES-256 and RSA-2048 encryption"
                   fill 
+                  sizes="(max-width: 768px) 100vw, 1050px"
                   className="object-contain drop-shadow-[0_10px_30px_rgba(197,160,89,0.3)] scale-100 md:scale-[1.5]"
                   onError={() => setLogoError(true)}
                 />

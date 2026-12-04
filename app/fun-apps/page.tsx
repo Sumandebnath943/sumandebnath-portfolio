@@ -89,6 +89,7 @@ export default function FunAppsPage() {
                   src="/soul-canvas.png"
                   alt="Soul Canvas Art"
                   fill
+                  sizes="(max-width: 768px) 100vw, 760px"
                   className="object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-[1.03]"
                 />
               </BentoCard>
@@ -178,6 +179,7 @@ export default function FunAppsPage() {
                   src="/soul-canvas-dark.jpg"
                   alt="Soul Canvas Dark Edition"
                   fill
+                  sizes="(max-width: 768px) 100vw, 384px"
                   className="object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-[1.05]"
                 />
               </BentoCard>
@@ -205,6 +207,7 @@ export default function FunAppsPage() {
                   src="/shraddha-portfolio/museum-hero.png"
                   alt="The Design Museum — particle constellation transitioning into a walkable marble gallery"
                   fill
+                  sizes="(max-width: 768px) 100vw, 1152px"
                   className="object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-[1.03]"
                 />
               </BentoCard>
@@ -393,6 +396,7 @@ export default function FunAppsPage() {
                   src="/shraddha-portfolio/museum-constellation.png"
                   alt="Particle constellation forming Shraddha Sonel's face among her art forms"
                   fill
+                  sizes="(max-width: 768px) 100vw, 384px"
                   className="object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-[1.05]"
                 />
               </BentoCard>
@@ -403,6 +407,7 @@ export default function FunAppsPage() {
                   src="/shraddha-portfolio/museum-gallery.png"
                   alt="The walkable marble gallery hall with the AI guide avatar"
                   fill
+                  sizes="(max-width: 768px) 100vw, 760px"
                   className="object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-[1.03]"
                 />
               </BentoCard>
