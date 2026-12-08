@@ -248,7 +248,7 @@ export default function FunAppsPage() {
               {/* BLOCK 3: Interactive Launch Button */}
               <BentoCard className="bg-[#1a1a1a] rounded-[2.5rem] p-8 md:p-10 flex flex-col shadow-xl hover:bg-black transition-all duration-500 group relative overflow-hidden aspect-square md:aspect-auto">
                 <a
-                  href="https://shraddhasonel.houseofnamus.com/"
+                  href="https://designmuseum.houseofnamus.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="absolute inset-0 z-10"

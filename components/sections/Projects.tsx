@@ -297,7 +297,7 @@ const projects: ProjectData[] = [
     capabilities: ["Walkable 3D Gallery", "AI Docent (Voice)", "150k-Particle Constellation"],
     tools: ["React Three Fiber", "Three.js", "Groq"],
     status: "Live",
-    links: [{ label: "Enter Museum", href: "https://shraddhasonel.houseofnamus.com/", variant: "primary" }],
+    links: [{ label: "Enter Museum", href: "https://designmuseum.houseofnamus.com/", variant: "primary" }],
     screenshots: [],
     dossierHref: "/fun-apps",
     coverImage: "/shraddha-portfolio/museum-hero.png",
