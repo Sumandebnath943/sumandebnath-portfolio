@@ -1877,6 +1877,16 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
       1280
     ]
   },
+  "/notebook/humanising-ai-writing-and-graphic-design.webp": {
+    "id": "feae326706",
+    "w": [
+      256,
+      480,
+      828,
+      1200,
+      1280
+    ]
+  },
   "/notebook/is-ai-generated-code-safe-for-production.webp": {
     "id": "572b226ce1",
     "w": [
