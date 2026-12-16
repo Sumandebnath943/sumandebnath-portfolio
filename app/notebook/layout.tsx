@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
 
-/** The cover treatment is shared by all notebook routes. It only changes
- * pixels with more blue than green, leaving paper, skin and warm ink alone.
- * Keep original files, alt text and social previews intact. */
+/** One color pass for notebook covers. Keep source files and social cards intact. */
 export default function NotebookLayout({ children }: { children: ReactNode }) {
   return (
     <div className="nb-site">
@@ -10,17 +8,9 @@ export default function NotebookLayout({ children }: { children: ReactNode }) {
         <defs>
           <filter id="nb-amber" colorInterpolationFilters="sRGB" x="0" y="0" width="100%" height="100%">
             <feColorMatrix
-              in="SourceGraphic"
-              values="0 -.72 .72 0 0   0 -.39 .39 0 0   0 0 0 0 0   0 0 0 1 0"
-              result="heat"
+              type="matrix"
+              values=".98 -.25 .27 0 0   .02 .83 .15 0 0   -.38 1.33 .05 0 -.03   0 0 0 1 0"
             />
-            <feComposite in="SourceGraphic" in2="heat" operator="arithmetic" k2="1" k3="1" result="lit" />
-            <feColorMatrix
-              in="SourceGraphic"
-              values="0 0 0 0 1   0 0 0 0 1   0 1 0 0 0   0 0 0 1 0"
-              result="limit"
-            />
-            <feBlend in="lit" in2="limit" mode="darken" />
           </filter>
         </defs>
       </svg>

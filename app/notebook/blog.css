@@ -184,8 +184,6 @@
 
 @media (max-width: 45rem) {
   .nb-side {
-    position: static;
-
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
     gap: 2rem;
@@ -218,7 +216,7 @@
   width: 100%;
 
   padding: 0.5rem 0.6rem;
-  margin-left: -0.6rem;
+  margin-left: 0;
   border: 0;
   border-radius: 0.45rem;
   background: transparent;
@@ -530,7 +528,7 @@
   font: 700 clamp(2.15rem, 5.4vw, 3.6rem)/1.06 var(--font-manrope), sans-serif;
   letter-spacing: -.035em;
 }
-.nb-mast-grid .nb-standfirst { grid-column: 2; grid-row: 2 / 4; margin: 0; text-wrap: pretty; }
+.nb-mast-grid .nb-standfirst { grid-column: 2; grid-row: 2 / 4; margin: 0; }
 .nb-mast-grid .nb-eyebrow { display: flex; align-items: center; gap: .75rem; color: var(--nb-clay); }
 .nb-mast-grid .nb-eyebrow::before { content: ""; width: 1.5rem; height: 1px; background: currentColor; }
 .nb-home .nb-mast-grid { grid-template-columns: 55% 41%; column-gap: 4%; }
@@ -586,8 +584,8 @@
   font-size: clamp(.9375rem,1.52vw,1rem);
   line-height: 1.7;
   color: var(--nb-ink-soft);
-  text-wrap: pretty;
 }
+
 .nb-lead-cta {
   display: inline-flex;
   align-items: center;
@@ -781,3 +779,54 @@
   .nb-strip-list { justify-content: start; }
   .nb-tilezone .nb-hl { grid-row: auto; }
 }
+
+/* Keep the lead and picks in the initial layout. The later sections
+   retain their links and reserved space until they approach the viewport. */
+@media screen {
+  @supports (contain-intrinsic-block-size: auto 1lh) {
+    .nb-home ~ .nb-dark > .nb-band,
+    .nb-home ~ .nb-dark + .nb-wide {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 62rem;
+      overflow-clip-margin: 6px;
+    }
+    .nb-home + .nb-wide + .nb-dark > .nb-band {
+      contain-intrinsic-block-size: auto 122rem;
+    }
+    .nb :is(.nb-tilezone, .nb-sections, .nb-cardrow, .nb-zone > .nb-rows, .nb-hl--latest) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 34rem;
+      overflow-clip-margin: 6px;
+    }
+    @media (max-width: 35rem) {
+      .nb-home ~ .nb-dark > .nb-band, .nb-home ~ .nb-dark + .nb-wide {
+        contain-intrinsic-block-size: auto 130rem;
+      }
+      .nb-home + .nb-wide + .nb-dark > .nb-band {
+        contain-intrinsic-block-size: auto 284rem;
+      }
+      .nb :is(.nb-tilezone, .nb-sections, .nb-cardrow, .nb-zone > .nb-rows) {
+        contain-intrinsic-block-size: auto 96rem;
+      }
+      .nb .nb-hl--latest { contain-intrinsic-block-size: auto 60rem; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .nb :is(.nb-category .nb-card + .nb-card .nb-card-cover, .nb-tile-cover,
+      .nb-hl--picks .nb-hl-list, .nb-hl--latest li:first-child .nb-hl-cover, .nb-cardrow) {
+      animation: nb-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry-crossing 0px entry-crossing 150px;
+    }
+    .nb :is(.nb-zone-head, .nb-hl--picks .nb-hl-head, .nb-hl--latest .nb-hl-head)::after {
+      animation: nb-rule linear both;
+      animation-timeline: view();
+      animation-range: entry-crossing 0px entry-crossing 300px;
+    }
+  }
+}
+@keyframes nb-arrive { from { transform: translateY(16px) scale(.985); } to { transform: none; } }
+@keyframes nb-rule { from { transform: scaleX(.12); } to { transform: none; } }

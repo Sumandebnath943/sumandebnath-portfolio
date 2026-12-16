@@ -77,10 +77,10 @@ export default function PostCover({
           alt={coverAlt ?? ""}
           fill
           sizes={sizes}
-          className="object-cover"
+          className="nb-picture object-cover"
           quality={75}
           priority={priority}
-          fetchPriority={priority ? "high" : "low"}
+          fetchPriority={priority ? undefined : "low"}
         />
       </div>
     );

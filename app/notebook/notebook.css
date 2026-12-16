@@ -59,6 +59,7 @@
 }
 
 .nb-wide {
+  contain: layout style;
   width: min(100% - 3rem - var(--nb-edge), 72rem);
   margin-inline: auto;
   position: relative;
@@ -280,21 +281,7 @@
 
 /* ── Table of contents ──────────────────────────────────────────────────── */
 
-.nb-toc {
-  margin: 3rem 0;
-  padding: 1.25rem 1.5rem;
-  border: 1px solid var(--nb-rule);
-  border-radius: 0.75rem;
-}
-
-.nb-toc-label {
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.625rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--nb-ink-mute);
-  margin: 0 0 0.85rem;
-}
+.nb-toc-label { margin: 0 0 .85rem; }
 
 .nb-toc ol {
   margin: 0;
@@ -305,13 +292,11 @@
 
 .nb-toc li {
   counter-increment: toc;
-  margin: 0.4rem 0;
 }
 
 .nb-toc a {
   color: var(--nb-ink-soft);
   text-decoration: none;
-  font-size: 0.9375rem;
   transition: color 0.2s;
 }
 
@@ -765,124 +750,8 @@
   color: var(--nb-ink-soft);
 }
 
-/* ── Index page ─────────────────────────────────────────────────────────── */
-
-.nb-index-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.nb-entry {
-  border-top: 1px solid var(--nb-rule);
-}
-
-.nb-entry a {
-  display: block;
-  padding: 2.25rem 0;
-  text-decoration: none;
-  color: inherit;
-  transition: opacity 0.25s;
-}
-
-.nb-entry a:hover {
-  opacity: 0.7;
-}
-
-.nb-entry-meta {
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--nb-ink-mute);
-  margin: 0 0 0.85rem;
-}
-
-.nb-entry-title {
-  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  font-weight: 600;
-  color: var(--nb-ink);
-  margin: 0 0 0.75rem;
-  text-wrap: balance;
-}
-
-.nb-entry-answer {
-  font-size: 0.9375rem;
-  line-height: 1.75;
-  color: var(--nb-ink-soft);
-  margin: 0;
-  max-width: 42rem;
-}
-
-.nb-entry-more {
-  display: inline-block;
-  margin-top: 1rem;
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  color: var(--nb-clay);
-}
-
-/* ── Post footer nav ────────────────────────────────────────────────────── */
-
-.nb-postnav {
-  margin-top: 3.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--nb-rule);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
-  align-items: baseline;
-}
-
-.nb-postnav a {
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.8125rem;
-  color: var(--nb-ink-soft);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.nb-postnav a:hover {
-  color: var(--nb-ink);
-}
-
-/* ── Breadcrumbs ────────────────────────────────────────────────────────────
-   The BreadcrumbList JSON-LD existed on twelve pages with no visible trail
-   behind it. Structured data describing navigation the page does not actually
-   offer is a claim, not a feature. */
-.nb-crumbs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--nb-ink-mute);
-  margin-bottom: 1.5rem;
-  list-style: none;
-  padding: 0;
-}
-
-.nb-crumbs a {
-  color: var(--nb-ink-mute);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.nb-crumbs a:hover {
-  color: var(--nb-ink);
-}
-
-.nb-crumbs li[aria-current="page"] {
-  color: var(--nb-ink-soft);
-}
-
 .nb-mast--post {
+  contain: layout style;
   padding-bottom: 0;
 }
 
@@ -936,7 +805,7 @@
    that is a no-op rather than a crop. Nothing here fixes up a derivative after
    the fact or hides transparent padding, which is what PAGE_OPTIMIZATION §4.2
    forbids. */
-.nb-cover { aspect-ratio: 3 / 2; border-radius: 0.32rem; }
+.nb-cover { content-visibility: auto; aspect-ratio: 3 / 2; border-radius: 0.32rem; }
 
 /* ── Two-column reading layout ──────────────────────────────────────────────
    The prose column is the measure and nothing here widens it. The rail beside
@@ -948,6 +817,7 @@
 
    Nothing here pins any more — see the note on `.nb-read-rail .nb-toc`. */
 .nb-read {
+  contain: layout style;
   width: min(100% - 3rem - var(--nb-edge), var(--nb-band));
   margin-inline: auto;
   position: relative;
@@ -1092,11 +962,6 @@
 }
 
 .nb-rail-label {
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.625rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--nb-accent, var(--nb-ink-mute));
   margin: 0 0 0.9rem;
   padding-bottom: 0.6rem;
   border-bottom: 1px solid var(--nb-rule);
@@ -1276,8 +1141,8 @@
 
 .nb-compact-cat {
   font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.5625rem;
-  letter-spacing: 0.16em;
+  font-size: .6875rem;
+  letter-spacing: .075em;
   text-transform: uppercase;
   margin: 0 0 0.3rem;
 }
@@ -1400,16 +1265,12 @@
 }
 
 .nb-end-h {
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--nb-accent, var(--nb-ink-mute));
+  font: 700 1.625rem/1.15 var(--font-manrope), sans-serif;
+  letter-spacing: -.035em;
+  color: var(--nb-ink);
   margin: 0 0 1.25rem;
 }
 
-/* Three across the band. `auto-fit` with a 15rem floor drops it to two and
-   then one on the way down, so it never produces a 190px card. */
 .nb-end-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1438,17 +1299,14 @@
   color: var(--nb-cream);
 }
 
-/* Ink, and the last thing on the page before the site furniture. A dark band
-   closes the article — the alternative was a fourth pale box in a column that
-   already had several, which is the complaint this whole pass answers. */
+
 .nb-end-author {
   display: flex;
   gap: 1.5rem;
   align-items: flex-start;
   margin-top: 3rem;
-  padding: 1.75rem 2rem;
-  border-radius: 0.9rem;
-  background: var(--nb-void);
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--nb-rule);
 }
 
 .nb-end-photo {
@@ -1465,7 +1323,7 @@
   font-size: 0.625rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--nb-cream);
+  color: var(--nb-ink);
   opacity: 0.6;
   margin: 0 0 0.5rem;
 }
@@ -1474,14 +1332,14 @@
   font-family: var(--font-instrument), Georgia, serif;
   font-size: 1.4rem;
   font-weight: 400;
-  color: var(--nb-cream);
+  color: var(--nb-ink);
   margin: 0 0 0.5rem;
 }
 
 .nb-end-bio {
   font-size: 0.9375rem;
   line-height: 1.7;
-  color: rgba(237, 231, 218, 0.72);
+  color: var(--nb-ink-soft);
   margin: 0 0 1rem;
   max-width: 34rem;
 }
@@ -1495,26 +1353,15 @@
   font-size: 0.875rem;
 }
 
-.nb-end-links .sep {
-  color: rgba(237, 231, 218, 0.3);
-}
-
-/* `.nb-link` is written for paper and is unreadable on the ink block. */
-.nb-end-links .nb-link {
-  color: var(--nb-cream);
-  text-decoration-color: rgba(237, 231, 218, 0.4);
-}
-
-.nb-end-links .nb-link:hover {
-  color: #fff;
-  text-decoration-color: #fff;
-}
+.nb-end-links .sep { color: var(--nb-ink-soft); }
+.nb-end-links .nb-link { color: var(--nb-ink); }
+.nb-end-links .nb-link:hover { color: var(--nb-clay); }
 
 @media (max-width: 40rem) {
   .nb-end-author {
     flex-direction: column;
     gap: 1rem;
-    padding: 1.5rem;
+    padding: 1.5rem 0;
   }
 }
 
@@ -1534,7 +1381,7 @@
 }
 .nb-site ::selection { background: #ffc395; color: #1c100a; }
 .nb-site :focus-visible { outline: 2px solid #da5620; outline-offset: 3px; }
-.nb :is(.nb-cover, .nb-compact-cover, .nb-card-cover, .nb-row-cover, .nb-hl-cover, .nb-lead-cover, .nb-tile-cover) img {
+.nb-picture {
   filter: url(#nb-amber);
 }
 .nb-dark {
@@ -1608,11 +1455,6 @@
 .nb-body .nb-link { color: var(--nb-clay); }
 .nb-notes { max-width: var(--nb-measure); }
 .nb-notes .nb-faq:first-child { padding-top: 0; border: 0; }
-.nb-art .nb-end-author { padding-inline: 0; background: none; border-top: 1px solid var(--nb-rule); border-radius: 0; }
-.nb-end-author :is(.nb-end-kicker,.nb-end-name,.nb-end-links .nb-link) { color: var(--nb-ink); }
-.nb-end-author :is(.nb-end-bio,.nb-end-links .sep) { color: var(--nb-ink-soft); }
-.nb-end-author .nb-link:hover { color: var(--nb-clay); }
-.nb .nb-end-h { font: 700 1.625rem/1.15 var(--font-manrope), sans-serif; text-transform: none; letter-spacing: -.035em; color: var(--nb-ink); }
 :is(.nb-cardrow,.nb-end-grid) .nb-compact-link { display: flex; flex-direction: column-reverse; gap: 1rem; }
 :is(.nb-cardrow,.nb-end-grid) .nb-compact-cover { width: 100%; border: 0; }
 :is(.nb-cardrow,.nb-end-grid) .nb-compact-title {
@@ -1621,7 +1463,6 @@
   letter-spacing: -.02em;
   line-height: 1.4;
 }
-.nb-compact-cat { font-size: .6875rem; letter-spacing: .075em; }
 @media (max-width: 64rem) {
   .nb-post-head { display: block; }
   .nb-post-head .nb-dateline { flex-flow: row wrap; margin-top: 0; border-top: none; }
@@ -1644,24 +1485,28 @@
   content-visibility: auto;
 }
 
-/* No JavaScript or scroll handlers. Unsupported browsers render the final state. */
-@media (prefers-reduced-motion: no-preference) {
-  .nb :is(.nb-compact-cover,.nb-card-cover,.nb-lead-cover,.nb-hl-cover,.nb-tile-cover,.nb-row-cover) img {
-    transition: scale .55s cubic-bezier(.22,1,.36,1);
-  }
-  .nb a:hover > .relative img { scale: 1.025; }
-  @supports (animation-timeline: view()) {
-    .nb :is(.nb-category .nb-card:not(:first-child) .nb-card-cover, .nb-tile-cover, .nb-cardrow .nb-compact-cover, .nb-hl-cover) {
-      animation: nb-arrive linear both;
-      animation-timeline: view();
-      animation-range: entry-crossing 0px entry-crossing 150px;
+/* Allow the browser to skip offscreen blocks while keeping their text in
+   the document. Remember measured heights on revisits. Lay out the entire
+   column before following a fragment so a deep link lands precisely. */
+@media screen {
+  @supports (contain-intrinsic-block-size: auto 1lh) {
+    /* A paragraph wraps to roughly twice as many lines on a narrow phone
+       as it does in the full 38rem column. */
+    .nb-art:not(:has(:target)) :is(.nb-read-main > .nb-p, .nb-read-main > .nb-ul, .nb-read-main > .nb-ol, .nb-faq-item) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto clamp(6lh, 18lh - 57vw, 13lh);
     }
-    .nb :is(.nb-zone-head, .nb-hl-head)::after {
-      animation: nb-rule linear both;
-      animation-timeline: view();
-      animation-range: entry-crossing 0px entry-crossing 300px;
+    .nb-art:not(:has(:target)) :is(.nb-rail-mod, .nb-end) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 34rem;
     }
   }
 }
-@keyframes nb-arrive { from { transform: translateY(16px) scale(.985); } to { transform: none; } }
-@keyframes nb-rule { from { transform: scaleX(.12); } to { transform: none; } }
+
+/* No JavaScript or scroll handlers. Unsupported browsers render the final state. */
+@media (prefers-reduced-motion: no-preference) {
+  .nb a .nb-picture {
+    transition: scale .55s cubic-bezier(.22,1,.36,1);
+  }
+  .nb a:hover .nb-picture { scale: 1.025; }
+}
