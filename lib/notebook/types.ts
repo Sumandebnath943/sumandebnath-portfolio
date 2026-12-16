@@ -189,15 +189,15 @@ export type Category = (typeof CATEGORIES)[number];
 /** Accent per category — drives the generated cover art and the filter chips. */
 export const CATEGORY_ACCENT: Record<Category, string> = {
   "CSS & Layout": "#b4472a",
-  React: "#38408f",
+  React: "#265b6a",
   "Next.js": "#45505e",
-  Graphics: "#7a3358",
+  Graphics: "#813822",
   Practice: "#2c6047",
   // Same register as the five above — desaturated, dark enough to carry cream
   // text, and distinct from each other at the small size the filter chips use.
   Career: "#8a5a1f",
   "Marketing & AI": "#1f5f6b",
-  Method: "#5a3a7a",
+  Method: "#9b471e",
 };
 
 /**

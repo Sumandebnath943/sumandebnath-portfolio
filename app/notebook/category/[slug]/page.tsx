@@ -7,7 +7,7 @@ import Contact from "@/components/sections/Contact";
 import RelatedPages from "@/components/ui/RelatedPages";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import BannerArt from "@/components/ui/BannerArt";
-import PostCover from "@/components/notebook/PostCover";
+import PostCover, { HERO_SIZES } from "@/components/notebook/PostCover";
 import { SITE_URL } from "@/lib/projects";
 import {
   activeCategories,
@@ -143,7 +143,7 @@ export default async function CategoryArchivePage({
             form={CATEGORY_BANNER[category]}
             variant="paper"
           />
-          <div className="nb-wide">
+          <div className="nb-wide nb-mast-grid">
             <Breadcrumbs
               trail={[
                 { label: "Notebook", href: "/notebook" },
@@ -165,61 +165,65 @@ export default async function CategoryArchivePage({
           </div>
         </header>
 
-        <div className="nb-wide" style={{ paddingBlock: "3.5rem 5rem" }}>
-          <div className="nb-grid">
-            {posts.map((p) => (
-              <article key={p.slug} className="nb-card">
-                <Link href={postUrl(p.slug)} className="nb-card-link">
-                  <PostCover
-                    slug={p.slug}
-                    category={p.category}
-                    cover={p.cover}
-                    coverAlt={p.coverAlt}
-                    className="nb-card-cover"
-                  />
-                  <div className="nb-card-body">
-                    <p className="nb-card-meta">
-                      <time dateTime={p.published}>{formatPostDate(p.published)}</time>
-                      <span className="nb-card-sep">·</span>
-                      <span>{p.readingMinutes} min read</span>
-                    </p>
-                    <h2 className="nb-card-title">{p.title}</h2>
-                    <p className="nb-card-excerpt">{p.answer}</p>
-                    <ul className="nb-card-tags" aria-label="Tags">
-                      {p.tags.map((t) => (
-                        <li key={t}>{t}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </Link>
-              </article>
-            ))}
-          </div>
-
-          {/* Every archive links to every other one. Five categories is small
-              enough that a full cross-link costs nothing and means no archive is
-              ever a dead end. */}
-          <nav className="nb-catnav" aria-label="Other categories">
-            <p className="nb-section-label">Other categories</p>
-            <ul>
-              <li>
-                <Link href="/notebook">All articles</Link>
-              </li>
-              {others.map(({ category: c, count }) => (
-                <li key={c}>
-                  <Link href={`/notebook/category/${categorySlug(c)}`}>
-                    <span className="nb-side-dot" style={{ background: CATEGORY_ACCENT[c] }} />
-                    {c} <span className="nb-side-n">{count}</span>
+        <div className="nb-dark">
+          <div className="nb-wide nb-band">
+            <div className="nb-grid nb-category">
+              {posts.map((p, i) => (
+                <article key={p.slug} className="nb-card">
+                  <Link href={postUrl(p.slug)} className="nb-card-link">
+                    <PostCover
+                      slug={p.slug}
+                      category={p.category}
+                      cover={p.cover}
+                      coverAlt={p.coverAlt}
+                      priority={i === 0}
+                      sizes={i === 0 ? HERO_SIZES : undefined}
+                      className="nb-card-cover"
+                    />
+                    <div className="nb-card-body">
+                      <p className="nb-card-meta">
+                        <time dateTime={p.published}>{formatPostDate(p.published)}</time>
+                        <span className="nb-card-sep">·</span>
+                        <span>{p.readingMinutes} min read</span>
+                      </p>
+                      <h2 className="nb-card-title">{p.title}</h2>
+                      <p className="nb-card-excerpt">{p.answer}</p>
+                      <ul className="nb-card-tags" aria-label="Tags">
+                        {p.tags.map((t) => (
+                          <li key={t}>{t}</li>
+                        ))}
+                      </ul>
+                    </div>
                   </Link>
-                </li>
+                </article>
               ))}
-            </ul>
-          </nav>
+            </div>
+
+            {/* Every archive links to every other one. Five categories is small
+                enough that a full cross-link costs nothing and means no archive is
+                ever a dead end. */}
+            <nav className="nb-catnav" aria-label="Other categories">
+              <p className="nb-section-label">Other categories</p>
+              <ul>
+                <li>
+                  <Link href="/notebook">All articles</Link>
+                </li>
+                {others.map(({ category: c, count }) => (
+                  <li key={c}>
+                    <Link href={`/notebook/category/${categorySlug(c)}`}>
+                      <span className="nb-side-dot" style={{ background: CATEGORY_ACCENT[c] }} />
+                      {c} <span className="nb-side-n">{count}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </div>
       </main>
 
       <RelatedPages href="/notebook" variant="paper" surface="#ece5d8" />
-      <Contact variant="light" />
+      <Contact variant="dark" />
     </MotionProvider>
   );
 }

@@ -192,28 +192,13 @@ export default async function NotebookPostPage({
 
       <main className="nb">
         <ReadingProgress targetId="nb-article" />
-        {/* The category's accent, handed to the stylesheet as a variable so the
-            furniture on this page can be coloured by section rather than being
-            eight shades of paper. A Marketing & AI article reads teal, a Career
-            one amber — the same device the index already uses for its tinted
-            rails, applied to the page a reader actually sits in front of.
-
-            The prose itself stays on paper. Colour is for the boxes around the
-            reading, never the reading: the note at the top of this stylesheet
-            argues that at length and it is still right. */}
         <article
           id="nb-article"
           className="nb-art"
           style={{ ["--nb-accent" as string]: CATEGORY_ACCENT[post.category] }}
         >
-          <header className="nb-mast nb-mast--post">
-            {/* `.nb-shell` is the article band; `.nb-post-head` holds the copy
-                to the reading measure inside it. Two elements rather than one
-                because the lede image below fills the band and the words must
-                not — and because both need to start on the same left edge,
-                which is what the old single centred box could not do. */}
-            <div className="nb-shell">
-              <div className="nb-post-head">
+          <header className="nb-mast nb-mast--post sd-banner-host">
+            <div className="nb-shell nb-post-head">
               <Breadcrumbs
                 trail={[
                   { label: "Notebook", href: "/notebook" },
@@ -251,103 +236,96 @@ export default async function NotebookPostPage({
                   </>
                 ) : null}
                 <span className="sep">·</span>
-                <span>{post.category}</span>
+                <span className="nb-byline-category">{post.category}</span>
                 <span className="sep">·</span>
                 <span>{post.readingMinutes} min read</span>
                 <span className="sep">·</span>
-                <span>Suman Debnath</span>
-              </div>
+                <span className="nb-byline">
+                  <Image src="/profile/portrait.webp" alt="Suman Debnath" width={48} height={48} />
+                  Suman Debnath
+                </span>
               </div>
             </div>
           </header>
 
-          {/* The lede, between the masthead and the body.
-
-              It now fills the article band instead of the reading measure, so
-              it shares the prose's left edge and runs out under the rail. The
-              ratio is 3:2, matching the artwork, so nothing is cropped — see
-              `.nb-cover` for what it was before and why that was wrong.
-
-              `sizes` describes the band, not the viewport: above 64rem the box
-              is always 936px, because the band caps at 58.5rem well before
-              `100vw - 3rem` does. Getting this wrong is the failure
-              PAGE_OPTIMIZATION §4.2b records twice — a hint written for one
-              slot, reused in a wider one, and next/image quietly serving a
-              variant the browser then upscales. */}
+          {/* Full 3:2 cover across the article and rail, capped at the measure on tablets. */}
           {post.cover ? (
-            <div className="nb-shell">
-              <PostCover
-                slug={post.slug}
-                category={post.category}
-                cover={post.cover}
-                coverAlt={post.coverAlt}
-                priority
-                sizes="(max-width: 64rem) calc(100vw - 3rem), 936px"
-                className="nb-cover"
-              />
+            <div className="nb-cover-band">
+              <div className="nb-shell">
+                <PostCover
+                  slug={post.slug}
+                  category={post.category}
+                  cover={post.cover}
+                  coverAlt={post.coverAlt}
+                  priority
+                  sizes="(max-width: 42rem) calc(100vw - 4rem), (max-width: 64rem) 608px, 936px"
+                  className="nb-cover"
+                />
+              </div>
             </div>
           ) : null}
 
-          {/* Two columns above 76rem: the prose keeps its 44rem measure and the
-              contents list moves into a rail that sticks. Below that it
-              collapses to one column and the list returns to the flow. */}
-          <div className="nb-read">
-            <div className="nb-read-main nb-body">
-            {post.facts?.length ? (
-              <div className="nb-facts">
-                <dl>
-                  {post.facts.map((f) => (
-                    <div key={f.label} style={{ display: "contents" }}>
-                      <dt>{f.label}</dt>
-                      <dd>{f.value}</dd>
+          <div className="nb-dark nb-reading">
+            <div className="nb-read">
+              <div className="nb-read-main nb-body">
+                {post.facts?.length ? (
+                  <div className="nb-facts">
+                    <dl>
+                      {post.facts.map((f) => (
+                        <div key={f.label} style={{ display: "contents" }}>
+                          <dt>{f.label}</dt>
+                          <dd>{f.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ) : null}
+
+                <PostBody blocks={post.blocks} />
+              </div>
+
+              {/* Five modules now, not one, so the rail is no longer conditional
+                  on the article having headings — `ArticleRail` decides which of
+                  its own sections have anything to show. */}
+              <ArticleRail
+                post={post}
+                headings={headings}
+                url={url}
+                related={related}
+                picks={picks}
+              />
+            </div>
+          </div>
+          <div className="nb-shell">
+            <div className="nb-notes">
+              {post.faqs?.length ? (
+                <section className="nb-faq" aria-labelledby="post-faq-heading">
+                  <h2 id="post-faq-heading">Questions this answers</h2>
+                  {post.faqs.map((f) => (
+                    <div key={f.q} className="nb-faq-item">
+                      <h3 className="nb-faq-q">{f.q}</h3>
+                      <p className="nb-faq-a">{f.a}</p>
                     </div>
                   ))}
-                </dl>
-              </div>
-            ) : null}
+                </section>
+              ) : null}
 
-            <PostBody blocks={post.blocks} />
-
-            {post.faqs?.length ? (
-              <section className="nb-faq" aria-labelledby="post-faq-heading">
-                <h2 id="post-faq-heading">Questions this answers</h2>
-                {post.faqs.map((f) => (
-                  <div key={f.q} className="nb-faq-item">
-                    <h3 className="nb-faq-q">{f.q}</h3>
-                    <p className="nb-faq-a">{f.a}</p>
-                  </div>
-                ))}
-              </section>
-            ) : null}
-
-            {seeAlso.length ? (
-              <section className="nb-faq" aria-labelledby="see-also-heading">
-                <h2 id="see-also-heading">See also</h2>
-                <ul className="nb-ul">
-                  {seeAlso.map((p) => (
-                    <li key={p.href}>
-                      <Link href={p.href} className="nb-link">
-                        {p.label}
-                      </Link>{" "}
-                      — {p.blurb}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
-
+              {seeAlso.length ? (
+                <section className="nb-faq" aria-labelledby="see-also-heading">
+                  <h2 id="see-also-heading">See also</h2>
+                  <ul className="nb-ul">
+                    {seeAlso.map((p) => (
+                      <li key={p.href}>
+                        <Link href={p.href} className="nb-link">
+                          {p.label}
+                        </Link>{" "}
+                        — {p.blurb}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
             </div>
-
-            {/* Five modules now, not one, so the rail is no longer conditional
-                on the article having headings — `ArticleRail` decides which of
-                its own sections have anything to show. */}
-            <ArticleRail
-              post={post}
-              headings={headings}
-              url={url}
-              related={related}
-              picks={picks}
-            />
           </div>
 
           {/* The foot of the article, outside `.nb-read` and across the whole
@@ -369,11 +347,9 @@ export default async function NotebookPostPage({
                   <ul className="nb-end-grid">
                     {more.map((p) => (
                       <li key={p.slug}>
-                        {/* Three across the band, so roughly 290px each below
-                            1024 and a single column under 34rem. */}
                         <CompactCard
                           post={toCardPost(p)}
-                          sizes="(max-width: 34rem) 88px, 96px"
+                          sizes="(max-width: 560px) calc(100vw - 48px), (max-width: 1024px) 31vw, 296px"
                         />
                       </li>
                     ))}
@@ -448,8 +424,8 @@ export default async function NotebookPostPage({
         </article>
       </main>
 
-      <RelatedPages href="/notebook" heading="Elsewhere on the site" variant="paper" />
-      <Contact variant="light" />
+      <RelatedPages href="/notebook" heading="Elsewhere on the site" variant="dark" />
+      <Contact variant="dark" />
     </MotionProvider>
   );
 }

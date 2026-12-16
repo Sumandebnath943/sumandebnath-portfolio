@@ -31,15 +31,11 @@ function hash(s: string): number {
   return h >>> 0;
 }
 
-/** The three-up grid: full width on a phone, half on a tablet, a third above. */
-export const GRID_SIZES = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw";
-
-/**
- * The featured hero. Wider than a grid card at every breakpoint above a phone,
- * so it needs its own hint — `50vw` above 1024 rather than `33vw`, which is what
- * it actually occupies beside the body copy.
- */
-export const HERO_SIZES = "(max-width: 640px) 100vw, (max-width: 1024px) 60vw, 50vw";
+/** The same lead slot is used on the index and both kinds of grids. */
+export const HERO_SIZES =
+  "(max-width: 720px) calc(100vw - 64px), (max-width: 1200px) 47vw, 562px";
+export const GRID_SIZES =
+  "(max-width: 560px) calc(100vw - 64px), (max-width: 720px) 45vw, (max-width: 1200px) 31vw, 368px";
 
 export default function PostCover({
   slug,
@@ -84,6 +80,7 @@ export default function PostCover({
           className="object-cover"
           quality={75}
           priority={priority}
+          fetchPriority={priority ? "high" : "low"}
         />
       </div>
     );

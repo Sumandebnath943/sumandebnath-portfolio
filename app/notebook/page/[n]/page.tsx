@@ -81,8 +81,8 @@ export default async function NotebookArchivePage({
       <main className="nb">
         {/* A plain masthead. The magazine treatment belongs to page one; from
             here the job is a legible list, which is what the reader came for. */}
-        <header className="nb-mast nb-mast--archive">
-          <div className="nb-wide">
+        <header className="nb-mast nb-mast--archive sd-banner-host">
+          <div className="nb-wide nb-mast-grid">
             <Breadcrumbs
               trail={[
                 { label: "Notebook", href: "/notebook" },
@@ -99,18 +99,20 @@ export default async function NotebookArchivePage({
           </div>
         </header>
 
-        <div className="nb-wide" style={{ paddingBlock: "3rem 5rem" }}>
-          <div className="nb-grid">
-            {posts.map((p, i) => (
-              <ArticleCard key={p.slug} post={toCardPost(p)} priority={i < 3} />
-            ))}
+        <div className="nb-dark">
+          <div className="nb-wide nb-band">
+            <div className="nb-grid nb-category">
+              {posts.map((p, i) => (
+                <ArticleCard key={p.slug} post={toCardPost(p)} priority={i === 0} />
+              ))}
+            </div>
+            <Pagination page={page} totalPages={totalPages} />
           </div>
-          <Pagination page={page} totalPages={totalPages} />
         </div>
       </main>
 
       <RelatedPages href="/notebook" variant="paper" surface="#ece5d8" />
-      <Contact variant="light" />
+      <Contact variant="dark" />
     </MotionProvider>
   );
 }

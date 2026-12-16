@@ -1,17 +1,4 @@
-/* Blog index — the front page of /notebook.
- *
- * Separate from notebook.css, which styles the *reading* surface (prose, code,
- * callouts, tables). This file styles the *browsing* surface: the featured hero,
- * the article grid and the sidebar. They share the `.nb` token block defined in
- * notebook.css and are imported together by the index page.
- *
- * Layout is the conventional blog anatomy — cover story, then articles beside a
- * sidebar. See the note at the top of NotebookBrowser.tsx for why the filters
- * are in the sidebar and not in a chip bar above the grid.
- */
-
-/* Visually hidden, but read aloud. For labels whose control is obvious to a
-   sighted reader and nameless to a screen reader. */
+/* Spotlight — magazine, category and archive layouts. */
 .nb-vh {
   position: absolute;
   width: 1px;
@@ -24,23 +11,19 @@
   border: 0;
 }
 
-/* ── Two-column body ────────────────────────────────────────────────────── */
-
 .nb-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 16.5rem;
+  grid-template-columns: minmax(13rem, 24%) minmax(0, 1fr);
   gap: 3rem;
   align-items: start;
 }
 
-@media (max-width: 60rem) {
+@media (max-width: 45rem) {
   .nb-layout {
     grid-template-columns: 1fr;
     gap: 3rem;
   }
 }
-
-/* ── Toolbar above the grid ─────────────────────────────────────────────── */
 
 .nb-toolbar {
   display: flex;
@@ -116,33 +99,6 @@
   font-size: 1rem;
 }
 
-/* ── Article grid ───────────────────────────────────────────────────────── */
-
-.nb-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-  gap: 1.75rem;
-}
-
-.nb-card {
-  border: 1px solid var(--nb-rule);
-  border-radius: 0.9rem;
-  overflow: hidden;
-  background: #faf7f1;
-  transition: border-color 0.25s, transform 0.25s;
-}
-
-.nb-card:hover {
-  border-color: var(--nb-rule-strong);
-  transform: translateY(-2px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nb-card:hover {
-    transform: none;
-  }
-}
-
 .nb-card-link {
   display: block;
   height: 100%;
@@ -150,23 +106,13 @@
   color: inherit;
 }
 
-/* 3:2 — the artwork's native ratio, so this box crops nothing.
-
-   This was 5:3 (40/24) on the reasoning that trimming a tenth off top and
-   bottom was inside the middle-80% safe area NOTEBOOK_COVERS.md §1 reserves.
-   The arithmetic was right and the premise was wrong: the covers carry the
-   signature mark in a **bottom corner**, which is outside the middle 80%
-   vertically, so any crop at all takes a bite out of it.
-
-   The safe area protects the subject, not the furniture. Every slot is 3:2 now
-   and there is no crop to reason about anywhere. */
 .nb-card-cover {
   aspect-ratio: 3 / 2;
   width: 100%;
 }
 
 .nb-card-body {
-  padding: 1.25rem 1.35rem 1.5rem;
+  padding-top: 1.125rem;
 }
 
 .nb-card-meta {
@@ -191,10 +137,8 @@
 }
 
 .nb-card-title {
-  font-size: 1.0625rem;
-  line-height: 1.35;
+  font: 400 1.75rem/1.15 var(--font-instrument), serif;
   letter-spacing: -0.01em;
-  font-weight: 600;
   color: var(--nb-ink);
   margin: 0 0 0.6rem;
   text-wrap: balance;
@@ -205,9 +149,7 @@
   line-height: 1.65;
   color: var(--nb-ink-soft);
   margin: 0;
-  /* Three lines, then clip. The excerpt is the post's `answer` field, written to
-     stand alone at full length on the article itself — here it only has to earn
-     the click, and ragged card heights cost more than the lost words. */
+
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -233,25 +175,17 @@
   padding: 0.15rem 0.5rem;
 }
 
-/* ── Sidebar ────────────────────────────────────────────────────────────── */
-
 .nb-side {
-  /* Sticks while the article column scrolls past. `top` clears the fixed nav.
-     NOTE: nothing between here and the scroll container may carry
-     `overflow: hidden` or this silently stops sticking and simply scrolls away
-     — see /notebook/overflow-hidden-kills-position-sticky. */
-  position: sticky;
-  top: 7rem;
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
   gap: 2.25rem;
 }
 
-@media (max-width: 60rem) {
+@media (max-width: 45rem) {
   .nb-side {
     position: static;
-    /* Two columns on tablet so the sidebar does not become a long single file
-       between the grid and the footer. */
+
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
     gap: 2rem;
@@ -282,9 +216,7 @@
   justify-content: space-between;
   gap: 0.75rem;
   width: 100%;
-  /* 0.5rem vertical puts the row near 36px. These are tapped repeatedly on a
-     phone and text-height targets are the fastest way to make a filter feel
-     broken. */
+
   padding: 0.5rem 0.6rem;
   margin-left: -0.6rem;
   border: 0;
@@ -309,7 +241,7 @@
 }
 
 .nb-side-item.is-on .nb-side-n {
-  color: rgba(242, 236, 224, 0.65);
+  color: currentColor;
 }
 
 .nb-side-label {
@@ -330,87 +262,6 @@
   font-size: 0.6875rem;
   color: var(--nb-ink-mute);
 }
-
-/* ── Tag cloud ──────────────────────────────────────────────────────────── */
-
-.nb-tagcloud {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.nb-tagchip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
-  padding: 0.42rem 0.6rem;
-  border: 1px solid var(--nb-rule);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--nb-ink-soft);
-  cursor: pointer;
-  transition: border-color 0.2s, background 0.2s, color 0.2s;
-}
-
-.nb-tagchip:hover {
-  border-color: var(--nb-rule-strong);
-  color: var(--nb-ink);
-}
-
-.nb-tagchip.is-on {
-  background: var(--nb-clay);
-  border-color: var(--nb-clay);
-  color: #fff;
-}
-
-.nb-tagchip.is-on .nb-side-n {
-  color: rgba(255, 255, 255, 0.72);
-}
-
-/* ── Start here ─────────────────────────────────────────────────────────── */
-
-.nb-picks-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  counter-reset: pick;
-}
-
-.nb-picks-list li + li {
-  border-top: 1px solid var(--nb-rule);
-}
-
-.nb-picks-list a {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.7rem;
-  padding: 0.65rem 0;
-  text-decoration: none;
-  color: inherit;
-  transition: opacity 0.2s;
-}
-
-.nb-picks-list a:hover {
-  opacity: 0.65;
-}
-
-.nb-picks-num {
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  color: var(--nb-ink-mute);
-  padding-top: 0.15rem;
-}
-
-.nb-picks-title {
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  color: var(--nb-ink);
-}
-
-/* ── Feed block ─────────────────────────────────────────────────────────── */
 
 .nb-side-block--feed {
   padding: 1.25rem;
@@ -445,12 +296,6 @@
   text-underline-offset: 0.25em;
 }
 
-/* ── Popularity badge ───────────────────────────────────────────────────────
-   Wording matters here. The ranking is an editorial forecast scored against
-   five factors in lib/notebook/types.ts, not measured traffic — nothing on this
-   site counts readers yet. "Editor pick · most popular" is true; "Most read"
-   would not be, and a reader who discovers the numbers are decorative stops
-   trusting everything else on the page. */
 .nb-badge {
   display: inline-block;
   font-family: var(--font-dm-mono), ui-monospace, monospace;
@@ -467,9 +312,6 @@
   background: var(--nb-clay);
 }
 
-/* ── Category cross-nav ─────────────────────────────────────────────────────
-   Sits at the foot of each archive. Five categories is small enough to link
-   every one from every other, so no archive is ever a dead end. */
 .nb-catnav {
   margin-top: 3.5rem;
   padding-top: 1.75rem;
@@ -505,9 +347,6 @@
   color: var(--nb-ink);
 }
 
-/* Category row: the in-place filter button, plus a real link to the indexable
-   archive. The button is the fast path for someone browsing; the arrow is what
-   a crawler follows and what a reader copies to share a category. */
 .nb-side-row {
   display: flex;
   align-items: center;
@@ -521,7 +360,7 @@
 
 .nb-side-go {
   flex: none;
-  /* 32px square — the arrow is small but the target must not be. */
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -531,7 +370,7 @@
   font-size: 0.75rem;
   color: var(--nb-ink-mute);
   text-decoration: none;
-  opacity: 0;
+  opacity: 1;
   transition: opacity 0.2s, background 0.2s, color 0.2s;
 }
 
@@ -545,14 +384,11 @@
   color: var(--nb-ink);
 }
 
-/* Touch devices get no hover, so the affordance has to be permanent there. */
 @media (hover: none) {
   .nb-side-go {
     opacity: 1;
   }
 }
-
-/* ── The small-category chip row ─────────────────────────────────────────── */
 
 .nb-chips {
   margin: 0 0 3.25rem;
@@ -571,8 +407,6 @@
   list-style: none;
 }
 
-/* `--chip` is set inline per category from CATEGORY_ACCENT, so the chip carries
-   the same colour as that category's filter pill and generated cover art. */
 .nb-chip {
   display: inline-flex;
   align-items: center;
@@ -604,8 +438,6 @@
   }
 }
 
-/* ── Pager ──────────────────────────────────────────────────────────────── */
-
 .nb-pager {
   display: flex;
   align-items: center;
@@ -630,8 +462,6 @@
   color: var(--nb-ink);
 }
 
-/* Disabled ends stay in the layout rather than disappearing, so the page
-   numbers do not shift position between the first page and the middle ones. */
 .nb-pager-step.is-off {
   color: var(--nb-rule-strong);
   pointer-events: none;
@@ -672,12 +502,6 @@
   font-weight: 600;
 }
 
-/* ── Archive masthead ───────────────────────────────────────────────────── */
-
-.nb-mast--archive {
-  padding-block: 3.5rem 0;
-}
-
 @media (max-width: 40rem) {
   .nb-zone-head {
     flex-direction: column;
@@ -691,659 +515,269 @@
   }
 }
 
-/* ── Category strip ─────────────────────────────────────────────────────── */
-
-.nb-strip {
-  margin: 0 0 3rem;
-}
-
-.nb-strip-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Filled, not edged.
-
-   The previous note here argued that "eight filled pills in a row is a paint
-   chart, eight edges is a legend", and kept the accent as a 3px left border on
-   cream. In place it read as eight identical cream chips with a detail nobody
-   looked at — the failure recorded in HANDOFF §1.12, where every box carrying
-   the same light tone reads as undesigned.
-
-   Filled, each category is identifiable before the label is read, which is the
-   only job this strip has. The accents are all dark enough for white type. */
-.nb-strip-item {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.55rem;
-  padding: 0.5rem 0.95rem;
-  border: 1px solid var(--tint);
-  border-radius: 0.55rem;
-  background: var(--tint);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #fff;
-  text-decoration: none;
-  transition: filter 0.2s, transform 0.2s;
-}
-
-.nb-strip-item:hover {
-  filter: brightness(1.12);
-  transform: translateY(-1px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nb-strip-item:hover {
-    transform: none;
-  }
-}
-
-.nb-strip-count {
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  /* On the fill rather than the page, so this takes its contrast from the chip
-     and not from `--nb-ink-mute`, which is tuned for cream. */
-  color: rgb(255 255 255 / 0.72);
-}
-
-/* The strip had no heading — a bare row of chips under the lead story with
-   nothing saying what it was. */
-.nb-strip-title {
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--nb-ink-mute);
-  margin: 0 0 0.9rem;
-  font-weight: 400;
-}
-
-/* ── The archive, as rows ───────────────────────────────────────────────── */
-
-/* Two up, not one. A single column of rows was measured taller than the grid of
-   cards it replaced — 1,889px against 1,761px for the same ten articles —
-   because one row per line wastes the whole right half of a wide page. Paired,
-   the same rows come in around half that. Below 64rem it collapses to one
-   column, where a single row per line is the only thing that fits. */
-/* `min(24rem, 100%)`, not a bare `24rem`.
-
-   A bare minimum in `minmax()` is a hard floor: below a 24rem container the
-   track stays 384px and the grid runs off the side of the screen. At 375px with
-   the page's 1.5rem padding the rows measured 384px wide starting at x=24 —
-   33px past the viewport, on /notebook and /notebook/all but not on an article,
-   which is the one route that does not use them. Wrapping the floor in `min()`
-   lets the track collapse to the container on a phone and changes nothing
-   above 24rem. */
-.nb-rows {
+/* Mastheads use the portfolio clearance, including the short-screen cap
+   applied by globals.css. Keep the headline before the dateline in the DOM. */
+.nb-mast-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
-  gap: 1.25rem;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-items: end;
+  column-gap: 2rem;
+}
+.nb-mast-grid nav { grid-column: 1 / -1; margin-bottom: 1.75rem; }
+.nb-mast-grid .nb-title {
+  max-width: none;
   margin: 0;
-  padding: 0;
-  list-style: none;
+  font: 700 clamp(2.15rem, 5.4vw, 3.6rem)/1.06 var(--font-manrope), sans-serif;
+  letter-spacing: -.035em;
 }
-
-.nb-row-link {
-  display: grid;
-  grid-template-columns: 12rem minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: center;
-  padding: 1rem;
-  border: 1px solid var(--nb-rule);
-  border-radius: 0.9rem;
-  background: #faf7f1;
-  text-decoration: none;
-  color: inherit;
-  transition: border-color 0.25s, transform 0.25s;
+.nb-mast-grid .nb-standfirst { grid-column: 2; grid-row: 2 / 4; margin: 0; text-wrap: pretty; }
+.nb-mast-grid .nb-eyebrow { display: flex; align-items: center; gap: .75rem; color: var(--nb-clay); }
+.nb-mast-grid .nb-eyebrow::before { content: ""; width: 1.5rem; height: 1px; background: currentColor; }
+.nb-home .nb-mast-grid { grid-template-columns: 55% 41%; column-gap: 4%; }
+.nb-home .nb-dateline {
+  grid-area: 1 / 1 / 2 / -1;
+  justify-self: end;
+  margin: 0 0 1.75rem;
+  gap: .625rem;
 }
-
-.nb-row-link:hover {
-  border-color: var(--nb-rule-strong);
-  transform: translateY(-2px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nb-row-link:hover {
-    transform: none;
-  }
-}
-
-.nb-row-cover {
-  aspect-ratio: 3 / 2;
-  width: 100%;
-  border-radius: 0.6rem;
-  overflow: hidden;
-}
-
-.nb-row-title {
-  font-size: 1.0625rem;
-  line-height: 1.35;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--nb-ink);
-  margin: 0.4rem 0 0.4rem;
-}
-
-.nb-row-excerpt {
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--nb-ink-soft);
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-@media (max-width: 40rem) {
-  .nb-row-link {
-    grid-template-columns: 7rem minmax(0, 1fr);
-    gap: 1rem;
-  }
-  .nb-row-excerpt {
-    display: none;
-  }
-}
-
-/* ══ The front page, rebuilt ════════════════════════════════════════════════
-   This was a hero and five identical three-up grids, and it read as one long
-   canvas whatever was in it. Studying HBR's front page against it, the
-   difference turned out not to be the card design: it is that no two adjacent
-   zones share a column count, and that a lot of the page is text-only headline
-   lists rather than cards.
-
-   The rhythm here runs 3 (asymmetric) · 4 · 3 · 4 · 1. Nothing is repeated. */
-
-/* ── Zone A · the lead triptych ─────────────────────────────────────────────
-   HBR's opening zone is 605/302.5/302.5 in a 1210px container — the lead story
-   takes half, and two narrow columns beside it carry another eight articles.
-   Proportionally the same here inside 72rem. */
-
-.nb-leadzone {
-  display: grid;
-  grid-template-columns: 1.72fr 1fr 1fr;
-  gap: 2.25rem;
-  align-items: start;
-  margin: 0 0 3rem;
-  padding-bottom: 3rem;
-  border-bottom: 1px solid var(--nb-rule);
-}
-
-/* The two narrow columns get a rule down their left edge, which is what stops
-   three columns of unequal content reading as three unrelated fragments. */
-.nb-leadzone-col {
-  padding-left: 2.25rem;
-  border-left: 1px solid var(--nb-rule);
-  margin-left: -2.25rem;
-}
-
-@media (max-width: 68rem) {
-  .nb-leadzone {
-    grid-template-columns: 1.4fr 1fr;
-  }
-  .nb-leadzone-col:last-child {
-    grid-column: 1 / -1;
-    padding-left: 0;
-    margin-left: 0;
-    border-left: 0;
-    border-top: 1px solid var(--nb-rule);
-    padding-top: 1.75rem;
-  }
-}
-
-@media (max-width: 52rem) {
-  .nb-leadzone {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-  .nb-leadzone-col {
-    padding-left: 0;
-    margin-left: 0;
-    border-left: 0;
-    border-top: 1px solid var(--nb-rule);
-    padding-top: 1.75rem;
-  }
-}
-
-/* ── The lead story ─────────────────────────────────────────────────────── */
-
-.nb-lead-link {
+.nb-home .nb-trail { grid-row: 1; justify-self: start; }
+.nb-home .nb-title { font-size: clamp(2.15rem, 5.1vw, 3.6rem); }
+.nb-home em {
   display: block;
-  text-decoration: none;
-  color: inherit;
+  font: italic 400 1.06em/1.1 var(--font-instrument), Georgia, serif;
+  letter-spacing: -.005em;
+  color: var(--nb-clay);
 }
-
-/* 3:2, the ratio the artwork is drawn at, so the lead crops nothing at all. */
-.nb-lead-cover {
+.nb-home .nb-link { display: inline-flex; gap: .35rem; align-items: center; text-decoration: none; color: var(--nb-clay); }
+.nb-home .nb-link:hover { text-decoration: underline; }
+.nb-home + .nb-band { padding-top: 3rem; }
+.nb-card-cat, .nb-hl-cat, .nb-compact-cat { color: var(--tint); }
+.nb-card-cat::before, .nb-hl--latest .nb-hl-cat::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: .45rem;
+  vertical-align: .1em;
+}
+.nb :is(.nb-lead-cover,.nb-card-cover,.nb-hl-cover,.nb-row-cover,.nb-tile-cover) {
   aspect-ratio: 3 / 2;
+  border-radius: .32rem;
   width: 100%;
-  margin-bottom: 1.25rem;
-  border: 1px solid var(--nb-rule);
-  border-radius: 0.9rem;
 }
-
-/* Serif, at 400 — the face has no bold. See the long note on `.nb-title` in
-   notebook.css for why the size goes up and the tracking comes off. */
-.nb-lead-title {
-  font-family: var(--font-instrument), Georgia, serif;
-  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
-  line-height: 1.1;
-  letter-spacing: 0;
-  font-weight: 400;
-  color: var(--nb-ink);
-  margin: 0.5rem 0 0.75rem;
+.nb-lead-link, .nb-category .nb-card:first-child .nb-card-link {
+  display: grid;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+  align-items: center;
+  gap: clamp(2rem,4.3vw,3.5rem);
+}
+.nb-lead-title, .nb-category .nb-card:first-child .nb-card-title, .nb-tile-title,
+.nb-hl--latest li:first-child .nb-hl-title {
+  display: block;
+  font: 400 clamp(2rem,3.6vw,2.7rem)/1.1 var(--font-instrument), Georgia, serif;
+  letter-spacing: -.005em;
   text-wrap: balance;
+  margin: .875rem 0 1rem;
 }
-
-.nb-lead-link:hover .nb-lead-title {
-  color: var(--tint, var(--nb-clay));
-}
-
-.nb-lead-excerpt {
-  font-size: 1rem;
+.nb-lead-excerpt, .nb-category .nb-card:first-child .nb-card-excerpt {
+  display: block;
+  font-size: clamp(.9375rem,1.52vw,1rem);
   line-height: 1.7;
   color: var(--nb-ink-soft);
-  margin: 0;
-  max-width: 34rem;
+  text-wrap: pretty;
 }
-
 .nb-lead-cta {
-  display: inline-block;
-  margin-top: 1rem;
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  border-bottom: 1px solid;
+  margin-top: 1.25rem;
+  padding-bottom: .25rem;
   text-transform: uppercase;
-  color: var(--tint, var(--nb-clay));
+  letter-spacing: .13em;
+  font: 400 .6875rem/1.4 var(--font-dm-mono), monospace;
 }
+.nb-lead-cta span { font-size: 1.2rem; line-height: 1; }
+.nb a:hover :is(.nb-lead-title,.nb-lead-cta,.nb-tile-title,.nb-hl-title,.nb-row-title,.nb-card-title),
+.nb-zone-more:hover, .nb-hl-more:hover, .nb-strip-item:hover { color: var(--nb-clay); }
 
-/* ── The headline list ──────────────────────────────────────────────────────
-   The densest unit on the page, and the one that was missing entirely. A
-   section name and three to five headlines, hairline-ruled, no images: twelve
-   links in the height a card row was spending on three. */
-
-.nb-hl-head {
+/* Consistent rules connect sections of different densities. */
+.nb-zone-head, .nb-hl-head {
+  position: relative;
   display: flex;
-  align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
-  margin: 0 0 0.9rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 2px solid var(--tint, var(--nb-ink));
-}
-
-.nb-hl-label {
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--tint, var(--nb-ink));
-  margin: 0;
-}
-
-.nb-hl-more {
-  flex: none;
-  color: var(--tint, var(--nb-ink-mute));
-  text-decoration: none;
-  font-size: 0.875rem;
-}
-
-.nb-hl-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  counter-reset: hl;
-}
-
-/* Each item is a block in its own category colour.
-
-   A 3px left rule was tried first and was not enough: at a glance the list
-   still read as one cream column with a detail at the edge. The fill is what
-   makes the category legible before the label is — which is the whole point of
-   colour-coding a list.
-
-   14% keeps `--nb-ink` comfortably above 4.5:1 on all eight accents, including
-   the two darkest (Career bronze and Next.js slate). Raising it past ~20%
-   starts failing on those two, so this is a ceiling rather than a taste call.
-
-   The dividing rule between items goes: with each item filled and gapped, a
-   border between them is a line drawn between two things that are already
-   separate. */
-.nb-hl-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.nb-hl-list > li {
-  background: color-mix(in srgb, var(--tint) 14%, transparent);
-  border-left: 3px solid var(--tint, transparent);
-  border-radius: 0 0.5rem 0.5rem 0;
-  padding: 0.1rem 0.75rem 0.1rem 0.7rem;
-  transition: background 0.2s;
-}
-
-.nb-hl-list > li:hover {
-  background: color-mix(in srgb, var(--tint) 24%, transparent);
-}
-
-.nb-hl-link {
-  display: block;
-  padding: 0.7rem 0;
-  text-decoration: none;
-  color: inherit;
-}
-
-.nb-hl-cat {
-  display: block;
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.5625rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  margin-bottom: 0.25rem;
-}
-
-.nb-hl-title {
-  display: block;
-  font-size: 0.9375rem;
-  line-height: 1.35;
-  font-weight: 600;
-  color: var(--nb-ink);
-}
-
-.nb-hl-link:hover .nb-hl-title {
-  color: var(--tint, var(--nb-clay));
-}
-
-.nb-hl-meta {
-  display: block;
-  margin-top: 0.3rem;
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.625rem;
-  color: var(--nb-ink-mute);
-}
-
-.nb-hl-text {
-  display: block;
-  min-width: 0;
-}
-
-/* Numbered where the order is the point — "Start here" and the ranking — and
-   unnumbered where it is just recency. */
-.nb-hl-list--num .nb-hl-link {
-  display: grid;
-  grid-template-columns: 1.6rem minmax(0, 1fr);
-  column-gap: 0.5rem;
-  align-items: start;
-}
-
-.nb-hl-list--num .nb-hl-link::before {
-  counter-increment: hl;
-  content: counter(hl, decimal-leading-zero);
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
-  line-height: 1.45;
-  color: var(--tint, var(--nb-ink-mute));
-  opacity: 0.65;
-}
-
-/* ── Headlines with a thumbnail ─────────────────────────────────────────────
-   On "Latest" and on every column of the sections directory. 4rem at 3:2 —
-   the ratio the artwork is drawn at, so nothing is cropped — which leaves
-   about 188px of text in a 264px section column.
-
-   The two numbered lists deliberately stay text-only: the numerals are already
-   their visual device, and a page where every list carries pictures has nothing
-   left that is purely type. */
-.nb-hl-list--thumb .nb-hl-link {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 4rem;
-  column-gap: 0.75rem;
-  align-items: start;
-}
-
-.nb-hl-cover {
-  width: 4rem;
-  aspect-ratio: 3 / 2;
-  border: 1px solid var(--nb-rule);
-  border-radius: 0.35rem;
-  margin-top: 0.15rem;
-}
-
-/* Ragged row heights are what make a column of four look unfinished. */
-.nb-hl-list--thumb .nb-hl-title {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* ── Zone B · four compact cards across ─────────────────────────────────── */
-
-.nb-cardrow {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.75rem 2.75rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-/* The gap alone was not reading as separation. Each card is text plus a
-   thumbnail with no border or fill of its own, so one card's picture sat next
-   to the next card's title with nothing between them and the row scanned as
-   one block.
-
-   The rule goes on **every** item and is made transparent on the first rather
-   than applied to `li + li`, so all four keep identical padding and the columns
-   stay equal — `1fr` divides the track, but padding on three of four would make
-   their content boxes narrower than the first. */
-.nb-cardrow > li {
-  border-left: 1px solid var(--nb-rule);
-  padding-left: 1.4rem;
-}
-
-.nb-cardrow > li:first-child {
-  border-left-color: transparent;
-}
-
-@media (max-width: 68rem) {
-  .nb-cardrow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  /* Two columns, so the third item starts a row and is now a left edge too. */
-  .nb-cardrow > li:nth-child(odd) {
-    border-left-color: transparent;
-  }
-}
-
-@media (max-width: 40rem) {
-  .nb-cardrow {
-    grid-template-columns: 1fr;
-    gap: 1.1rem;
-  }
-  /* One column: the separator is horizontal, so the vertical rule and its
-     indent both come off. Leaving them gives every card a stray left edge. */
-  .nb-cardrow > li {
-    border-left: 0;
-    padding-left: 0;
-  }
-  .nb-cardrow > li + li {
-    padding-top: 1.1rem;
-    border-top: 1px solid var(--nb-rule);
-  }
-}
-
-/* ── Zone C · two tiles and a ranked list ───────────────────────────────────
-   Tint, plain, ink across one row. The middle column is text only, so the eye
-   gets a rest between two filled blocks rather than meeting three of them. */
-
-.nb-tilezone {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-  align-items: start;
-  margin: 0 0 3.25rem;
-}
-
-@media (max-width: 68rem) {
-  .nb-tilezone {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-}
-
-.nb-tile {
-  border-radius: 1.1rem;
-  padding: 1.6rem 1.75rem 1.85rem;
-  height: 100%;
-}
-
-.nb-tile--tint {
-  background: color-mix(in srgb, var(--tint) 9%, transparent);
-  border: 1px solid color-mix(in srgb, var(--tint) 24%, transparent);
-}
-
-.nb-tile--ink {
-  background: var(--nb-void, #14110d);
-  border: 1px solid rgba(237, 231, 218, 0.14);
-}
-
-.nb-tile-link {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-}
-
-.nb-tile-kicker {
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.625rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  margin: 0 0 0.85rem;
-  color: var(--tint, var(--nb-ink-mute));
-}
-
-.nb-tile--ink .nb-tile-kicker {
-  color: rgba(237, 231, 218, 0.66);
-}
-
-.nb-tile-title {
-  font-family: var(--font-instrument), Georgia, serif;
-  font-size: 1.5rem;
-  line-height: 1.2;
-  letter-spacing: 0;
-  font-weight: 400;
-  color: var(--nb-ink);
-  margin: 0 0 0.7rem;
-  text-wrap: balance;
-}
-
-.nb-tile--ink .nb-tile-title {
-  color: var(--nb-cream, #ede7da);
-}
-
-.nb-tile-excerpt {
-  font-size: 0.9375rem;
-  line-height: 1.65;
-  color: var(--nb-ink-soft);
-  margin: 0;
-}
-
-.nb-tile--ink .nb-tile-excerpt {
-  color: rgba(237, 231, 218, 0.72);
-}
-
-.nb-tile-meta {
-  display: block;
-  margin-top: 1rem;
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.625rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--nb-ink-mute);
-}
-
-.nb-tile--ink .nb-tile-meta {
-  color: rgba(237, 231, 218, 0.5);
-}
-
-.nb-tile-link:hover .nb-tile-title {
-  opacity: 0.78;
-}
-
-/* ── Zone D · the sections directory ────────────────────────────────────── */
-
-.nb-sections {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2rem;
-  align-items: start;
-}
-
-@media (max-width: 68rem) {
-  .nb-sections {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem 2rem;
-  }
-}
-
-@media (max-width: 40rem) {
-  .nb-sections {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ── Zone furniture, shared ─────────────────────────────────────────────── */
-
-.nb-zone {
-  margin: 0 0 3.25rem;
-}
-
-.nb-zone-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin: 0 0 1.4rem;
-  padding-bottom: 0.85rem;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding-bottom: 1.125rem;
+  margin-bottom: 1.5rem;
   border-bottom: 1px solid var(--nb-rule);
 }
-
-.nb-zone-title {
-  font-size: 1.15rem;
-  line-height: 1.2;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--nb-ink);
-  margin: 0;
+.nb-zone-head::after, .nb-hl-head::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--nb-rule-strong);
+  transform-origin: left;
 }
+.nb-zone-title, .nb-hl-label, .nb-section-label {
+  font-size: clamp(1.625rem,3vw,2.25rem);
+  letter-spacing: -.035em;
+  line-height: 1.15;
+  font-weight: 700;
+}
+.nb-dark .nb-hl-head .nb-hl-label { color: var(--nb-ink); }
+.nb-zone-standfirst { color: var(--nb-ink-mute); margin-top: .45rem; font-size: .875rem; }
+.nb-zone-more, .nb-hl-more { font-size: .8125rem; font-weight: 650; }
+.nb-hl-more { font-size: 1.125rem; padding-inline: .5rem; }
+.nb-hl-list { counter-reset: headline; }
+.nb-hl-list li { counter-increment: headline; min-width: 0; }
+.nb-hl-list li + li { border-top: 1px solid var(--nb-rule); margin-top: 1.125rem; padding-top: 1.125rem; }
+.nb-hl-link { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: start; gap: 1rem; }
+.nb-hl-title, .nb-row-title { display: block; font-size: 1.0625rem; font-weight: 650; line-height: 1.36; letter-spacing: -.02em; margin: .5rem 0; }
+.nb-hl-meta, .nb-hl-cat, .nb-strip-count, .nb-tile-meta, .nb-strip-title, .nb-tile-kicker, .nb-chips .nb-zone-title {
+  font: 400 .6875rem/1.5 var(--font-dm-mono), monospace;
+}
+.nb-hl-meta, .nb-tile-meta, .nb-strip-count { color: var(--nb-ink-mute); }
+.nb-hl-cat, .nb-tile-kicker, .nb-strip-title, .nb-chips .nb-zone-title { text-transform: uppercase; letter-spacing: .1em; }
+.nb-hl-list--num .nb-hl-link::before {
+  content: counter(headline,decimal-leading-zero);
+  font: italic 400 clamp(2.125rem,4vw,3rem)/1 var(--font-instrument), serif;
+  letter-spacing: -.035em;
+  color: var(--nb-clay);
+}
+.nb-hl--picks { border-top: 1px solid var(--nb-rule); padding-top: 2.375rem; margin-top: 3rem; }
+.nb-hl--picks .nb-hl-list, .nb-tilezone, .nb-cardrow, .nb-sections, .nb-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 2.5rem 1.5rem;
+}
+.nb-hl--picks .nb-hl-cover { grid-area: 1 / 1 / 2 / -1; }
+.nb-hl--picks .nb-hl-title { font-size: clamp(1.0625rem,1.86vw,1.3125rem); }
+.nb-hl--picks li + li, .nb-hl--latest li:nth-child(2) { border: 0; padding: 0; margin: 0; }
+.nb-strip { border-block: 1px solid var(--nb-rule); margin-top: 2.75rem; padding-block: 1.125rem; }
+.nb-strip-list, .nb-chips { display: flex; align-items: center; flex-wrap: wrap; gap: .875rem; }
+.nb-strip-list { justify-content: space-between; margin-top: 1rem; font-size: clamp(.8125rem,1.32vw,1rem); font-weight: 650; }
+.nb-strip-count { vertical-align: super; margin-left: .25rem; }
+.nb-hl--latest .nb-hl-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 5%; }
+.nb-hl--latest li:first-child { grid-row: span 4; }
+.nb-hl--latest li:first-child .nb-hl-link, .nb-sections .nb-hl-link { grid-template-columns: 1fr; }
+.nb-hl--latest li:first-child .nb-hl-cover, .nb-sections .nb-hl-cover { grid-row: 1; }
+.nb-hl--latest li:not(:first-child) .nb-hl-link { grid-template-columns: minmax(0,1fr) min(24%,6.75rem); align-items: center; }
+.nb-hl--latest .nb-hl-text { display: flex; align-items: center; flex-wrap: wrap; column-gap: .8rem; }
+.nb-hl--latest .nb-hl-title { flex-basis: 100%; order: 1; margin-bottom: 0; }
+.nb-hl--latest + .nb-zone, .nb-tilezone { margin-top: 3.5rem; }
+.nb-cardrow { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.nb-tilezone { padding-top: 3.5rem; border-top: 1px solid var(--nb-rule); gap: 2rem; }
+.nb-tile-kicker { margin-bottom: 1.4rem; }
+.nb-tile-title { font-size: clamp(1.625rem,2.8vw,2.125rem); }
+.nb-tile-excerpt { font-size: .875rem; line-height: 1.6; color: var(--nb-ink-mute); margin-bottom: .75rem; }
+.nb-tilezone .nb-hl-label { font-size: 1.3rem; }
+.nb-tilezone .nb-hl-link { gap: .75rem; }
+.nb-tilezone .nb-hl-link::before { font-size: 2.125rem; }
+.nb-tilezone .nb-hl-title { font-size: .9375rem; }
+.nb-sections { grid-template-columns: repeat(auto-fit,minmax(min(11rem,100%),1fr)); }
+.nb-sections .nb-hl-label { font: 400 .75rem var(--font-dm-mono), monospace; text-transform: uppercase; color: var(--tint); }
+.nb-sections .nb-hl-head { margin: 0; padding-bottom: .75rem; border: 0; }
+.nb-sections .nb-hl-head::after { display: none; }
+.nb-sections .nb-hl-cover { max-width: 4.75rem; }
+.nb-sections .nb-hl-link { gap: .5rem; }
+.nb-sections .nb-hl-title { font-size: .875rem; margin-top: 0; }
+.nb-chips { margin: 2.5rem 0 0; padding: 0; background: none; border: 0; }
+.nb-chips .nb-chip-list { margin: 0; }
 
-.nb-zone-standfirst {
-  margin: 0.4rem 0 0;
-  font-size: 0.9375rem;
-  line-height: 1.6;
+/* Archives share rows, but only the complete archive carries the filters. */
+.nb-rows { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 2.25rem; }
+.nb-row-link {
+  display: grid;
+  grid-template-columns: 29% minmax(0,1fr);
+  gap: 1rem;
+  align-items: center;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--nb-rule);
+  height: 100%;
+}
+.nb-row-excerpt {
+  font-size: .875rem;
+  line-height: 1.55;
   color: var(--nb-ink-mute);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
-
-.nb-zone-more {
-  flex: none;
-  font-family: var(--font-dm-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--nb-ink-soft);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.2s;
+.nb-category .nb-card:first-child { grid-column: 1/-1; padding-bottom: 3rem; border-bottom: 1px solid var(--nb-rule); }
+.nb-category .nb-card:first-child .nb-card-body { padding: 0; }
+.nb-section-label { margin-bottom: 1.5rem; }
+.nb-layout .nb-rows { grid-template-columns: 1fr; }
+.nb-layout .nb-row-link { grid-template-columns: 26% minmax(0,1fr); gap: 1.5rem; }
+.nb-layout .nb-row-title { font-size: 1.25rem; }
+.nb-side-item, .nb-side-go { margin-left: 0; min-height: 2.75rem; }
+.nb-side-item:hover:not(.is-on), .nb-side-go:hover { background: var(--nb-surface); }
+.nb-side-dot { filter: brightness(1.6); }
+.nb-side-block:has(#nb-tag-label) .nb-side-list { display: flex; flex-wrap: wrap; gap: .45rem; }
+.nb-side-block:has(#nb-tag-label) .nb-side-item { border: 1px solid var(--nb-rule); border-radius: 2rem; min-height: 2rem; font-size: .75rem; }
+.nb-mobile-filters { display: none; }
+.nb-pager-num.is-current { background: var(--nb-ink); color: var(--nb-paper); }
+.nb-pager-step.is-off { color: var(--nb-ink-mute); }
+@media (min-width: 62rem) {
+  .nb-sections { grid-template-rows: auto repeat(3,auto); row-gap: 0; }
+  .nb-sections .nb-hl, .nb-sections .nb-hl-list { display: grid; grid-template-rows: subgrid; }
+  .nb-sections .nb-hl { grid-row: span 4; }
+  .nb-sections .nb-hl-list { grid-row: span 3; }
 }
-
-.nb-zone-more:hover {
-  color: var(--nb-ink);
+@media (max-width: 58rem) {
+  .nb-home .nb-mast-grid { grid-template-columns: 51% 45%; }
+  .nb-home em { text-wrap: balance; }
+  .nb-tilezone { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .nb-tilezone .nb-hl { grid-column: 1/-1; grid-row: 2; }
+  .nb-cardrow { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .nb-layout { gap: 1.5rem; }
+  .nb-rows { grid-template-columns: 1fr; }
+}
+@media (min-width: 721px) and (max-width: 926px) {
+  .nb-lead-link { gap: 1.375rem 2rem; }
+  .nb-lead-copy { display: contents; }
+  .nb-lead-cover { grid-area: 1 / 1 / 4 / 2; }
+  .nb-lead-copy .nb-card-meta { align-self: end; margin: 0; }
+  .nb-lead-title { margin: 0; }
+  .nb-lead-cta { grid-area: 3 / 2; margin: 0; align-self: start; justify-self: start; }
+  .nb-lead-excerpt { grid-column: 1/-1; font-size: 1rem; }
+}
+@media (max-width: 45rem) {
+  .nb-mast-grid, .nb-home .nb-mast-grid, .nb-lead-link, .nb-category .nb-card:first-child .nb-card-link,
+  .nb-hl--picks .nb-hl-list, .nb-hl--latest .nb-hl-list, .nb-layout { display: flex; flex-direction: column; align-items: stretch; gap: 1.5rem; }
+  .nb-mast-grid nav, .nb-mast-grid .nb-eyebrow, .nb-home .nb-dateline { margin: 0; }
+  .nb-mast-copy .nb-eyebrow { margin-bottom: 1.5rem; }
+  .nb-home .nb-title { font-size: clamp(1.875rem,8.15vw,3rem); }
+  .nb-home .nb-dateline { font-size: .6875rem; gap: .5rem; }
+  .nb-mast--blog, .nb-mast--archive { padding-bottom: 2.375rem; }
+  .nb-home + .nb-band { padding-top: 1.625rem; }
+  .nb-hl--picks .nb-hl-link { grid-template-columns: 34% auto 1fr; gap: .75rem; }
+  .nb-hl--picks .nb-hl-cover { grid-area: 1 / 1; }
+  .nb-hl--picks .nb-hl-title { font-size: 1rem; }
+  .nb-hl--latest li + li { margin: 0; }
+  .nb-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .nb-side { order: 1; }
+  .nb-mobile-filters { display: flex; gap: .625rem; margin-bottom: 1.5rem; }
+  .nb-mobile-filters .nb-select { flex: 1; min-width: 0; }
+  .nb-select { font-size: 1rem; min-height: 2.75rem; }
+  .nb-row-excerpt { display: none; }
+  .nb-row-link, .nb-layout .nb-row-link { align-items: start; gap: 1rem; }
+  .nb-layout .nb-row-title { font-size: 1rem; }
+}
+@media (max-width: 35rem) {
+  .nb-grid, .nb-tilezone, .nb-cardrow, .nb-sections { grid-template-columns: 1fr; }
+  .nb-home .nb-title { letter-spacing: -.045em; }
+  .nb-home em { text-wrap: balance; }
+  .nb-mast-grid .nb-standfirst { font-size: 1rem; }
+  .nb-home .nb-dateline .sep:nth-child(4) { width: 100%; height: 0; visibility: hidden; }
+  .nb-sections .nb-hl-link { grid-template-columns: minmax(0,1fr) 4rem; }
+  .nb-sections .nb-hl-cover { grid-column: 2; }
+  .nb-section-label { font-size: 1.5rem; }
+  .nb-strip-list { justify-content: start; }
+  .nb-tilezone .nb-hl { grid-row: auto; }
 }

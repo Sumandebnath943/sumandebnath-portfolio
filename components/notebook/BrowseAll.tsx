@@ -129,6 +129,30 @@ export default function BrowseAll({
   return (
     <div className="nb-layout">
       <div className="nb-main">
+        <div className="nb-mobile-filters">
+          <select
+            aria-label="Category"
+            className="nb-select"
+            value={category ?? ""}
+            onChange={(event) => setCategory((event.target.value as Category) || null)}
+          >
+            <option value="">All categories</option>
+            {categories.map(({ category: c, count }) => (
+              <option key={c} value={c}>{c} ({count})</option>
+            ))}
+          </select>
+          <select
+            aria-label="Tag"
+            className="nb-select"
+            value={tag ?? ""}
+            onChange={(event) => setTag(event.target.value || null)}
+          >
+            <option value="">All tags</option>
+            {tags.map(({ tag: t, count }) => (
+              <option key={t} value={t}>{t} ({count})</option>
+            ))}
+          </select>
+        </div>
         <div className="nb-toolbar">
           <p className="nb-count" aria-live="polite">
             {results.length} of {posts.length} {posts.length === 1 ? "article" : "articles"}

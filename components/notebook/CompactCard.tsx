@@ -52,7 +52,7 @@ export default function CompactCard({
     <article className="nb-compact">
       <Link href={`/notebook/${post.slug}`} className="nb-compact-link">
         <div className="nb-compact-body">
-          <p className="nb-compact-cat" style={{ color: CATEGORY_ACCENT[post.category] }}>
+          <p className="nb-compact-cat" style={{ ["--tint" as string]: CATEGORY_ACCENT[post.category] }}>
             {post.category}
           </p>
           <h4 className="nb-compact-title">{post.title}</h4>

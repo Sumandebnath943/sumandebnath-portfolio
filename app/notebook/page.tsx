@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import BannerArt from "@/components/ui/BannerArt";
+import { Rss } from "lucide-react";
 import MotionProvider from "@/components/providers/MotionProvider";
 import Navigation from "@/components/layout/Navigation";
 import Contact from "@/components/sections/Contact";
@@ -128,20 +128,18 @@ export default function NotebookIndexPage() {
       <Navigation />
 
       <main className="nb">
-        {/* The page banner. Compact on purpose — the featured article below is
-            the real hero, and a tall masthead above it would push the cover
-            story off the first screen. */}
-        <header className="nb-mast nb-mast--blog sd-banner-host">
-          <BannerArt seed="/notebook" accent="#7B61FF" variant="paper" />
-          <div className="nb-wide">
+        <header className="nb-mast nb-mast--blog nb-home sd-banner-host nb-dark">
+          <div className="nb-wide nb-mast-grid">
             <Breadcrumbs
               trail={[{ label: "Notebook", href: "/notebook" }]}
-              variant="paper"
-              className="mb-7"
+              variant="dark"
+              className="nb-trail"
             />
 
-            <p className="nb-eyebrow">The notebook</p>
-            <h1 className="nb-title">Building AI products as a marketer, written down</h1>
+            <div className="nb-mast-copy">
+              <p className="nb-eyebrow">The notebook</p>
+              <h1 className="nb-title">Building AI products <em>as a marketer, written down</em></h1>
+            </div>
             <p className="nb-standfirst">
               Two kinds of writing. Bugs that produced no error message and cost me real time in a
               real codebase — and first-person accounts of learning to ship software without ever
@@ -158,93 +156,70 @@ export default function NotebookIndexPage() {
               <span>Updated {formatPostDate(notebookModified())}</span>
               <span className="sep">·</span>
               <a href="/notebook/rss.xml" className="nb-link">
-                RSS
+                <Rss size={14} aria-hidden="true" /> RSS
               </a>
             </div>
           </div>
         </header>
 
-        {/* The front page is composed by `magazine()` in lib/notebook, not here.
-            Every zone draws from one pool and marks what it took, so no article
-            appears twice — the lead story is not repeated four rows down, and a
-            curated article is not repeated in the archive at the foot.
-
-            Zone D is the one exception, and deliberately so: the sections
-            directory lists each category's newest straight from the category,
-            because an index that hides a category's newest article because a
-            zone above already showed it is wrong about what is in that
-            category. See the note on `sections` in lib/notebook/index.ts. */}
-        <div className="nb-wide" style={{ paddingBlock: "3.5rem 5rem" }}>
-          {/* ── Zone A · the lead triptych ─────────────────────────────────
-              Widest column takes the lead story; beside it the hand-picked set
-              as compact cards, and the newest five as headlines with no images
-              at all. Nine articles before a reader scrolls, where the old hero
-              spent the whole first screen on one. */}
-          <section className="nb-leadzone" aria-labelledby="nb-lead-title">
-            <h2 id="nb-lead-title" className="nb-vh">
-              Latest from the notebook
-            </h2>
+        {/* Keep the magazine's order and single pool of posts. The lead is a
+            single link, independent of the notebook masthead. */}
+        <div className="nb-wide nb-band">
+          <section aria-labelledby="nb-lead-title">
+            <h2 id="nb-lead-title" className="nb-vh">Latest from the notebook</h2>
             <LeadStory post={toCardPost(hero)} />
-            <div className="nb-leadzone-col">
-              <HeadlineList
-                label="Start here"
-                posts={picks.map(toCardPost)}
-                showCategory
-                numbered
-              />
-            </div>
-            <div className="nb-leadzone-col">
-              <HeadlineList
-                label="Latest"
-                href="/notebook/all"
-                posts={brief.map(toCardPost)}
-                showCategory
-                thumbs
-              />
-            </div>
           </section>
-
-          {/* All eight categories, before any scrolling. The sections zone
-              below shows only the four largest; without this a reader at the
-              top cannot see how much else is here. */}
-          <CategoryStrip categories={categories} />
-
-          {/* ── Zone B · four across ───────────────────────────────────────
-              A different rhythm from the zone above it, which is the whole
-              mechanism. Compact cards, so four fit where three used to. */}
-          <CardRow
-            label="More recent"
-            standfirst="Working notes, newest first."
-            href="/notebook/all"
-            posts={row.map(toCardPost)}
+          <HeadlineList
+            label="Start here"
+            posts={picks.map(toCardPost)}
+            showCategory
+            numbered
+            layout="picks"
           />
+          <CategoryStrip categories={categories} />
+        </div>
 
-          {/* ── Zone C · two tiles and a ranked list ───────────────────────
-              Tint, plain, ink across one row. The middle column is text only,
-              so the eye gets a rest between two filled blocks. */}
-          {features.length === 2 && (
-            <section className="nb-tilezone" aria-labelledby="nb-tiles-title">
-              <h2 id="nb-tiles-title" className="nb-vh">
-                Editor&rsquo;s selection
-              </h2>
-              <FeatureTile post={toCardPost(features[0])} kicker="Worth your time" tone="tint" />
-              {/* "Editor's ranking", never "Most read". `popularityScore` is a
-                  forecast and nothing here counts readers — types.ts. */}
-              <HeadlineList
-                label="Editor's ranking"
-                href="/notebook/all"
-                posts={ranked.map(toCardPost)}
-                showCategory
-                numbered
-              />
-              <FeatureTile post={toCardPost(features[1])} kicker="Also worth it" tone="ink" />
-            </section>
-          )}
+        <div className="nb-dark">
+          <div className="nb-wide nb-band">
+            <HeadlineList
+              label="Latest"
+              href="/notebook/all"
+              posts={brief.map(toCardPost)}
+              showCategory
+              thumbs
+              layout="latest"
+            />
 
-          {/* ── Zone D · the sections directory ────────────────────────────
-              Four columns of three headlines. The densest thing on the page and
-              the only zone allowed to repeat what the zones above used — it is
-              an index of sections, not a feed. */}
+            <CardRow
+              label="More recent"
+              standfirst="Working notes, newest first."
+              href="/notebook/all"
+              posts={row.map(toCardPost)}
+            />
+
+            {features.length === 2 && (
+              <section className="nb-tilezone" aria-labelledby="nb-tiles-title">
+                <h2 id="nb-tiles-title" className="nb-vh">
+                  Editor&rsquo;s selection
+                </h2>
+                <FeatureTile post={toCardPost(features[0])} kicker="Worth your time" tone="tint" />
+                {/* "Editor's ranking", never "Most read". `popularityScore` is a
+                    forecast and nothing here counts readers — types.ts. */}
+                <HeadlineList
+                  label="Editor's ranking"
+                  href="/notebook/all"
+                  posts={ranked.map(toCardPost)}
+                  showCategory
+                  numbered
+                />
+                <FeatureTile post={toCardPost(features[1])} kicker="Also worth it" tone="ink" />
+              </section>
+            )}
+
+          </div>
+        </div>
+
+        <div className="nb-wide nb-band">
           <SectionsZone
             sections={sections.map((s) => ({
               category: s.category,
@@ -254,45 +229,44 @@ export default function NotebookIndexPage() {
 
           <BrowseChips chips={chips} />
 
-          {/* ── Zone E · the remainder ─────────────────────────────────────
-              Rows rather than a fourth grid of cards — by this point the page
-              has already shown tiles, cards and headline lists, and another
-              grid would read as more of the same. `.nb-rows` fills to two
-              columns at this width, which keeps the rhythm changing one last
-              time: 3 · 4 · 3 · 4 · 2. */}
-          {latest.length > 0 && (
-            <section className="nb-zone" aria-labelledby="nb-latest-title">
-              <div className="nb-zone-head">
-                <div>
-                  <h2 id="nb-latest-title" className="nb-zone-title">
-                    Everything else
-                  </h2>
-                  <p className="nb-zone-standfirst">
-                    The rest of the notebook, newest first.
-                  </p>
+        </div>
+
+        <div className="nb-dark">
+          <div className="nb-wide nb-band">
+            {latest.length > 0 && (
+              <section className="nb-zone" aria-labelledby="nb-latest-title">
+                <div className="nb-zone-head">
+                  <div>
+                    <h2 id="nb-latest-title" className="nb-zone-title">
+                      Everything else
+                    </h2>
+                    <p className="nb-zone-standfirst">
+                      The rest of the notebook, newest first.
+                    </p>
+                  </div>
+                  {/* The interactive surface. This section only holds what the
+                      zones above did not use, so a filter here would search a
+                      fraction of the archive — /notebook/all is where the pool is
+                      genuinely everything. */}
+                  <Link href="/notebook/all" className="nb-zone-more">
+                    Browse all {posts.length} <span aria-hidden="true">→</span>
+                  </Link>
                 </div>
-                {/* The interactive surface. This section only holds what the
-                    zones above did not use, so a filter here would search a
-                    fraction of the archive — /notebook/all is where the pool is
-                    genuinely everything. */}
-                <Link href="/notebook/all" className="nb-zone-more">
-                  Browse all {posts.length} <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-              <ul className="nb-rows">
-                {latest.map((p) => (
-                  <ArticleRow key={p.slug} post={toCardPost(p)} />
-                ))}
-              </ul>
-              <Pagination page={1} totalPages={totalPages} />
-            </section>
-          )}
+                <ul className="nb-rows">
+                  {latest.map((p) => (
+                    <ArticleRow key={p.slug} post={toCardPost(p)} />
+                  ))}
+                </ul>
+                <Pagination page={1} totalPages={totalPages} />
+              </section>
+            )}
+          </div>
         </div>
       </main>
 
-      <PageFaq href="/notebook" variant="paper" surface="#ece5d8" />
-      <RelatedPages href="/notebook" variant="paper" surface="#ece5d8" />
-      <Contact variant="light" />
+      <PageFaq href="/notebook" variant="dark" surface="#101012" />
+      <RelatedPages href="/notebook" variant="dark" surface="#101012" />
+      <Contact variant="dark" />
     </MotionProvider>
   );
 }

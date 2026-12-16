@@ -1,5 +1,5 @@
 import Link from "next/link";
-import PostCover from "./PostCover";
+import PostCover, { HERO_SIZES } from "./PostCover";
 import { CATEGORY_ACCENT } from "@/lib/notebook/types";
 import type { CardPost } from "@/lib/notebook/card";
 
@@ -42,11 +42,12 @@ export default function ArticleCard({
           cover={post.cover}
           coverAlt={post.coverAlt}
           priority={priority}
+          sizes={priority ? HERO_SIZES : undefined}
           className="nb-card-cover"
         />
         <div className="nb-card-body">
           <p className="nb-card-meta">
-            <span className="nb-card-cat" style={{ color: CATEGORY_ACCENT[post.category] }}>
+            <span className="nb-card-cat" style={{ ["--tint" as string]: CATEGORY_ACCENT[post.category] }}>
               {post.category}
             </span>
             <span className="nb-card-sep">·</span>

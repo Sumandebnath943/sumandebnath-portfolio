@@ -1,24 +1,6 @@
-/* /notebook — the blog.
- *
- * **Paper register, not dark.** The first version of this page was near-black,
- * on the reasoning that the posts are mostly code and code reads better dark.
- * That optimised for the wrong thing: this is the one page on the site somebody
- * actually sits and *reads*, at length, and a long-form reading surface wants
- * paper. The code blocks stay dark inside it, which is where the contrast
- * earns its keep.
- *
- * The palette is lifted from .rz (app/resume/resume.css) on purpose — same
- * --paper, same --ink, same --clay. The blog should read as part of this site,
- * alongside /resume and /journey, rather than as an imported publishing tool.
- *
- * Prose is class-based here rather than Tailwind utilities. This is the one
- * place in the repo where that is the right call — long-form typography means a
- * dozen rules applied to a hundred elements, and utilities would put the
- * measure, rhythm and hanging punctuation decisions on every individual node.
- */
-
+/* Spotlight — shared typography and reading styles, scoped to /notebook.
+   Paper holds the masthead and closing material. Ink carries the prose. */
 .nb {
-  /* Same warm register as .rz — see the note above. */
   --nb-paper: #f2ece0;
   --nb-paper-deep: #e9e1d1;
   --nb-ink: #191512;
@@ -52,38 +34,9 @@
   --nb-rail: 17rem;
   --nb-gutter: 3.5rem;
   --nb-band: 58.5rem;
+  /* Reserve clear space for the portfolio's fixed tour and career tabs. */
+  --nb-edge: clamp(0px, 77rem - 100vw, 1rem);
 
-  /* ── The ember ramp ───────────────────────────────────────────────────────
-     Muted red into burnt orange, and the one colour family on the reading page
-     that does *not* follow the article's category. The answer block and the
-     contents list carry it on every post, so those two read the same whatever
-     section you are in — which is the point of them.
-
-     Every stop clears WCAG AA for cream body text. Measured: 7.53, 6.31 and
-     4.88 to one. The obvious brighter orange does not — #c26a2e scores 3.16 —
-     which is why the ramp stays in the dark half and ends at a burnt tone
-     rather than a bright one. Do not lighten the end stop without re-measuring. */
-  --nb-ember-1: #7d2d1b;
-  --nb-ember-2: #93401e;
-  --nb-ember-3: #9c4d1a;
-
-  /* ── The answer block's own ramp ─────────────────────────────────────────
-     Split from the ember ramp on 7 Sep 2026. The answer block used the same
-     three burnt-orange stops as the rail's table of contents, and against warm
-     cream paper that is an analogous pairing — a brown box on a beige page.
-     It read as dull, which for the one block on the page written to be quoted
-     is the wrong outcome.
-
-     Teal to emerald instead. It sits opposite clay on the wheel, so it is the
-     first genuinely saturated thing on a paper page rather than another warm
-     neutral, and the cool half of the spectrum is where "vibrant" and "calm"
-     can both be true at once. It is also the uncommon choice: blog UI reaches
-     for blue, grey or purple almost every time.
-
-     Every stop clears WCAG AA for cream body text — measured 7.94, 5.92 and
-     5.11 to one — using the same method as the ember ramp above. The ember
-     stops are untouched, so the rail's contents card keeps its warm identity
-     and the two blocks no longer look like the same component twice. */
   --nb-answer-1: #0b4a52;
   --nb-answer-2: #0f6360;
   --nb-answer-3: #16775c;
@@ -99,48 +52,23 @@
    which is what makes widening it from 44rem safe for the other four routes
    that import this stylesheet. */
 .nb-shell {
-  width: min(100% - 3rem, var(--nb-band));
+  width: min(100% - 3rem - var(--nb-edge), var(--nb-band));
   margin-inline: auto;
-}
-
-/* Masthead copy, held to the measure and left-aligned inside the band. The
-   band is wider than the text on purpose: the lede image fills it, the words
-   do not. 68 characters is the long end of comfortable for body text, and the
-   code blocks further down deliberately break out wider — a wrapped line in a
-   snippet costs more than a slightly wide column. */
-.nb-post-head {
-  max-width: var(--nb-measure);
+  position: relative;
+  right: calc(var(--nb-edge) / 2);
 }
 
 .nb-wide {
-  width: min(100% - 3rem, 72rem);
+  width: min(100% - 3rem - var(--nb-edge), 72rem);
   margin-inline: auto;
+  position: relative;
+  right: calc(var(--nb-edge) / 2);
 }
 
 /* ── Masthead ───────────────────────────────────────────────────────────── */
 
-/* `overflow: hidden` clips `BannerArt` to the masthead.
-
-   The art is `width: 100vw` centred on its host, and 100vw includes the
-   scrollbar — so on a page with a vertical scrollbar it is about 10px wider
-   than the visible area and hangs 5px off each edge. `body` carries
-   `overflow-x: hidden`, so this never produced a scrollbar, but it did leave
-   `documentElement.scrollWidth` 5px past `clientWidth` on every notebook route
-   while /about, /contact and /faq measured clean. Those hosts clip; these did
-   not.
-
-   Clipped here on `.nb-mast` rather than on `.sd-banner-host`, which
-   globals.css §sd-banner-host explicitly forbids: several hosts are
-   width-constrained (`max-w-3xl` on /privacy, `.jr-mast` at 74rem) and clipping
-   to the host would stop the art at the text column on those pages. `.nb-mast`
-   is full-bleed, so clipping to it costs nothing.
-
-   Safe because a masthead has no sticky descendants — the archive's sticky
-   sidebar is a sibling, not a child. See
-   /notebook/overflow-hidden-kills-position-sticky before copying this. */
 .nb-mast {
-  padding: 10rem 0 3rem;
-  border-bottom: 1px solid var(--nb-rule);
+  padding: 9.5rem 0 3.375rem;
   overflow: hidden;
 }
 
@@ -216,22 +144,8 @@
   --nb-accent-deep: color-mix(in srgb, var(--nb-accent, var(--nb-clay)) 90%, #000);
 }
 
-/* ── The extractable answer ─────────────────────────────────────────────────
-   Sits directly under the H1 and is the single most important block on the
-   page. It is what an answer engine lifts, so it is marked up as its own
-   element with its own `data-` hook rather than being an indistinguishable
-   first paragraph. Visually it is a pull-quote; structurally it is the summary
-   the whole post exists to support.
-
-   **The ember ramp, not the category accent.** It was a 3.5%-black wash with a
-   hairline, which made the most important block on the page also the faintest
-   thing on it. It then took the article's accent, which put a solid teal panel
-   at the top of every Marketing & AI post — the colour was right in principle
-   and wrong in practice, because the block a reader meets first should not
-   change temperature by section.
-
-   Warm, fixed, and the same on all twenty-six. Every stop of the ramp clears AA
-   for the cream it carries; see the note on the tokens. */
+/* The first block after the H1 is also the article's speakable answer.
+   Keep the teal panel consistent across categories. */
 .nb-answer {
   margin: 2.5rem 0 0;
   padding: 1.5rem 1.75rem;
@@ -243,7 +157,7 @@
     var(--nb-answer-2) 52%,
     var(--nb-answer-3) 100%
   );
-  border-radius: 0.9rem;
+  border-radius: 0.32rem;
   /* A hairline of the light end, so the block has an edge against paper rather
      than floating. */
   box-shadow: inset 0 0 0 1px rgba(237, 231, 218, 0.14);
@@ -256,13 +170,12 @@
   margin: 0;
 }
 
-.nb-answer-label {
+.nb-answer .nb-answer-label {
   font-family: var(--font-dm-mono), ui-monospace, monospace;
   font-size: 0.625rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--nb-cream);
-  opacity: 0.72;
   margin: 0 0 0.75rem;
 }
 
@@ -969,28 +882,8 @@
   color: var(--nb-ink-soft);
 }
 
-/* The blog index's banner. Wider and shallower than an article masthead: the
-   featured article underneath is the page's real hero, so this only has to
-   establish what the section is and get out of the way. The tint separates it
-   from the cards below without needing a hard rule. */
-.nb-mast--blog {
-  padding: 9.5rem 0 3rem;
-  background: linear-gradient(180deg, var(--nb-paper-deep) 0%, var(--nb-paper) 100%);
-  border-bottom: 1px solid var(--nb-rule);
-}
-
-.nb-mast--blog .nb-title {
-  max-width: 22ch;
-}
-
-/* The article masthead. A modifier rather than an edit to `.nb-mast`, which the
-   index and both archive routes also use.
-
-   The rule at the foot goes: the lede image immediately below it is a far
-   stronger divider than a hairline, and running both reads as indecision. */
 .nb-mast--post {
-  padding: 9.5rem 0 0;
-  border-bottom: 0;
+  padding-bottom: 0;
 }
 
 /* ── Reading surface, rebuilt 26 Aug 2026 ───────────────────────────────────
@@ -1043,14 +936,7 @@
    that is a no-op rather than a crop. Nothing here fixes up a derivative after
    the fact or hides transparent padding, which is what PAGE_OPTIMIZATION §4.2
    forbids. */
-.nb-cover {
-  aspect-ratio: 3 / 2;
-  width: 100%;
-  margin: 2.5rem 0 0;
-  border: 1px solid var(--nb-rule);
-  border-radius: 0.9rem;
-  overflow: hidden;
-}
+.nb-cover { aspect-ratio: 3 / 2; border-radius: 0.32rem; }
 
 /* ── Two-column reading layout ──────────────────────────────────────────────
    The prose column is the measure and nothing here widens it. The rail beside
@@ -1062,8 +948,10 @@
 
    Nothing here pins any more — see the note on `.nb-read-rail .nb-toc`. */
 .nb-read {
-  width: min(100% - 3rem, var(--nb-band));
+  width: min(100% - 3rem - var(--nb-edge), var(--nb-band));
   margin-inline: auto;
+  position: relative;
+  right: calc(var(--nb-edge) / 2);
   display: grid;
   grid-template-columns: minmax(0, var(--nb-measure)) var(--nb-rail);
   gap: var(--nb-gutter);
@@ -1074,7 +962,7 @@
      the prose column carried `.nb-body`'s 1rem plus the facts table's 3rem
      while the rail carried nothing, so the contents card sat 4rem higher than
      the panel beside it. */
-  padding-top: 3.25rem;
+  padding-block: 3.25rem 4rem;
 }
 
 /* Whatever lands first in either column starts at the grid's top edge. Written
@@ -1107,51 +995,30 @@
    Nothing on this page pins now. The rail is a column of five things that
    travel with the prose, which is what The Conversation does and what the
    reading-progress bar at the top of the viewport already covers. */
-/* The contents card carries the ember ramp too, at a wash rather than at full
-   strength — it sits beside the prose the whole way down the article and a
-   second solid panel would compete with the answer block rather than rhyme
-   with it. The bar across the top is the only part at full saturation. */
+
 .nb-read-rail .nb-toc {
   margin: 0 0 2rem;
-  padding-top: 1.5rem;
-  position: relative;
-  overflow: hidden;
-  border-color: rgba(125, 45, 27, 0.24);
-  background: linear-gradient(
-    168deg,
-    rgba(156, 77, 26, 0.13) 0%,
-    rgba(125, 45, 27, 0.07) 46%,
-    rgba(125, 45, 27, 0.02) 100%
-  );
+  padding: 1.25rem 0;
+  border: none;
+  border-top: 1px solid var(--nb-rule-strong);
+  border-radius: 0;
 }
-
-.nb-read-rail .nb-toc::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--nb-ember-1) 0%,
-    var(--nb-ember-2) 50%,
-    var(--nb-ember-3) 100%
-  );
+.nb-read-rail .nb-toc-label, .nb-read-rail .nb-rail-label {
+  font: 400 1.6875rem/1.1 var(--font-instrument), Georgia, serif;
+  text-transform: none;
+  color: var(--nb-ink);
+  letter-spacing: normal;
 }
-
-.nb-read-rail .nb-toc .nb-toc-label {
-  color: var(--nb-ember-1);
+.nb-toc li { margin: 0; border-bottom: 1px solid var(--nb-rule); }
+.nb-read-rail .nb-toc a {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
 }
-
-/* The numerals were the same mute grey as the text, which made the list read as
-   one block of type. In the ramp they become the thing the eye lands on. */
-.nb-read-rail .nb-toc a::before {
-  color: var(--nb-ember-3);
-  opacity: 0.9;
-}
-
-.nb-read-rail .nb-toc a:hover {
-  color: var(--nb-ember-1);
-}
+.nb-read-rail .nb-toc a::before, .nb-read-rail .nb-toc a:hover { color: var(--nb-clay); }
 
 /* Below this the rail cannot earn its width; the list returns to the flow above
    the prose, which is where it was before and is correct on a phone.
@@ -1163,11 +1030,11 @@
   /* The band collapses to the measure with it, so the masthead keeps its
      alignment and the lede stops being a breakout. */
   .nb-shell {
-    width: min(100% - 3rem, var(--nb-measure));
+    width: min(100% - 3rem - var(--nb-edge), var(--nb-measure));
   }
   .nb-read {
-    width: min(100% - 3rem, var(--nb-measure));
-    grid-template-columns: 1fr;
+    width: min(100% - 3rem - var(--nb-edge), var(--nb-measure));
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
   /* The wrapper stops generating a box, so its five modules become grid items
@@ -1495,11 +1362,7 @@
   color: var(--nb-cream);
 }
 
-.nb-share-btn--primary:hover {
-  background: var(--nb-ink);
-  border-color: var(--nb-ink);
-  color: var(--nb-cream);
-}
+.nb-share-btn--primary:hover { background: var(--nb-ink); color: var(--nb-paper); }
 
 /* Height is reserved whether or not there is a message, so the failure state
    cannot shift the modules below it. */
@@ -1549,7 +1412,7 @@
    then one on the way down, so it never produces a 190px card. */
 .nb-end-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem 2rem;
   list-style: none;
   margin: 0;
@@ -1654,3 +1517,136 @@
     padding: 1.5rem;
   }
 }
+
+/* A scoped palette keeps the portfolio navigation and other routes intact. */
+.nb-site { display: contents; }
+.nb-site nav [style*="#7B61FF" i] {
+  --c: #ffb782 !important;
+  --cb: #ff803b20 !important;
+  --cr: #ff803b55 !important;
+  color: var(--c);
+  background-color: var(--cb);
+}
+.nb-site nav :is([style*="#A78BFA" i], [style*="#8B5CF6" i]) {
+  --c: #ffb782 !important;
+  --cb: #ff803b20 !important;
+  --cr: #ff803b55 !important;
+}
+.nb-site ::selection { background: #ffc395; color: #1c100a; }
+.nb-site :focus-visible { outline: 2px solid #da5620; outline-offset: 3px; }
+.nb :is(.nb-cover, .nb-compact-cover, .nb-card-cover, .nb-row-cover, .nb-hl-cover, .nb-lead-cover, .nb-tile-cover) img {
+  filter: url(#nb-amber);
+}
+.nb-dark {
+  color-scheme: dark;
+  --nb-paper: #0c0c0c;
+  --nb-paper-deep: #222221;
+  --nb-ink: #fffaf2;
+  --nb-ink-soft: #dedbd6;
+  --nb-ink-mute: #bcb9b5;
+  --nb-clay: #ffad74;
+  --nb-rule: #ffffff26;
+  --nb-rule-strong: #ffffff52;
+  --nb-surface: #ffffff0a;
+  --nb-void: #202021;
+  color: var(--nb-ink);
+  background: var(--nb-paper);
+}
+.nb-dark :is(.nb-card-cat, .nb-compact-cat, .nb-hl-cat, .nb-hl-label) {
+  color: color-mix(in srgb, var(--tint, #87441c), white 65%);
+}
+.nb-band { padding-block: 3.5rem; }
+.nb-mast nav ol { color: var(--nb-ink-mute); }
+.nb-mast nav [aria-current] { color: var(--nb-ink); }
+.nb-post-head {
+  display: grid;
+  grid-template-columns: minmax(0, var(--nb-measure)) minmax(0, 1fr);
+  gap: 0 var(--nb-gutter);
+}
+.nb-post-head > :is(nav, h1) { grid-column: 1 / -1; }
+.nb-post-head h1 { max-width: 53rem; margin-bottom: 0; }
+.nb-post-head .nb-dateline {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem 0;
+  border-block: 1px solid var(--nb-rule-strong);
+}
+.nb-post-head .sep { display: none; }
+.nb-byline {
+  order: -2;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  color: var(--nb-ink);
+}
+.nb-byline img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; }
+.nb-byline-category { order: -1; color: var(--nb-accent); text-transform: uppercase; letter-spacing: .08em; }
+.nb-cover-band {
+  padding-top: 2.5rem;
+  background: linear-gradient(to top, #101012 min(20vw, 13rem), transparent 0);
+}
+.nb-reading {
+  --nb-paper: #101012;
+  --nb-accent: var(--nb-clay);
+  --nb-accent-wash: var(--nb-surface);
+  --nb-accent-line: var(--nb-rule-strong);
+}
+.nb-reading .nb-promote { --promo: var(--nb-clay) !important; }
+.nb-body .nb-link { color: var(--nb-clay); }
+.nb-notes { max-width: var(--nb-measure); }
+.nb-notes .nb-faq:first-child { padding-top: 0; border: 0; }
+.nb-art .nb-end-author { padding-inline: 0; background: none; border-top: 1px solid var(--nb-rule); border-radius: 0; }
+.nb-end-author :is(.nb-end-kicker,.nb-end-name,.nb-end-links .nb-link) { color: var(--nb-ink); }
+.nb-end-author :is(.nb-end-bio,.nb-end-links .sep) { color: var(--nb-ink-soft); }
+.nb-end-author .nb-link:hover { color: var(--nb-clay); }
+.nb .nb-end-h { font: 700 1.625rem/1.15 var(--font-manrope), sans-serif; text-transform: none; letter-spacing: -.035em; color: var(--nb-ink); }
+:is(.nb-cardrow,.nb-end-grid) .nb-compact-link { display: flex; flex-direction: column-reverse; gap: 1rem; }
+:is(.nb-cardrow,.nb-end-grid) .nb-compact-cover { width: 100%; border: 0; }
+:is(.nb-cardrow,.nb-end-grid) .nb-compact-title {
+  display: block;
+  font-size: 1.0625rem;
+  letter-spacing: -.02em;
+  line-height: 1.4;
+}
+.nb-compact-cat { font-size: .6875rem; letter-spacing: .075em; }
+@media (max-width: 64rem) {
+  .nb-post-head { display: block; }
+  .nb-post-head .nb-dateline { flex-flow: row wrap; margin-top: 0; border-top: none; }
+  .nb-byline { flex-basis: 100%; margin: 0; }
+  .nb-byline img { width: 2.25rem; }
+  .nb-byline-category { flex-basis: 100%; }
+  .nb-read-rail .nb-toc { padding: 1.25rem; background: var(--nb-surface); }
+}
+@media (max-width: 35rem) {
+  .nb-end-grid { grid-template-columns: 1fr; }
+  .nb-answer { padding: 1.25rem; }
+}
+
+/* No JavaScript or scroll handlers. Unsupported browsers render the final state. */
+@media (prefers-reduced-motion: no-preference) {
+  .nb :is(.nb-compact-cover,.nb-card-cover,.nb-lead-cover,.nb-hl-cover,.nb-tile-cover,.nb-row-cover) img {
+    transition: scale .55s cubic-bezier(.22,1,.36,1);
+  }
+  .nb a:hover > .relative img { scale: 1.025; }
+  @supports (animation-timeline: view()) {
+    .nb :is(.nb-cover, .nb-lead-cover, .nb-card-cover, .nb-tile-cover, .nb-cardrow .nb-compact-cover, .nb-hl-cover) {
+      animation: nb-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry-crossing 0px entry-crossing 150px;
+    }
+    .nb :is(.nb-zone-head, .nb-hl-head)::after {
+      animation: nb-rule linear both;
+      animation-timeline: view();
+      animation-range: entry-crossing 0px entry-crossing 300px;
+    }
+  }
+}
+@keyframes nb-arrive { from { transform: translateY(16px) scale(.985); } to { transform: none; } }
+@keyframes nb-rule { from { transform: scaleX(.12); } to { transform: none; } }

@@ -75,8 +75,8 @@ export default function NotebookAllPage() {
 
       <main className="nb">
         <header className="nb-mast nb-mast--blog sd-banner-host">
-          <BannerArt seed="/notebook/all" accent="#7B61FF" form="halftone" variant="paper" />
-          <div className="nb-wide">
+          <BannerArt seed="/notebook/all" accent="#c84b16" form="halftone" variant="paper" />
+          <div className="nb-wide nb-mast-grid">
             <Breadcrumbs
               trail={[
                 { label: "Notebook", href: "/notebook" },
@@ -94,16 +94,18 @@ export default function NotebookAllPage() {
           </div>
         </header>
 
-        <div className="nb-wide" style={{ paddingBlock: "3rem 5rem" }}>
-          {/* Every article is server-rendered into this page before any
-              filtering runs, so a client without JavaScript still sees the
-              complete archive rather than an empty shell with controls. */}
-          <BrowseAll posts={posts.map(toCardPost)} categories={categories} tags={tags} />
+        <div className="nb-dark">
+          <div className="nb-wide nb-band">
+            {/* Every article is server-rendered into this page before any
+                filtering runs, so a client without JavaScript still sees the
+                complete archive rather than an empty shell with controls. */}
+            <BrowseAll posts={posts.map(toCardPost)} categories={categories} tags={tags} />
+          </div>
         </div>
       </main>
 
       <RelatedPages href="/notebook" variant="paper" surface="#ece5d8" />
-      <Contact variant="light" />
+      <Contact variant="dark" />
     </MotionProvider>
   );
 }

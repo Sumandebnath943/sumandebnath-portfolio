@@ -1,38 +1,8 @@
 import Link from "next/link";
-import PostCover from "./PostCover";
+import PostCover, { HERO_SIZES } from "./PostCover";
 import CompactCard from "./CompactCard";
 import { CATEGORY_ACCENT, categorySlug, type Category } from "@/lib/notebook/types";
 import type { CardPost } from "@/lib/notebook/card";
-
-/**
- * The front page's furniture.
- *
- * All server components. Nothing here is interactive — a zone is a heading and
- * some links — so none of it needs to reach the browser. Browsing happens
- * through real routes (`/notebook/category/<slug>`, `/notebook/page/<n>`) which
- * are crawlable, linkable and survive JavaScript being off.
- *
- * ## What changed, and why
- *
- * This was five identical three-up grids stacked down the page, and it read as
- * one canvas regardless of what was in them. Studying HBR's front page against
- * it, the difference turned out not to be the card design at all. Three
- * mechanisms do the work:
- *
- *   1. **No two adjacent zones share a column count.** HBR runs 605/302/302,
- *      then four across, then three, then 124/745/261, then four. The rhythm
- *      changing is what stops the page reading as a list. Measured here at
- *      1152px the zones come out 499/290/290, then 4x264, then 3x362, then
- *      4x264, then 2x566 — 3 · 4 · 3 · 4 · 2.
- *   2. **The text-only headline list.** A section name and three or four
- *      headlines, hairline-ruled, no images. It is the densest unit available
- *      and this page had none of them — twelve links in the height one card row
- *      was using for three.
- *   3. **The thumbnail-right compact card**, which is `CompactCard`, written
- *      for the article rail in step 2 and reused here.
- *
- * `Rail` and `FeaturedHero` are gone with the grids they existed to draw.
- */
 
 function formatDate(iso: string): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
@@ -74,16 +44,10 @@ function ZoneHead({
   );
 }
 
-/**
- * The lead story. One per front page, and the only card given `priority`.
- *
- * Cover on top rather than beside the text: it sits in the widest column of the
- * opening zone, not across the full page, so a side-by-side split would leave
- * the headline about fourteen characters wide.
- */
+/** One priority cover and one link for the entire feature. */
 export function LeadStory({ post }: { post: CardPost }) {
   return (
-    <article className="nb-lead" style={{ ["--tint" as string]: CATEGORY_ACCENT[post.category] }}>
+    <article className="nb-lead">
       <Link href={`/notebook/${post.slug}`} className="nb-lead-link">
         <PostCover
           slug={post.slug}
@@ -91,36 +55,30 @@ export function LeadStory({ post }: { post: CardPost }) {
           cover={post.cover}
           coverAlt={post.coverAlt}
           priority
-          sizes="(max-width: 60rem) calc(100vw - 3rem), 620px"
+          sizes={HERO_SIZES}
           className="nb-lead-cover"
         />
-        <p className="nb-card-meta">
-          <span className="nb-card-cat" style={{ color: CATEGORY_ACCENT[post.category] }}>
-            {post.category}
+        <div className="nb-lead-copy">
+          <p className="nb-card-meta">
+            <span className="nb-card-cat" style={{ ["--tint" as string]: CATEGORY_ACCENT[post.category] }}>
+              {post.category}
+            </span>
+            <span className="nb-card-sep">·</span>
+            <span>{formatDate(post.published)}</span>
+            <span className="nb-card-sep">·</span>
+            <span>{post.readingMinutes} min</span>
+          </p>
+          <h2 className="nb-lead-title">{post.title}</h2>
+          <p className="nb-lead-excerpt">{post.answer}</p>
+          <span className="nb-lead-cta">
+            Read the article <span aria-hidden="true">→</span>
           </span>
-          <span className="nb-card-sep">·</span>
-          <span>{formatDate(post.published)}</span>
-          <span className="nb-card-sep">·</span>
-          <span>{post.readingMinutes} min</span>
-        </p>
-        <h2 className="nb-lead-title">{post.title}</h2>
-        <p className="nb-lead-excerpt">{post.answer}</p>
-        <span className="nb-lead-cta">
-          Read the article <span aria-hidden="true">→</span>
-        </span>
+        </div>
       </Link>
     </article>
   );
 }
 
-/**
- * A section name and its headlines. No images, hairline rules between.
- *
- * The densest unit on the page and the one that was missing. Used three times
- * and in three registers: the newest-articles column beside the lead story, the
- * ranked list in the middle of the tile zone, and every column of the sections
- * directory.
- */
 export function HeadlineList({
   label,
   href,
@@ -129,7 +87,7 @@ export function HeadlineList({
   showCategory = false,
   numbered = false,
   thumbs = false,
-  tone = "plain",
+  layout = "list",
 }: {
   label: string;
   href?: string;
@@ -139,23 +97,15 @@ export function HeadlineList({
    *  where every entry would carry the same word. */
   showCategory?: boolean;
   numbered?: boolean;
-  /**
-   * A 4rem thumbnail to the right of each headline.
-   *
-   * Not on every list. The two numbered lists — "Start here" and the ranking —
-   * already carry a visual device in the numerals, and adding pictures to them
-   * would leave the page with nothing that is purely type. Recency and the
-   * sections directory take the thumbnails; the ranked lists stay text.
-   */
   thumbs?: boolean;
-  tone?: "plain" | "ink";
+  layout?: "list" | "picks" | "latest";
 }) {
   if (posts.length === 0) return null;
   const id = `hl-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
   return (
     <section
-      className={`nb-hl nb-hl--${tone}`}
+      className={`nb-hl nb-hl--${layout}`}
       aria-labelledby={id}
       style={accent ? ({ ["--tint" as string]: accent }) : undefined}
     >
@@ -174,10 +124,7 @@ export function HeadlineList({
           thumbs ? " nb-hl-list--thumb" : ""
         }`}
       >
-        {posts.map((p) => (
-          // The per-item tint drives the left rule in `.nb-hl-list > li`. The
-          // category label was already coloured, but at 10px it read as grey —
-          // a rule down the edge is what makes the list scannable by category.
+        {posts.map((p, index) => (
           <li key={p.slug} style={{ ["--tint" as string]: CATEGORY_ACCENT[p.category] }}>
             <Link href={`/notebook/${p.slug}`} className="nb-hl-link">
               {/* The text is wrapped whether or not there is a thumbnail, so
@@ -185,20 +132,26 @@ export function HeadlineList({
                   beside rather than having to place three loose children. */}
               <span className="nb-hl-text">
                 {showCategory && (
-                  <span className="nb-hl-cat" style={{ color: CATEGORY_ACCENT[p.category] }}>
+                  <span className="nb-hl-cat">
                     {p.category}
                   </span>
                 )}
                 <span className="nb-hl-title">{p.title}</span>
                 <span className="nb-hl-meta">{p.readingMinutes} min</span>
               </span>
-              {thumbs && (
+              {(thumbs || layout === "picks") && (
                 <PostCover
                   slug={p.slug}
                   category={p.category}
                   cover={p.cover}
                   coverAlt={p.coverAlt}
-                  sizes="64px"
+                  sizes={
+                    layout === "picks"
+                      ? "(max-width: 720px) 35vw, (max-width: 1200px) 31vw, 368px"
+                      : layout === "latest" && index === 0
+                        ? "(max-width: 720px) calc(100vw - 64px), (max-width: 1200px) 46vw, 547px"
+                        : layout === "latest" ? "108px" : "76px"
+                  }
                   className="nb-hl-cover"
                 />
               )}
@@ -210,13 +163,6 @@ export function HeadlineList({
   );
 }
 
-/**
- * A row of compact cards, four across.
- *
- * `CompactCard` is the thumbnail-right shape from the article rail. At roughly
- * 260px a column it fits four where the old card fitted three, and the image
- * turned on its side is what buys the fourth.
- */
 export function CardRow({
   label,
   standfirst,
@@ -237,9 +183,10 @@ export function CardRow({
       <ul className="nb-cardrow">
         {posts.map((p) => (
           <li key={p.slug}>
-            {/* The thumbnail is 5.5rem here as it is in the rail — the column
-                is wider, the image is not. */}
-            <CompactCard post={p} sizes="88px" />
+            <CompactCard
+              post={p}
+              sizes="(max-width: 560px) calc(100vw - 64px), (max-width: 928px) 47vw, (max-width: 1200px) 23vw, 270px"
+            />
           </li>
         ))}
       </ul>
@@ -247,13 +194,6 @@ export function CardRow({
   );
 }
 
-/**
- * A single article given a whole tile, tinted or ink.
- *
- * The flanks of the third zone. Alternating a filled tile, a plain list and a
- * dark tile across one row is the device that keeps the middle of the page from
- * going flat — the same `tone` idea the article rail uses, at page scale.
- */
 export function FeatureTile({
   post,
   kicker,
@@ -270,6 +210,14 @@ export function FeatureTile({
     >
       <Link href={`/notebook/${post.slug}`} className="nb-tile-link">
         <p className="nb-tile-kicker">{kicker}</p>
+        <PostCover
+          slug={post.slug}
+          category={post.category}
+          cover={post.cover}
+          coverAlt={post.coverAlt}
+          sizes="(max-width: 560px) calc(100vw - 64px), (max-width: 928px) 46vw, (max-width: 1200px) 30vw, 363px"
+          className="nb-tile-cover"
+        />
         <h2 className="nb-tile-title">{post.title}</h2>
         <p className="nb-tile-excerpt">{post.answer}</p>
         <span className="nb-tile-meta">
@@ -370,12 +318,12 @@ export function ArticleRow({ post }: { post: CardPost }) {
           category={post.category}
           cover={post.cover}
           coverAlt={post.coverAlt}
-          sizes="(max-width: 40rem) 30vw, 12rem"
+          sizes="(max-width: 45rem) 29vw, (max-width: 62rem) 25vw, 220px"
           className="nb-row-cover"
         />
         <div className="nb-row-body">
           <p className="nb-card-meta">
-            <span className="nb-card-cat" style={{ color: CATEGORY_ACCENT[post.category] }}>
+            <span className="nb-card-cat" style={{ ["--tint" as string]: CATEGORY_ACCENT[post.category] }}>
               {post.category}
             </span>
             <span className="nb-card-sep">·</span>
