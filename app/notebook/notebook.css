@@ -1629,6 +1629,16 @@
   .nb-answer { padding: 1.25rem; }
 }
 
+/* Keep the opening image out of the scroll timeline. The remaining covers
+   have reserved aspect ratios, so their contents can paint as they approach. */
+.nb-mast, .nb-lead {
+  contain: layout paint;
+  overflow-clip-margin: 6px;
+}
+.nb :is(.nb-hl-cover, .nb-tile-cover, .nb-compact-cover, .nb-row-cover) {
+  content-visibility: auto;
+}
+
 /* No JavaScript or scroll handlers. Unsupported browsers render the final state. */
 @media (prefers-reduced-motion: no-preference) {
   .nb :is(.nb-compact-cover,.nb-card-cover,.nb-lead-cover,.nb-hl-cover,.nb-tile-cover,.nb-row-cover) img {
@@ -1636,7 +1646,7 @@
   }
   .nb a:hover > .relative img { scale: 1.025; }
   @supports (animation-timeline: view()) {
-    .nb :is(.nb-cover, .nb-lead-cover, .nb-card-cover, .nb-tile-cover, .nb-cardrow .nb-compact-cover, .nb-hl-cover) {
+    .nb :is(.nb-category .nb-card:not(:first-child) .nb-card-cover, .nb-tile-cover, .nb-cardrow .nb-compact-cover, .nb-hl-cover, .nb-end-grid .nb-compact-cover) {
       animation: nb-arrive linear both;
       animation-timeline: view();
       animation-range: entry-crossing 0px entry-crossing 150px;
