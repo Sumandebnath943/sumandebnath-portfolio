@@ -240,10 +240,7 @@ export default async function NotebookPostPage({
                 <span className="sep">·</span>
                 <span>{post.readingMinutes} min read</span>
                 <span className="sep">·</span>
-                <span className="nb-byline">
-                  <Image src="/profile/portrait.webp" alt="Suman Debnath" width={48} height={48} />
-                  Suman Debnath
-                </span>
+                <span className="nb-byline">Suman Debnath</span>
               </div>
             </div>
           </header>

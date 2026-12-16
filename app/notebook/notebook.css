@@ -1586,13 +1586,19 @@
   font-weight: 650;
   color: var(--nb-ink);
 }
-.nb-byline img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; }
+.nb-byline::before {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: var(--nb-clay);
+}
 .nb-byline-category { order: -1; color: var(--nb-accent); text-transform: uppercase; letter-spacing: .08em; }
 .nb-cover-band {
   padding-top: 2.5rem;
   background: linear-gradient(to top, #101012 min(20vw, 13rem), transparent 0);
 }
 .nb-reading {
+  contain: layout style;
   --nb-paper: #101012;
   --nb-accent: var(--nb-clay);
   --nb-accent-wash: var(--nb-surface);
@@ -1620,7 +1626,6 @@
   .nb-post-head { display: block; }
   .nb-post-head .nb-dateline { flex-flow: row wrap; margin-top: 0; border-top: none; }
   .nb-byline { flex-basis: 100%; margin: 0; }
-  .nb-byline img { width: 2.25rem; }
   .nb-byline-category { flex-basis: 100%; }
   .nb-read-rail .nb-toc { padding: 1.25rem; background: var(--nb-surface); }
 }
@@ -1631,7 +1636,7 @@
 
 /* Keep the opening image out of the scroll timeline. The remaining covers
    have reserved aspect ratios, so their contents can paint as they approach. */
-.nb-mast, .nb-lead {
+.nb-mast:not(.nb-mast--post), .nb-lead, .nb-cover-band {
   contain: layout paint;
   overflow-clip-margin: 6px;
 }
@@ -1646,7 +1651,7 @@
   }
   .nb a:hover > .relative img { scale: 1.025; }
   @supports (animation-timeline: view()) {
-    .nb :is(.nb-category .nb-card:not(:first-child) .nb-card-cover, .nb-tile-cover, .nb-cardrow .nb-compact-cover, .nb-hl-cover, .nb-end-grid .nb-compact-cover) {
+    .nb :is(.nb-category .nb-card:not(:first-child) .nb-card-cover, .nb-tile-cover, .nb-cardrow .nb-compact-cover, .nb-hl-cover) {
       animation: nb-arrive linear both;
       animation-timeline: view();
       animation-range: entry-crossing 0px entry-crossing 150px;
