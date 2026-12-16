@@ -4,9 +4,14 @@ Where the project stands, what changed most recently, and what is worth doing
 next. For how the system is built read **PROJECT_BIBLE.md**; for how the site
 writes and what each page argues read **PORTFOLIO_HANDOFF.md**.
 
-**Last updated:** 16 November 2026
+**Last updated:** 17 December 2026
 **Branch:** `main`. Check `git log --oneline @{u}..` before offering a push — this line goes stale.
-**Last session (16 Nov 2026):** `/experience`, built with Google Antigravity on 12 Nov, audited and rebuilt as a "scale wall" — it named the AWS namesake, claimed `/resume`'s question, and stated three facts the rest of the site contradicts (§1.35). Pushed and verified live. Then: `ai-catalog.json` back to eight entries, the `llms-full.txt` biography squared with the résumé, three titles inside budget, and the unrecorded 31 Oct PixelVille: Next Dimension session written up (§1.36). **Audit anything Antigravity makes against the playbooks** — its output looks finished and breaks the rules silently.
+**Last session (16–17 Dec 2026)** — Spotlight shipped to the notebook index,
+article readers, and archives at `a232ee0`. All 48 notebook pages passed the
+pre-deployment content and metadata comparison. Live PageSpeed found high
+blocking time, and local traces reproduced the mascot's WebGL startup stall
+on a pre-Spotlight article. See §1.40 and `PAGE_OPTIMIZATION.md` §2.1.
+**Earlier session (16 Nov 2026):** `/experience`, built with Google Antigravity on 12 Nov, audited and rebuilt as a "scale wall" — it named the AWS namesake, claimed `/resume`'s question, and stated three facts the rest of the site contradicts (§1.35). Pushed and verified live. Then: `ai-catalog.json` back to eight entries, the `llms-full.txt` biography squared with the résumé, three titles inside budget, and the unrecorded 31 Oct PixelVille: Next Dimension session written up (§1.36). **Audit anything Antigravity makes against the playbooks** — its output looks finished and breaks the rules silently.
 **Session before (26 Oct 2026):** 35th notebook article (Post #2 of the 10-article queue) published with its hero cover — `ai-catalog-1-0-schema-changes` ("6 schema changes between AI Catalog 0.2 and 1.0 that break static audits", §1.32).
 **Session before (23 Oct 2026):** That One Crawler page brought up to the product's 22 Oct accuracy overhaul — every figure, a new AI-agents section, Prompt to improve, six tools, five engineering notes, and all sixteen screenshots recaptured from the live app (§1.34).
 **Session before (22 Oct 2026):** That One Crawler page and a new Portfolio → Crawlers menu (Crawl Daddy is an external link); then NUNO and That One Crawler wired into every surface that had been left out (§1.33).
@@ -93,7 +98,7 @@ Recent history, newest first, gives an accurate picture of the trajectory:
 
 | Area | State |
 |---|---|
-| **Notebook** (`/notebook`) | **5 posts → 26**, 26 Aug (§1.9), **27** on 29 Aug (§1.20), **33** on 11–12 Sep (§1.26), **34** on 19 Oct (`nextjs-markdown-content-negotiation`), **35** on 26 Oct (`ai-catalog-1-0-schema-changes`, §1.32). Rebuilt as a publication (§1.11), then **redesigned end to end** (§1.12): the reading page on one band with a five-module rail, colour driven by category accent, pull-quotes and in-article promo cards; the front page recomposed into five zones on a 3·4·3·4·2 rhythm. Six routes — the architecture lives in **`PROJECT_BIBLE.md` §6.8**. **Read `BLOG_GUIDELINES.md` before touching a post and `NOTEBOOK_COVERS.md` before making an image** — both changed on 11 Sep. **Every cover slot is 3:2 as of §1.26**; the 16:9 lede and 5:3 card are gone, and the "one cover outside the house style" from §1.20 turned out to be the house style arriving early. One thing outstanding: the serif — see the end of §1.12. |
+| **Notebook** (`/notebook`) | 37 articles across eight categories at the Spotlight release. The index, reading pages, category archives, full archive, and numbered archive use Spotlight (§1.40). See `PROJECT_BIBLE.md` §6.8 for the current layout, `BLOG_GUIDELINES.md` for content, and `NOTEBOOK_COVERS.md` for the 3:2 image workflow. |
 | **Syndication / off-site** | Opened 27 Aug (§1.15), first article shipped 7–8 Sep (§1.23): `what-ai-agents-cost-to-run` on **dev.to, Medium and Hashnode**, all three canonicalised here and all three verified. **Medium self-canonicalises silently — always fetch the tag.** Per-platform rules, the metadata copy-vs-differentiate rule and the JPEG-twin constraint are in **`AEO_PLAYBOOK.md` §6 item 4**; **§6.2 covers cadence** — there is no posting schedule for original work (event-driven, 8–12 a year) and syndication lags publication by 3–7 days. **The 1:1 rule was overturned in one direction on 11 Sep** (§1.26): anything *syndicated* is still a canonical'd copy, but **five Medium exclusives are originals with no copy here and never will have one**. **The canonical is therefore inverted between the two sets** — syndicated copies point home; Medium originals keep Medium's own self-canonical, because "originally published elsewhere" would point at a 404. Getting this backwards is the easiest mistake in the whole process. Read both before syndicating the next one. |
 | **Machine-readable identity** | Audited 25 Aug against Vercel's Is Agentic, **79 → 83** (§1.8). **Nine profiles as of 7 Sep**, each declared three ways — `sameAs`, `rel="me"`, footer pills — with Medium and Hashnode added once their profiles pointed back (§1.23). Nine is the ceiling for the pill row. The `Person` and `WebSite` JSON-LD were emitted through `next/script` and existed only once JavaScript had run — now literal tags on all 26 routes. House of Namus added as a real `Organization`. Markdown content negotiation was **refused on purpose**; the reasoning and the one condition for revisiting it are in `AEO_PLAYBOOK.md` §8. |
 | **Profile** (`/profile`) | Built 23 Aug over two passes, extended 24 Aug with four more sections (§1.6), and given a **statement wall** 28 Aug (§1.19) — a baked ASCII portrait, ~175vh, flowing on a capped canvas, with three lines rising off it. The only light page on the site — ruled cream paper, a 280vh pinned hero that zooms into a drawn monitor, a word reveal, and a conveyor street with a walking robot. Modelled on a reference the user supplied, then pulled back towards the site's own type, pills, accents and closing. **The figure and the dog still need redrawing** — §1.5. |
@@ -116,7 +121,7 @@ Recent history, newest first, gives an accurate picture of the trajectory:
 | **Skills declaration** | AEO, GEO, SEO and agentic readiness now land in all five surfaces that declare expertise — `knowsAbout` in the Person JSON-LD, `coreSkills` (which feeds /resume *and* the AI assistant), the capabilities FAQ, the homepage stack and `llms-full.txt`. **`AEO_PLAYBOOK.md` §3.6b is the list; read it before adding a skill anywhere.** — §1.14 |
 | **Homepage density** | Reworked 19 Aug. Three sections roughly halved in height, two closers restyled, three copy blocks refreshed — §2. |
 | **Homepage structure** | **Still weak.** Now *fourteen* sections, no spine — `SignatureStrip` was added 28 Aug (§1.19) between the Related block and the footer. The 19 Aug pass fixed density and copy, not order — §3. |
-| **Performance** | **Done — see `PAGE_OPTIMIZATION.md`**, which is now the standing reference and should be read before any further perf work or any test run. PSI **94 mobile / 88 desktop**, other four categories 100. TBT 18,775 → 83 ms, weight 3,791 → 861 KiB. Tier C and the GA work were **declined on purpose**; do not re-propose them. |
+| **Performance** | [PAGE_OPTIMIZATION.md](PAGE_OPTIMIZATION.md) holds the historical August homepage audit and the December notebook measurements. The Spotlight paint comparison passed. High live notebook blocking time remains associated with the shared WebGL startup (§1.40). |
 
 > **§1.1 and §1.2 below are the session narrative — what was decided, when, and
 > why.** The durable reference is **`PAGE_OPTIMIZATION.md`**: how to measure this
@@ -3097,6 +3102,35 @@ changes:** the homepage Projects card and ticker, and other pages' related rails
 content links to it yet. Add `/agents/milo` to a sibling's `RELATED` list when
 he wants an in-content inbound link.
 
+### 1.40 Spotlight ships on the notebook (December 2026)
+
+Suman approved Spotlight for the live portfolio's notebook. The deployment covers
+the index, the article reader, category archives, the filterable archive, and
+numbered archive pages. The index keeps its own headline and introduction.
+The featured cover stays with the story in the section below. Alternating
+paper and ink bands, warm accents, and CSS scroll-linked transitions use the
+existing portfolio type families. The reader opens on paper, moves into dark
+prose, and returns to paper for the FAQ and related reading. The full archive
+uses the existing filters through mobile selects and a desktop sidebar.
+
+The four UI commits went live on 16–17 Dec at `a232ee0`. The selectors for editorial picks
+and article order, article copy, URLs, and structured data were preserved.
+The release check compared 48 notebook HTML pages for titles, headings, metadata,
+JSON-LD, link targets, and sampled text. The production build, lint, and static
+image checks passed. Browser checks covered category and tag filters, sorting,
+reset, direct article fragments, table-of-contents navigation, reading progress,
+and reduced motion. Public checks returned HTTP 200 across the UI route types
+and RSS feed.
+
+Matched local Chrome runs showed slightly faster median Largest Contentful
+Paint on both tested pages at both widths. Live PageSpeed reported strong
+paint and layout metrics alongside high Total Blocking Time, especially on
+desktop for the RAG article. Cold Chrome traces isolated a shared Three.js
+shader startup stall that also appeared on an archived pre-Spotlight article.
+The performance investigation made no additional code changes. The baseline,
+live reports, and limits of the comparison are in
+[PAGE_OPTIMIZATION.md §2.1](PAGE_OPTIMIZATION.md#21-notebook-spotlight-december-2026).
+
 ---
 
 ## 2. What changed in the session before (19 Aug 2026)
@@ -3510,11 +3544,11 @@ top of this file, plus:
 **The one genuinely unfinished thing is at the top.** The rest are
 opportunities, roughly in value order.
 
-~~00. The notebook redesign.~~ **Done, 26–27 Aug — §1.12 and §1.13.** All three
-   findings from the end of §1.11 are closed: per-section grids (the front page
-   now runs 3 · 4 · 3 · 4 · 2, no two adjacent zones alike), density (nine
-   articles before a scroll, all 26 linked from the front page), and the serif.
-   Kept here only so the item is visibly closed rather than silently dropped.
+~~00. The notebook redesign.~~ **Spotlight is live — §1.40.** The August
+   redesign is recorded in §1.12 and §1.13. For current layouts use
+   `PROJECT_BIBLE.md` §6.8. For the open blocking-time finding use
+   `PAGE_OPTIMIZATION.md` §2.1.
+
 
 0. **Finish the homepage restructure — the original request is only half done.**
    The 17–18 Aug session opened with "the entire website is really ambiguous…

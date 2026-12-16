@@ -33,10 +33,11 @@ runs per form factor**, or do not quote the number.
 
 ### 1.2 The trace often ends before the mascot loads
 
-The mascot reveals **~6.6 s** into a first visit (loader ~4.1 s, then +2.5 s).
-Lighthouse traces on this site have ended at **2.4 s–5.3 s**. When that happens
-the report contains **no `robot-v2.glb` and no `city-256.hdr`** — it is scoring a
-page without its most expensive component.
+The homepage intro historically delayed the mascot to about 6.6 s on a
+first visit. The notebook uses the shorter reveal path in `lib/intro.ts`.
+In December cold notebook traces, the model and lighting finished loading
+around 2–3 s and the first expensive WebGL frame followed. A short trace
+can miss that frame even when it includes a model request.
 
 **Always check this first.** In the JSON:
 
@@ -45,8 +46,9 @@ node -e "const l=require('./report.json').lighthouseResult??require('./report.js
 console.log(l.audits['network-requests'].details.items.filter(i=>/robot|hdri/.test(i.url)).map(i=>i.url))"
 ```
 
-Empty means the robot was not measured. The score is real but incomplete — say
-so rather than quoting it as the whole page.
+Check for both `/robot-v3.glb` and `/hdri/city-256.hdr`, then confirm the
+trace ran past the first WebGL render. If neither asset appears, the trace
+missed that part of the page load.
 
 ### 1.3 Local Lighthouse must run in a clean profile
 
@@ -124,7 +126,8 @@ across paints is a valid check; sampling someone else's shader is not.
 
 ## 2. Where the site stands
 
-Measured 19 Aug 2026, PSI, production.
+Historical homepage baseline from PageSpeed Insights in production on 19 Aug 2026.
+See §2.1 for the December notebook measurements.
 
 | | Mobile | Desktop |
 |---|---|---|
@@ -153,6 +156,67 @@ Measured 19 Aug 2026, PSI, production.
 Desktop: 60 → 88, TBT 15,630 → 284 ms, weight 3,804 → 1,050 KiB.
 
 **TBT −99.6%. Page weight −77%. No design change.**
+
+---
+
+### 2.1 Notebook Spotlight, December 2026
+
+Spotlight went live at `a232ee0`. The opening covers stay still on load, the
+article byline avoids a third request for the author portrait, and browsers
+can defer layout and paint for offscreen material. The deferred sections
+reserve space and render their text in the initial HTML. A fragment target
+takes the article out of deferred layout so deep links land at the right
+heading. The page keeps the existing hero fonts and uses the static WebP loader.
+
+#### Before and after in local Chrome
+
+The table reports median Largest Contentful Paint (LCP) across eight matched
+runs per page and viewport, using locally compiled production builds from
+`ff8154b` and `a232ee0`. All four comparisons had zero median Cumulative
+Layout Shift (CLS).
+
+| Page | Device | Before | Spotlight |
+|---|---|---:|---:|
+| Notebook | Desktop | 278 ms | 250 ms |
+| Notebook | Mobile | 252 ms | 216 ms |
+| AI writing and design article | Desktop | 226 ms | 222 ms |
+| AI writing and design article | Mobile | 248 ms | 242 ms |
+
+#### PageSpeed Insights on the live deployment
+
+17 Dec 2026. Medians of three Lighthouse 13.8 runs per page and device.
+The links point to a report with the median performance score. Each metric
+column has its own median.
+
+| Page | Device | Performance | LCP | Total Blocking Time |
+|---|---|---:|---:|---:|
+| Notebook | Mobile | [71](https://pagespeed.web.dev/analysis/https-sumandebnath-houseofnamus-com-notebook/srq1mola5y8hj2ax0yc4i2?form_factor=mobile) | 1.88 s | 1.76 s |
+| Notebook | Desktop | [62](https://pagespeed.web.dev/analysis/https-sumandebnath-houseofnamus-com-notebook/srq1mola5y8hj2ax0yc4i2?form_factor=desktop) | 0.42 s | 1.59 s |
+| AI writing and design article | Mobile | [67](https://pagespeed.web.dev/analysis/https-sumandebnath-houseofnamus-com-notebook-humanising-ai-writing-and-graphic-design/mpnrr2v96yq5dvr6yoysl9?form_factor=mobile) | 1.35 s | 3.76 s |
+| AI writing and design article | Desktop | [68](https://pagespeed.web.dev/analysis/https-sumandebnath-houseofnamus-com-notebook-humanising-ai-writing-and-graphic-design/mnq1mrc0e33b283hcwwq13?form_factor=desktop) | 0.44 s | 2.53 s |
+| RAG article | Mobile | [71](https://pagespeed.web.dev/analysis/https-sumandebnath-houseofnamus-com-notebook-retrieval-augmented-generation-rag/kdbw5dl45hqcf3eastmbdw?form_factor=mobile) | 1.20 s | 2.03 s |
+| RAG article | Desktop | [61](https://pagespeed.web.dev/analysis/https-sumandebnath-houseofnamus-com-notebook-retrieval-augmented-generation-rag/ehz76a8pe8zavap6je050x?form_factor=desktop) | 0.40 s | 9.19 s |
+
+CLS was zero across the runs. SEO and Best Practices scored 100, Agentic
+Browsing passed 4/4, and Accessibility scored 95–99. PSI showed no CrUX field
+data. The pre-Spotlight Vercel deployment requires sign-in, so there is no
+valid pre-Spotlight PSI score or Total Blocking Time (TBT) baseline for these
+pages. Verify the final URL and the served build when using deployment URLs
+for a future comparison. Treat the local paint comparison as a separate test.
+
+#### The desktop RAG blocking time
+
+Cold local Chrome traces with both `/robot-v3.glb` and `/hdri/city-256.hdr`
+loaded showed a long frame inside Three.js. In one instrumented run, two
+`getProgramInfoLog()` calls accounted for 913 ms and 201 ms of a 1.28 s
+animation frame. The stall also appeared on the notebook index, another
+Spotlight article, and an archived pre-Spotlight version of that article.
+The full 9.19 s reported by PageSpeed Insights was not reproduced locally.
+
+Diagnostic runs that bypassed link prefetching, disabled the cover filter, or
+removed the article body from layout still showed the WebGL stall. A
+notebook-only fix for the dominant task was not found. The investigation left
+the shared renderer, mascot, and live deployment unchanged.
 
 ---
 
@@ -230,13 +294,12 @@ regardless, so none of them are needed for first paint.
 >   `display: "swap"`, which is what it is for.
 > - `next/font` generates a metrics-matched fallback automatically, so the swap
 >   costs little or no layout shift.
-> - **LCP is unaffected.** On an article the largest element in the viewport is
->   the lede image at 936×527 — roughly 493,000px² against the H1's 68,000 — so
->   the image is the LCP candidate and no font is on that path. Same on
->   `/notebook`, where the lead cover is 499×333.
+> - The cover was the largest visible element in the August desktop article
+>   and notebook index tests.
 >
-> If the lede image is ever removed from articles, re-check this: the H1 would
-> become the LCP element and the trade changes.
+> Re-check the actual LCP element for each viewport. In Spotlight local
+> traces, the desktop article could use the cover and mobile could use text.
+> See §2.1 for the new layout's measurements.
 
 **Anton and DM Mono keep their preloads deliberately** — both are on screen
 within the first second (hero headline, loader counter and boot log), and a swap
@@ -805,6 +868,5 @@ machine only. See `_masters/README.md`.
    trace ends.
 4. Re-read §5 before proposing work. Two of those items were refused
    deliberately and the reasoning has not changed.
-5. The page is at **94 / 88 with 100s across the other four categories**. What
-   remains is behind the loader, the mascot, and the CSS — each already weighed.
-   **Optimise something else, or accept the trade.**
+5. Use the baseline for the route under test. The August homepage scores are
+   in §2, and the December notebook measurements and shader trace are in §2.1.

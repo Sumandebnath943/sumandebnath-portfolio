@@ -92,11 +92,11 @@ architecture in §6.8; writing rules in `BLOG_GUIDELINES.md`.
 
 | Route | What it is |
 |---|---|
-| `/notebook` | The magazine front, composed by `magazine()` into five zones |
+| `/notebook` | The Spotlight index, composed by `magazine()` |
 | `/notebook/[slug]` | The reading page (SSG, `dynamicParams = false`) |
 | `/notebook/all` | The whole archive, filterable client-side; accepts `?tag=` |
 | `/notebook/category/[slug]` | One archive per category, eight of them |
-| `/notebook/page/[n]` | The paginated remainder — one page at 26 articles |
+| `/notebook/page/[n]` | Older posts from the index, 12 per page |
 | `/notebook/rss.xml` | The feed |
 
 **Products** — each is a full bespoke landing page with its own accent system
@@ -965,9 +965,8 @@ See §5 trap 3 for why the colours are pre-compensated.
 
 ### 6.8 The notebook (`/notebook`)
 
-Added to this document 26 Aug 2026. It had grown into the largest subsystem on
-the site — six routes, four data modules, ten components and two stylesheets —
-while appearing here only as a passing mention in §8.
+Spotlight is the notebook UI shipped in December 2026. The release and audit are
+recorded in [HANDOFF.md §1.40](HANDOFF.md#140-spotlight-ships-on-the-notebook-december-2026).
 
 **Read `BLOG_GUIDELINES.md` before writing a post and `NOTEBOOK_COVERS.md`
 before making an image.** This section is the architecture only.
@@ -976,11 +975,11 @@ before making an image.** This section is the architecture only.
 
 | Route | Rendering | What it is |
 |---|---|---|
-| `/notebook` | static | The magazine front. Five zones — see below |
+| `/notebook` | static | The Spotlight index |
 | `/notebook/[slug]` | SSG, `dynamicParams = false` | The reading page |
 | `/notebook/all` | static | The whole archive, filterable client-side. Accepts `?tag=` |
 | `/notebook/category/[slug]` | SSG | One archive per category, eight of them |
-| `/notebook/page/[n]` | SSG | The paginated remainder. One page at 26 articles |
+| `/notebook/page/[n]` | SSG | Older posts from the index, 12 per page |
 | `/notebook/rss.xml` | route handler | The feed |
 
 #### Data — `lib/notebook/`
@@ -990,7 +989,7 @@ before making an image.** This section is the architecture only.
 | `types.ts` | `Post`, the `Block` union, `CATEGORIES`, `CATEGORY_ACCENT`, `CATEGORY_BANNER` |
 | `index.ts` | The `POSTS` registry and every selector: `allPosts`, `magazine`, `furtherReading`, `archivePage`, `postsInCategory`, `popularPosts` |
 | `card.ts` | `CardPost` — the eleven fields a card may depend on — and `toCardPost` |
-| `posts/*.ts` | One typed module per article, 26 of them |
+| `posts/*.ts` | One typed module per article |
 
 **Content is typed TypeScript, not MDX.** A malformed post fails `tsc` rather
 than rendering wrong in production; `types.ts` argues it at length. There is no
@@ -1009,42 +1008,36 @@ globbing — the explicit `POSTS` array is what keeps the index, the sitemap, RS
 #### Composition — two functions decide what appears where
 
 `magazine()` composes the front page and `furtherReading(post)` composes the
-three read-next slots on an article. **Both work the same way: every slot draws
-from one pool and marks what it took**, so nothing appears twice on a page.
+related-reading lists on an article. Both functions draw from a pool of
+posts and track occupied slots to avoid duplicates.
 
-The front page budget is declared in one block of constants and adds up in
-public: `1 + 3 + 5 + 4 + 2 + 4 = 19` curated, leaving 7 for the archive at the
-foot. Raise one and something below it gets thinner; there is no slack.
+The 19 curated slots include one lead, three starter picks, five in Latest,
+four in More recent, two feature tiles, and four in Editor's ranking. The
+remaining articles are paginated in batches of 12. The first batch lives
+on the index.
 
-> **One deliberate exception.** The sections directory (zone D) lists each
-> category's newest straight from the category rather than from the consumed
-> pool, because an index that hides a category's newest article because a zone
-> above showed it is simply wrong about what is in that category.
-> `magazineUsedSlugs()` therefore excludes it, or the archive would be emptied
-> by a directory listing.
+The **By section** directory has its own selection. It lists the newest
+articles in each category with at least three posts and links to smaller
+categories as chips. Directory entries can repeat an article shown earlier.
+`magazineUsedSlugs()` excludes directory entries when it calculates the archive.
 
-#### The front page's five zones
+#### Spotlight layout
 
-The rhythm is **3 (asymmetric) · 4 · 3 · 4 · 2** and that is the whole design.
-Measured at a 1152px content width:
+| Surface | Layout |
+|---|---|
+| Notebook index | A dark masthead with the existing headline, introduction, counts, updated date, and RSS link. The featured article is a single link with its full 3:2 cover, title, answer summary, and Read the article label in the light section below. |
+| Start here and Latest | Three illustrated, numbered picks and a category strip on paper. The dark Latest band gives its first item a large cover and lists the remaining headlines with thumbnails. More recent and the editor's selection follow in the same band. |
+| By section and Everything else | A light category directory, followed by dark article rows and pagination. |
+| Category and numbered archives | Light, breadcrumb-led headers above a dark grid. The first card pairs a large cover with its summary. Category archives link to the other categories. |
+| All articles | A light masthead and dark list. Desktop sidebar filters and mobile selects share `BrowseAll` state for categories, tags, sorting, and reset. `?tag=` seeds the filter on the client. The complete list is present in the server-rendered HTML. |
 
-| Zone | Grid | Unit |
-|---|---|---|
-| A lead triptych | `499 / 290 / 290` | `LeadStory` + two `HeadlineList`s |
-| B more recent | `4 × 264` | `CompactCard` |
-| C selection | `3 × 362` | `FeatureTile` · `HeadlineList` · `FeatureTile` |
-| D by section | `4 × 264` | Four `HeadlineList`s |
-| E everything else | `2 × 566` | `ArticleRow` |
-
-> **No two adjacent zones may share a column count.** This is the mechanism, not
-> the card design. The page was five identical three-up grids before and read as
-> one canvas whatever was in it. If you add a zone, check what sits either side
-> of it.
-
-`HeadlineList` is the densest unit — a section name and three to five headlines,
-hairline-ruled — and carries most of the page's link count. `thumbs` adds a 4rem
-3:2 thumbnail; the two **numbered** lists stay text-only on purpose, because the
-numerals are already their visual device.
+Use the portfolio's hero pattern on the index. The existing H1 starts in bold
+Manrope and ends in italic Instrument Serif. Keep the breadcrumbs and headline
+in the masthead and keep the article image inside the featured story. The
+palette uses approximately 70% dark and 30% light as a visual target. The
+balance varies with article length and screen size. Warm accents replace purple
+in the notebook UI, and the masthead uses typography in place of decorative
+arches or book artwork.
 
 #### The reading page
 
@@ -1054,85 +1047,64 @@ Four numbers on `.nb` govern it and the tracks sum exactly to the band:
 --nb-measure: 38rem   --nb-rail: 17rem   --nb-gutter: 3.5rem   --nb-band: 58.5rem
 ```
 
-`38 + 3.5 + 17 = 58.5`, which is why `.nb-read` needs no `justify-content` and
-why the masthead, the lede image and the first paragraph share a left edge.
-`.nb-shell` is the band; `.nb-post-head` holds the copy to the measure inside it.
+The paper opening holds the H1, the teal answer block, and the byline.
+Keep `.nb-answer` immediately after the H1. The article's `speakable`
+structured data points to it. The cover spans the full band and bridges into
+the dark reading area. FAQs, See also, and the article footer return to paper.
 
-**Nothing on this page is sticky.** The rail is five modules and roughly 1,400px
-tall; pinning any of it meant the rest slid underneath. Below 64rem the rail
-takes `display: contents` so its modules can be ordered individually around the
-prose — contents above, the rest below — which is why the wrapper is a bare
-`<div>` carrying no semantics.
+The prose aligns with the masthead and cover at the same left edge. Below
+64rem the layout narrows to the 38rem reading measure and moves the table of
+contents above the prose. The other rail modules follow the body, with the
+author portrait retained in the article footer on phones. The rail scrolls
+with the article. The existing progress bar, section fragments, share controls,
+tag links, and related reading remain available.
 
-#### Colour — the accent system
+#### Colour and typography
 
-`--nb-accent` is set on `<article class="nb-art">` from the post's category, and
-three values derive from it once: `--nb-accent-wash` (9%), `--nb-accent-line`
-(32%) and `--nb-accent-deep` (90% accent, 10% black).
+`app/notebook/layout.tsx` provides the `.nb-site` scope and the `#nb-amber`
+cover filter. `notebook.css` defines the paper, ink, and clay tokens.
+`.nb-dark` switches the palette for dark sections. Category accents still
+identify categories. The article answer uses a fixed teal gradient across
+categories. The `#nb-amber` filter changes cover colours only in the notebook
+UI. Original files, alt text, and social previews retain their source values.
 
-`--nb-accent-deep` exists for a measured reason. Cream on the eight raw accents
-scores **4.40 to 7.42** against WCAG, and CSS & Layout's clay misses AA for body
-text. Darkening every accent by the same amount lifts the worst case to 5.17:1
-and needs no per-category exception. **Use it for any accent carrying cream
-body text.**
+Spotlight reuses Manrope for body text and controls, Instrument Serif at
+weight 400 for editorial headlines, and DM Mono for labels and metadata.
+The index headline combines the two headline styles. The existing font
+loading settings are shared with the rest of the portfolio.
 
-The prose stays on paper. Colour is for the boxes around the reading, never the
-reading.
+#### Motion and rendering
 
-**Two blocks do not follow the category: the answer block and the contents
-card.** Both carry the fixed **ember ramp** — `--nb-ember-1/2/3`, muted red into
-burnt orange — because the block a reader meets first should not change
-temperature by section. The answer block took the accent briefly and put a solid
-teal panel at the top of every Marketing & AI post, which was right in principle
-and wrong on the page. Every ember stop clears AA for the cream it carries
-(7.53, 6.31, 4.88); the obvious brighter orange scores 3.16, which is why the
-ramp stays in the dark half.
-
-#### Type — display serif, text sans
-
-`Instrument Serif` for editorial headlines, `Manrope` for everything that is
-furniture. Applied 27 Aug 2026; the notebook was the last part of the site
-without it.
-
-> **The face is loaded at weight 400 and has no bold.** Anything that takes the
-> serif must also be `font-weight: 400` — at 600 the browser synthesises a fake
-> bold that smears the stems. Sizes go up to compensate and the negative
-> tracking comes off; it suits a geometric sans and closes up a serif.
-
-Serif: `.nb-title`, `.nb-h2`, `.nb-h3`, `.nb-faq h2`, `.nb-end-name`,
-`.nb-lead-title`, `.nb-tile-title`, plus the two pull-quote classes that always
-had it. Rendered scale is 56.4 / 27.2 / 20.8px for H1/H2/H3.
-
-**Everything at or below 17px stays Manrope 600** — card, row, compact and
-headline-list titles, and all furniture. At 400 this face gets thin on cream
-below about 18px. The split is forced by the single weight, not chosen: putting
-small card headlines in serif means loading a different face with a real bold,
-which is a page-weight decision rather than a CSS one.
-
-`Instrument Serif` keeps `preload: false` even though it is now in the first
-screenful — see `PAGE_OPTIMIZATION.md` §3.4 for why, and for the LCP arithmetic
-that makes it safe.
+`blog.css` defines CSS scroll-linked reveals for groups of cards and section
+rules in supporting browsers. The opening covers stay still on load.
+`prefers-reduced-motion` disables those reveals and cover zooms. Lower
+sections use CSS `content-visibility: auto` with estimated heights to defer
+offscreen rendering while retaining their content in the HTML. Article
+text lays out in full when a fragment is targeted so direct links and the
+table of contents land accurately.
 
 #### Components — `components/notebook/`
 
 `magazine.tsx` exports the front-page furniture (`LeadStory`, `HeadlineList`,
 `CardRow`, `FeatureTile`, `SectionsZone`, `CategoryStrip`, `ArticleRow`,
-`BrowseChips`, `Pagination`). `ArticleCard` is the cover-above-title card used
-by the category and page archives; `CompactCard` is the thumbnail-right one used
-by the rail, the article foot and zone B. `PostBody` renders the typed blocks,
-`PostCover` draws a cover or deterministic art, `ArticleRail` is the five-module
-sidebar.
+`BrowseChips`, `Pagination`). `ArticleCard` renders the numbered archive grid.
+Category pages render their own cards with tags. `CompactCard` renders the rail
+thumbnails and the larger cards in More recent and Keep reading. `PostBody`
+renders the typed blocks. `PostCover` serves responsive images through the
+static loader or draws deterministic art. `ArticleRail` renders contents,
+author, related reading, editor's picks, and sharing.
 
-Only three are client components: `BrowseAll`, `ReadingProgress` and `ShareRow`.
-Everything else is server-rendered, which is the point — a client-rendered
-article is exactly what a non-JavaScript crawler cannot read.
+`BrowseAll`, `ReadingProgress`, and `ShareRow` are the notebook's client
+components. Article text and links render on the server so crawlers can read
+them without JavaScript.
 
 #### Five traps that have already cost time here
 
-1. **`notebook.css` is imported by five routes.** Only classes `[slug]/page.tsx`
-   is the sole consumer of — `.nb-shell`, `.nb-cover`, `.nb-toc`, `.nb-answer`,
-   `.nb-read*` — may be changed freely. `.nb-mast`, `.nb-title`, `.nb-grid` and
-   `.nb-card*` are shared; use a modifier.
+1. **`notebook.css` is imported by five routes.** `.nb-shell`, `.nb-cover`,
+   `.nb-toc`, `.nb-answer`, and `.nb-read*` belong to the reader.
+   `.nb-mast` and `.nb-title` are shared. `blog.css` uses `.nb-grid` and
+   `.nb-card*` across the indexes. Use a modifier for changes limited to
+   one route or section.
 2. **A bare minimum in `minmax()` is a hard floor.** `minmax(24rem, 1fr)` on
    `.nb-rows` stayed 384px inside a 327px container and ran off the side of a
    phone. Write `minmax(min(24rem, 100%), 1fr)`.

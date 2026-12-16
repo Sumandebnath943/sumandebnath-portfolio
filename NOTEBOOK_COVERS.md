@@ -1,6 +1,6 @@
 # Notebook cover art — the house style and every prompt
 
-Thirty-three covers in two visual systems — the flat screen-print the archive
+Notebook covers in two visual styles — the flat screen-print the archive
 was drawn in, and the cinematic style everything since September 2026 uses. This
 file holds both style blocks, a prompt for each existing article, and the rules
 for adding one.
@@ -31,7 +31,7 @@ way to end up with twenty-six unrelated pictures.
 
 | Setting | Value |
 |---|---|
-| Aspect | **3:2** (1536 × 1024). Every slot on the site is 3:2 as of 11 Sep 2026, so nothing crops — see §1.1 |
+| Aspect | **3:2** (1536 × 1024). Notebook card and cover slots match the master — see §1.1 |
 | Edges | **Nothing is cropped, but do not fill the last few per cent.** The signature lives in a bottom corner |
 | Text | **The article's title, trimmed if long.** Set in the left third; see §2 for the layout |
 | Retries | Expect two or three attempts per image, almost always for the text |
@@ -43,23 +43,30 @@ way to end up with twenty-six unrelated pictures.
 
 ### 1.1 Every slot is 3:2, so nothing crops anywhere
 
-**Settled 11 Sep 2026. All six cover slots render a 3:2 master whole.**
+**Spotlight keeps the full 3:2 cover in every notebook slot.**
 
 | Slot | Box |
 |---|---|
 | Article lede — `.nb-cover` | 3:2 |
-| Front-page grid card — `.nb-card-cover` | 3:2 |
+| Category and numbered archive card — `.nb-card-cover` | 3:2 |
 | Lead story — `.nb-lead-cover` | 3:2 |
 | Row card — `.nb-row-cover` | 3:2 |
-| Rail thumbnail — `.nb-hl-cover` | 3:2 |
+| Headline-list cover — `.nb-hl-cover` | 3:2 |
+| Editor's selection feature — `.nb-tile-cover` | 3:2 |
 | Compact card — `.nb-compact-cover` | 3:2 |
 
-`PostCover` still renders `fill` + `object-cover`. With the ratios matched that
-is a no-op rather than a crop. Verified on a production build: every slot
-reports a box ratio of exactly 1.500, and the lede is 936 × 624 against a
-936 × 624 image.
+`PostCover` uses `fill` and `object-cover`. Matching the master and slot
+ratios keeps the full image visible. The article cover reaches 936 × 624
+CSS pixels at the full desktop reading width.
 
-#### Why it was not, and why that reasoning failed
+The notebook index masthead has its own headline and introduction. The
+featured image appears inside the story beneath it, with the title and
+summary. Spotlight applies the warm `#nb-amber` colour treatment to
+`.nb-picture` at render time. The source WebP and social image keep their
+original colours. Preview covers on the live notebook as well as in the
+source file when checking colour and text contrast.
+
+#### Why earlier layouts cropped covers
 
 Two slots used to crop on purpose — the lede at 16:9 (7.8% off top and bottom)
 and the grid card at 5:3 (about a tenth). Both were justified from the same
