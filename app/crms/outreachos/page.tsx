@@ -146,7 +146,7 @@ function ArcSection() {
     <section id="arc" aria-label="Arc in OutreachOS" className={`${styles.section} ${styles.arcSection}`}>
       <div className={styles.wrap}>
         <Heading label="Arc · AI outreach assistant" aside={ARC_SUMMARY}>
-          Arc brings one-off outreach <em>into the pipeline.</em>
+          Arc brings <span className="whitespace-nowrap">one-off</span> outreach <em>into the pipeline.</em>
         </Heading>
         <div className={styles.aiGrid}>
           <figure className={styles.aiExample}>

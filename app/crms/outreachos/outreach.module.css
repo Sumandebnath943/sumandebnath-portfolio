@@ -415,6 +415,7 @@
 .analyticsNotes article { border-color: var(--paper-line); }
 
 .arcSection { background: radial-gradient(ellipse at 12% 25%, #322a3d, transparent 68%), var(--graphite); }
+.arcSection > .wrap, .closingIntro { width: min(100% - 5.5rem, 76rem); }
 .arcSection .sectionHeading em { color: var(--violet); }
 .arcSteps { padding: 0 clamp(.85rem, 3vw, 1.4rem); list-style: none; }
 .arcSteps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; padding-block: 1rem; }
@@ -434,11 +435,12 @@
 .metricBar { display: block; height: .45rem; border-radius: 1rem; background: var(--raised); }
 .metricBar i { display: block; width: var(--rate); height: 100%; border-radius: inherit; background: var(--tone); }
 
-.closingIntro { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-top: 2.8rem; }
+.closingIntro { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-block: 2.8rem 2.25rem; }
 .closingIntro p { margin-top: .55rem; color: var(--muted); font-size: .88rem; }
 
 @media (max-width: 820px) {
   .heroGrid { gap: 2rem; }
+  .arcSection > .wrap, .closingIntro { width: auto; margin-inline: 1.5rem 2.75rem; }
   .sectionHeading { grid-template-columns: 1fr; }
   .sectionHeading h2 { text-wrap: initial; }
   .headingAside { max-width: 37rem; }
@@ -449,6 +451,7 @@
 
 @media (max-width: 680px) {
   .wrap { width: min(100% - 2rem, 76rem); }
+  .arcSection > .wrap, .closingIntro { margin-inline-start: 1rem; }
   .heroGrid { grid-template-columns: 1fr; padding-top: 7rem; }
   .heroLogo { font-size: clamp(2.25rem, 10.85vw, 4.4rem); }
   .dispatch { margin-right: .4rem; box-shadow: 0 15px 35px #0004, 8px 8px 0 #ddbd8920; }
