@@ -417,6 +417,7 @@
 .arcSection { background: radial-gradient(ellipse at 12% 25%, #322a3d, transparent 68%), var(--graphite); }
 .arcSection > .wrap, .closingIntro { width: min(100% - 5.5rem, 76rem); }
 .arcSection .sectionHeading em { color: var(--violet); }
+.arcIntro { display: flow-root; }
 .arcSteps { padding: 0 clamp(.85rem, 3vw, 1.4rem); list-style: none; }
 .arcSteps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; padding-block: 1rem; }
 .arcSteps li + li { border-top: 1px solid var(--line); }

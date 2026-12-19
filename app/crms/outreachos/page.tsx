@@ -18,6 +18,7 @@ import { answerForPage } from "@/lib/page-answers";
 import { SITE_URL } from "@/lib/projects";
 import { routeDate } from "@/lib/route-dates";
 import { metrics, stages, touches } from "./outreach-data";
+import ArcMascot from "./ArcMascot";
 import TemplatePreview from "./TemplatePreview";
 import styles from "./outreach.module.css";
 
@@ -145,7 +146,10 @@ function ArcSection() {
   return (
     <section id="arc" aria-label="Arc in OutreachOS" className={`${styles.section} ${styles.arcSection}`}>
       <div className={styles.wrap}>
-        <Heading label="Arc · AI outreach assistant" aside={ARC_SUMMARY}>
+        <Heading
+          label="Arc · AI outreach assistant"
+          aside={<span className={styles.arcIntro}><ArcMascot />{ARC_SUMMARY}</span>}
+        >
           Arc brings <span className="whitespace-nowrap">one-off</span> outreach <em>into the pipeline.</em>
         </Heading>
         <div className={styles.aiGrid}>
