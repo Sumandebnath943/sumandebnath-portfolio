@@ -170,6 +170,7 @@ export const STATIC_ROUTES = new Set([
   "/agents/migi",
   "/agents/milo",
   "/agents/finn",
+  "/agents/nanami",
   "/agents/pact-agent",
   "/agents/pentashell",
   "/apps/forget-anything",

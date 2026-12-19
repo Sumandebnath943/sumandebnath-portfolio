@@ -47,6 +47,7 @@ const ROUTES = {
   "/agents/migi": ["app/agents/migi", "components/migi"],
   "/agents/milo": ["app/agents/milo", "components/milo"],
   "/agents/finn": ["app/agents/finn", "public/finn"],
+  "/agents/nanami": ["app/agents/nanami", "public/nanami"],
   "/slms/pentacmd": ["app/slms/pentacmd", "components/penta"],
   "/llms/qdex-1.5b": ["app/llms/qdex-1.5b", "components/qdex"],
   "/apps/forget-anything": ["app/apps/forget-anything", "components/forget-anything"],

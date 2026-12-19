@@ -88,6 +88,14 @@ const commands: Command[] = [
     icon: "🦊",
   },
   {
+    id: "nanami",
+    command: "/nanami",
+    label: "Nanami — Windows AI Companion",
+    description: "Voice and screen-aware Windows assistant with Teach, Do and Auto modes",
+    href: "/agents/nanami",
+    icon: "☁",
+  },
+  {
     id: "forget-anything",
     command: "/forget",
     label: "Forget Anything?",

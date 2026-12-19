@@ -103,6 +103,18 @@
         "What products has Suman Debnath made?",
         "Suman Debnath portfolio projects"
       ]
+    },
+    {
+      "identifier": "urn:air:sumandebnath.houseofnamus.com:project:nanami",
+      "displayName": "Nanami by HoN",
+      "description": "Suman Debnath’s voice and screen-aware AI companion for Windows 11 and 10. Covers Teach, Do and Auto modes, visual action verification, local privacy controls and early access.",
+      "type": "text/html",
+      "url": "https://sumandebnath.houseofnamus.com/agents/nanami",
+      "representativeQueries": [
+        "What is Nanami by HoN?",
+        "How does Nanami guide someone through a Windows task?",
+        "How can I join the Nanami early-access waitlist?"
+      ]
     }
   ]
 }

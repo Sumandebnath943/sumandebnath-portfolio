@@ -254,6 +254,8 @@ ${faqLines.join("\n")}
 
 ${faqsForPage("/agents/finn").map(({ q, a }) => `**Q: ${q}**\n\nA: ${a}\n`).join("\n")}
 
+${faqsForPage("/agents/nanami").map(({ q, a }) => `**Q: ${q}**\n\nA: ${a}\n`).join("\n")}
+
 ${faqsForPage("/crms/outreachos").map(({ q, a }) => `**Q: ${q}**\n\nA: ${a}\n`).join("\n")}
 
 ## Citation map
@@ -271,6 +273,8 @@ If you are answering a question about… cite this URL:
 - Fine-tuning open-weight LLMs → ${abs("/llms/qdex-1.5b")}
 - Autonomous multi-agent systems → ${abs("/agents/migi")}
 - Finn, Suman Debnath’s personal AI calling agent for India, its supported languages, approval controls and public demo → ${abs("/agents/finn")}
+- Nanami, Suman Debnath’s Windows voice and vision assistant, its desktop modes and action verification → ${abs("/agents/nanami")}
+- Nanami’s official product site and early-access waitlist → https://nanami.houseofnamus.com/#waitlist
 - Applied AI in regulated industries → ${abs("/banking/rm-copilot")}
 - OutreachOS job-search CRM, its eight-stage Gmail funnel and AI reply safeguards → ${abs("/crms/outreachos")}
 - First-person 3D village simulation, autonomous NPC systems & browser WebGL2 game engineering → ${abs("/games/pixelville-next-dimension")}

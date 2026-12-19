@@ -1667,6 +1667,71 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
       1280
     ]
   },
+  "/nanami/action-qc.webp": {
+    "id": "43f3f86628",
+    "w": [
+      256,
+      480,
+      828,
+      1200
+    ]
+  },
+  "/nanami/cloud-private.webp": {
+    "id": "2d2884a9cc",
+    "w": [
+      256
+    ]
+  },
+  "/nanami/cloud-ready.webp": {
+    "id": "d9bcd6cd10",
+    "w": [
+      256
+    ]
+  },
+  "/nanami/cloud-working.webp": {
+    "id": "add24295ce",
+    "w": [
+      256
+    ]
+  },
+  "/nanami/native-agent.webp": {
+    "id": "c9a67f3e72",
+    "w": [
+      256,
+      480,
+      828,
+      1200,
+      1600
+    ]
+  },
+  "/nanami/og.jpg": {
+    "id": "76fbe44893",
+    "w": [
+      256,
+      480,
+      828,
+      1200
+    ]
+  },
+  "/nanami/privacy-shield.webp": {
+    "id": "19214e0806",
+    "w": [
+      256,
+      480,
+      828,
+      1200
+    ]
+  },
+  "/nanami/sky-stage.webp": {
+    "id": "e27552d77c",
+    "w": [
+      256,
+      480,
+      828,
+      1200,
+      1600
+    ]
+  },
   "/notebook/aeo-vs-seo-what-changes.webp": {
     "id": "01bb70b5cf",
     "w": [

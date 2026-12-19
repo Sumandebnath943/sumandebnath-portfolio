@@ -127,6 +127,14 @@ export const PAGES: PageEntry[] = [
     accent: "#FF8BAC",
     dossier: true,
   },
+  {
+    href: "/agents/nanami",
+    label: "Nanami",
+    blurb: "Voice and screen-aware AI assistant for Windows 11 and 10 with visual guidance, verified desktop actions and a local Privacy Shield",
+    group: "agents",
+    accent: "#38BDF8",
+    dossier: true,
+  },
 
   // ── Models ───────────────────────────────────────────────────────────────
   {
@@ -393,6 +401,7 @@ const RELATED: Record<string, string[]> = {
   "/agents/migi": ["/apps/migi-app", "/agents/pact-agent", "/banking/rm-copilot"],
   "/agents/milo": ["/agents/migi", "/agents/pact-agent", "/apps/migi-app"],
   "/agents/finn": ["/agents/milo", "/agents/migi", "/agents/pact-agent"],
+  "/agents/nanami": ["/agents/milo", "/agents/finn", "/agents/pact-agent"],
 
   "/slms/pentacmd": ["/agents/pentashell", "/llms/qdex-1.5b", "/notebook"],
   "/llms/qdex-1.5b": ["/slms/pentacmd", "/agents/pentashell", "/projects"],

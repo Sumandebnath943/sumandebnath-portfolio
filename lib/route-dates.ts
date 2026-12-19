@@ -29,6 +29,7 @@ export const ROUTE_DATES: Record<string, string> = {
   "/agents/migi": "2026-09-07",
   "/agents/milo": "2026-11-23",
   "/agents/finn": "2026-12-01",
+  "/agents/nanami": "2026-12-19",
   "/slms/pentacmd": "2026-11-24",
   "/llms/qdex-1.5b": "2026-08-27",
   "/apps/forget-anything": "2026-12-04",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import PageAnswer from "@/components/ui/PageAnswer";
 import BannerArt from "@/components/ui/BannerArt";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
@@ -834,6 +835,9 @@ export default function MiloPage() {
             </div>
             <p className="mt-12 text-[13px]" style={{ color: MILO.muted }}>
               Made with love (and a lot of fur) 🧡
+            </p>
+            <p className="mt-4 text-sm" style={{ color: MILO.text2 }}>
+              For help on your Windows desktop, meet <Link className="ml-link" href="/agents/nanami">Nanami, the voice and vision companion</Link>.
             </p>
           </Reveal>
         </section>

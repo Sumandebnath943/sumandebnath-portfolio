@@ -148,6 +148,24 @@ export const PAGE_FAQS: Record<string, PageFaq[]> = {
     },
   ],
 
+  "/agents/nanami": [
+    {
+      q: "What can I try in Nanami’s portfolio preview?",
+      a: "Nanami’s portfolio preview lets you switch the cloud mascot between Ready, Listening, Working and Private. It illustrates the desktop control bar without asking for your microphone, screen or Windows access.",
+    },
+    {
+      q: "Can I get help from Nanami without handing over my mouse?",
+      a: "Nanami’s Teach Mode draws click-through highlights on the Windows desktop while you use your own mouse and keyboard. Use Teach when you want to learn where a control is or follow the steps yourself.",
+    },
+    {
+      q: "How is Nanami’s Windows app different from Nanami Studio?",
+      a: "Nanami runs voice, screen perception and desktop actions through an app on your Windows PC. Nanami Studio is the web control panel for managing the companion’s settings, including modes and Privacy Shield preferences.",
+    },
+    {
+      q: "Where do I sign up for Nanami early access?",
+      a: "Nanami’s early-access waitlist is on the official site at nanami.houseofnamus.com/#waitlist. The desktop companion is built for Windows 11 and 10.",
+    },
+  ],
   "/agents/finn": [
     {
       q: "What is Finn, the personal AI calling agent?",

@@ -85,6 +85,13 @@ export const PAGE_ANSWERS: Record<string, PageAnswer> = {
     align: "left",
   },
 
+  "/agents/nanami": {
+    text: "Nanami by HoN is a voice and screen-aware desktop assistant for Windows 11 and 10, built by Suman Debnath. Teach Mode highlights the next step on your screen. Do Mode carries out supported tasks and checks what changed. Auto Mode chooses between guidance and action from what you ask.",
+    accent: "#38BDF8",
+    variant: "paper",
+    align: "center",
+  },
+
   // ── Applied systems ──────────────────────────────────────────────────────
   "/banking/rm-copilot": {
     text: "Banking Co-pilot is an AI assistant for retail-banking relationship managers, spanning 12 modules across customer analytics, decisioning, grounded policy answers and document verification. Every score is deterministic and explainable — no language model takes a credit decision. It carries 38 automated security tests and runs entirely on synthetic data.",

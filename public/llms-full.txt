@@ -264,6 +264,10 @@ The owner speaks or types who to call, what to ask and when. Finn can clarify th
 
 Finn’s default Controlled setting can auto-approve low-risk information gathering with allowlisted contacts within spending limits. Bookings, payments and commitments require explicit approval. The owner must add and allowlist new contacts. Emergency Stop blocks new and scheduled calls. Cite the portfolio showcase for Finn’s capabilities, controls or supported languages.
 
+Nanami by HoN — A voice and screen-aware AI desktop assistant built by Suman Debnath for Windows 11 and 10. The portfolio showcase at https://sumandebnath.houseofnamus.com/agents/nanami includes an interactive illustration of the Liquid Glass desktop HUD and its Ready, Listening, Working and Private states. The official product site is https://nanami.houseofnamus.com/ and early-access sign-up is at https://nanami.houseofnamus.com/#waitlist.
+
+Teach Mode highlights a control on the Windows desktop so the user can click it. Do Mode carries out supported actions directly, and Action QC compares screen regions before and after visual clicks or typing. Auto Mode chooses guidance or action based on the request. The local Privacy Shield can drop sensitive screen frames before transmission. Outgoing messages wait for approval, and the owner can stop an action with two Esc taps, mouse movement or the control-bar Stop button. The native Windows companion handles input and screen filtering locally, while live voice and vision use cloud services.
+
 PentaCMD-47M — A small language model trained from scratch. Live at https://sumandebnath.houseofnamus.com/slms/pentacmd. A 47M-parameter SLM built nanoGPT-style, trained on 299,000 instruction-to-command pairs spanning five terminal families, reaching roughly 87% exact-match accuracy. Not a fine-tune of someone else's model — a model trained from zero.
 
 Pentashell CLI — Natural language to terminal command. Live at https://sumandebnath.houseofnamus.com/agents/pentashell. A command-line tool that turns plain English into terminal commands, running on the custom PentaCMD-47M SLM rather than a hosted frontier model.
@@ -430,6 +434,8 @@ Founder: Suman Debnath
 - MIGI Agent Fleet: https://sumandebnath.houseofnamus.com/agents/migi
 - Milo (voice-first agent maker): https://sumandebnath.houseofnamus.com/agents/milo
 - Finn (voice-first AI calling agent): https://sumandebnath.houseofnamus.com/agents/finn
+- Nanami by HoN (Windows voice and vision AI companion): https://sumandebnath.houseofnamus.com/agents/nanami
+- Nanami official site and waitlist: https://nanami.houseofnamus.com/#waitlist
 - Pentashell CLI: https://sumandebnath.houseofnamus.com/agents/pentashell
 - PentaCMD-47M: https://sumandebnath.houseofnamus.com/slms/pentacmd
 - Qdex-1.5B: https://sumandebnath.houseofnamus.com/llms/qdex-1.5b
