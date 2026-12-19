@@ -33,7 +33,7 @@ const ROUTES = {
   "/profile": ["app/profile", "components/profile"],
   "/achievements": ["app/achievements", "public/achievements"],
   "/contact": ["app/contact", "lib/contact.ts", "lib/contact-intents.ts"],
-  "/projects": ["app/projects/page.tsx", "lib/projects.ts", "lib/archive-projects.ts"],
+  "/projects": ["app/projects/page.tsx", "lib/projects.ts", "lib/archive-projects.ts", "lib/pages.ts"],
   "/learnings": ["app/learnings", "lib/learnings-data.ts"],
   "/philosophy": ["app/philosophy", "components/sections/AIPhilosophy.tsx"],
   "/faq": ["app/faq", "lib/faqs.ts"],
@@ -59,6 +59,7 @@ const ROUTES = {
   "/crawlers/that-one-crawler": ["app/crawlers/that-one-crawler", "components/that-one-crawler"],
   "/ar/video-resume": ["app/ar/video-resume", "components/ar-video-resume"],
   "/crms/outreachos": ["app/crms/outreachos", "public/outreachos"],
+  "/creative-automation/pocket-planet": ["app/creative-automation/pocket-planet", "public/pocket-planet"],
 
   "/notebook": ["app/notebook/page.tsx", "lib/notebook"],
 };

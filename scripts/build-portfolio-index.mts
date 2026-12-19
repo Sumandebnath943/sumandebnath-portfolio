@@ -268,6 +268,7 @@ type ChatSourceEntry = Pick<CatalogEntry, "title" | "href">;
 const PROJECT_ALIASES: Record<string, string[]> = {
   "/agents/migi": ["MIGI"],
   "/banking/rm-copilot": ["RM Copilot", "Banking RM Copilot"],
+  "/creative-automation/pocket-planet": ["Pocket Planet", "Pocket Planet Film Generator"],
   "/games/pixelville-next-dimension": ["Next Dimension", "PixelVille 3D"],
   "/llms/qdex-1.5b": ["Qdex"],
   "/slms/pentacmd": ["PentaCMD"],

@@ -56,6 +56,10 @@ export const reviewedText: {
     "detail": "Narration transcribed from the published 2026 film cut. Current career facts come from the résumé and Experience page.",
     "sections": [
       {
+        "heading": "Where to watch the film",
+        "text": "Who am I? is Suman Debnath’s 5-minute, 57-second documentary. Watch the film in the player on the portfolio homepage."
+      },
+      {
         "heading": "Introduction and career",
         "text": "My name is Suman Debnath. I am from Calcutta, currently living in Pune. For the last nine years I have built brands. For the last two, I have been building the products behind them too. I'm currently working as the senior brand marketing manager at a business school in Pune, eight years, and counting. Before that, I was working as the branding and digital marketing manager in Kerala. I have done my MBA in marketing, a postgraduate program in strategic digital marketing, and have completed certifications from Oxford, Microsoft, Google, LinkedIn, and Anthropic. This is my story. It is accurate, and it explains something that my resume does not, so here is the part underneath the resume."
       },

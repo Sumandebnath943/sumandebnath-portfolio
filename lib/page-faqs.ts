@@ -33,6 +33,24 @@ export interface PageFaq {
 }
 
 export const PAGE_FAQS: Record<string, PageFaq[]> = {
+  "/creative-automation/pocket-planet": [
+    {
+      q: "How does Pocket Planet Autopilot use Google Flow?",
+      a: "Pocket Planet Autopilot exports an approved Production Brief as JSON v1.1. The creator imports it into Pocket Planet Film Generator, a custom Google Flow tool that generates the starting frame, reviews and chains clips, and renders the Short. The creator returns the finished MP4 and Production Report JSON to Autopilot.",
+    },
+    {
+      q: "How much manual work does Pocket Planet Autopilot remove?",
+      a: "Pocket Planet Autopilot automates storyboard and prompt drafting, quality checks, file reconciliation and production logging. One verified 13-second, 1080p run used zero handwritten prompt edits and one generation per scene. The project recorded those counts, and elapsed labor savings are unmeasured.",
+    },
+    {
+      q: "Which steps in Pocket Planet still need human approval?",
+      a: "Pocket Planet leaves concept selection, brief approval, file transfers, generation spend, playback, music rights, AI disclosure, release and creative-guide updates with the creator. Autopilot can handle the YouTube upload after sign-off on the specific MP4.",
+    },
+    {
+      q: "How does Pocket Planet learn from YouTube Shorts performance?",
+      a: "Pocket Planet Autopilot joins authorized YouTube Analytics with production reports and computes recommendations using deterministic rules. The creator approves changes before they reach the creative guide. When fewer than five Shorts have been published, the system presents observations as hypotheses to test.",
+    },
+  ],
   "/achievements": [
     {
       q: "What did Suman Debnath earn the Buildathon Builder badge for?",

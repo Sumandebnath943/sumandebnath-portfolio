@@ -168,6 +168,14 @@ const commands: Command[] = [
     icon: "✉",
   },
   {
+    id: "pocket-planet",
+    command: "/pocket-planet",
+    label: "Pocket Planet Autopilot",
+    description: "Private YouTube Shorts production workflow with a custom Google Flow tool",
+    href: "/creative-automation/pocket-planet",
+    icon: "🎬",
+  },
+  {
     id: "ar-video-resume",
     command: "/ar",
     label: "AR Video Resume",

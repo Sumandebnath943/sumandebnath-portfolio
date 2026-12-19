@@ -133,6 +133,13 @@ const navLinks: NavLink[] = [
         ],
       },
       {
+        label: "Creative Automation",
+        color: "#F6BB6F",
+        submenus: [
+          { label: "Pocket Planet Autopilot", href: "/creative-automation/pocket-planet", color: "#F6BB6F", nativeLink: true },
+        ],
+      },
+      {
         label: "AR",
         color: "#FF7E5F",
         submenus: [

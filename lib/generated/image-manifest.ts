@@ -2984,6 +2984,25 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
       232
     ]
   },
+  "/pocket-planet/miniature-tram.webp": {
+    "id": "36d57b9364",
+    "w": [
+      256,
+      480,
+      828,
+      1200,
+      1600
+    ]
+  },
+  "/pocket-planet/og.jpg": {
+    "id": "587746ed70",
+    "w": [
+      256,
+      480,
+      828,
+      1200
+    ]
+  },
   "/product-images/cite.webp": {
     "id": "e973a661e8",
     "w": [

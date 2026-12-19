@@ -159,6 +159,12 @@ export const PAGE_ANSWERS: Record<string, PageAnswer> = {
     variant: "dark",
     align: "left",
   },
+  "/creative-automation/pocket-planet": {
+    text: "Pocket Planet Autopilot is Suman Debnath’s private AI production studio for miniature YouTube Shorts. It turns research and selected ideas into approved briefs for a custom Google Flow filmmaking tool, then tracks finished videos, YouTube uploads and performance. The creator controls generation spend, final playback review, publishing sign-off and changes to the creative guide.",
+    accent: "#F6BB6F",
+    variant: "dark",
+    align: "left",
+  },
 };
 
 export function answerForPage(href: string): PageAnswer | undefined {

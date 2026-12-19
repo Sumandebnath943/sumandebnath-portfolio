@@ -180,6 +180,7 @@ export const STATIC_ROUTES = new Set([
   "/contact",
   "/crawlers/that-one-crawler",
   "/crms/outreachos",
+  "/creative-automation/pocket-planet",
   "/experience",
   "/faq",
   "/fun-apps",

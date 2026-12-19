@@ -115,6 +115,18 @@
         "How does Nanami guide someone through a Windows task?",
         "How can I join the Nanami early-access waitlist?"
       ]
+    },
+    {
+      "identifier": "urn:air:sumandebnath.houseofnamus.com:project:pocket-planet",
+      "displayName": "Pocket Planet Autopilot",
+      "description": "Case study of Suman Debnath’s private YouTube Shorts production studio, its custom Google Flow filmmaking tool, versioned JSON handoff, creator approvals and production learning.",
+      "type": "text/html",
+      "url": "https://sumandebnath.houseofnamus.com/creative-automation/pocket-planet",
+      "representativeQueries": [
+        "How does Pocket Planet Autopilot use Google Flow?",
+        "How much manual work does Pocket Planet Autopilot remove?",
+        "Which steps in Pocket Planet still need human approval?"
+      ]
     }
   ]
 }

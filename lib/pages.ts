@@ -226,6 +226,14 @@ export const PAGES: PageEntry[] = [
     accent: "#DDBD89",
   },
   {
+    href: "/creative-automation/pocket-planet",
+    label: "Pocket Planet Autopilot",
+    blurb: "Suman Debnath’s private YouTube Shorts production studio, with a custom Google Flow tool, human release approvals and a feedback loop from analytics",
+    group: "apps",
+    accent: "#F6BB6F",
+    dossier: true,
+  },
+  {
     href: "/ar/video-resume",
     label: "AR Video Resume",
     blurb: "A poster that plays the 5:58 film “Who am I?” when a phone points at it — WebAR in the phone’s browser, no app",
@@ -415,7 +423,8 @@ const RELATED: Record<string, string[]> = {
   "/games/nuno": ["/games/pixelville", "/fun-apps", "/projects"],
   "/crawlers/that-one-crawler": ["/notebook", "/agents/pentashell", "/projects"],
   "/ar/video-resume": ["/resume", "/journey", "/fun-apps"],
-  "/crms/outreachos": ["/banking/rm-copilot", "/agents/pact-agent", "/projects"],
+  "/crms/outreachos": ["/banking/rm-copilot", "/agents/pact-agent", "/creative-automation/pocket-planet"],
+  "/creative-automation/pocket-planet": ["/crms/outreachos", "/ar/video-resume", "/projects"],
   "/fun-apps": ["/games/pixelville", "/games/nuno", "/apps/forget-anything"],
 
   // The legal pages get real destinations rather than each other. Without an

@@ -312,6 +312,18 @@ Professional Arc sends enter the OutreachOS pipeline under an ARC badge. Outreac
 
 ---
 
+## POCKET PLANET AUTOPILOT
+
+Pocket Planet Autopilot is Suman Debnath’s private production studio for miniature YouTube Shorts. The case study is at https://sumandebnath.houseofnamus.com/creative-automation/pocket-planet. Eleven studio modules handle research, original ideation, creative direction, production tracking, release, analytics and learning. The owner chooses the concept. A resumable pipeline writes the story and visual world specification, tests feasibility across 20 dimensions, runs an independent AI critique and can make bounded repairs. Approval and export depend on server-checked readiness, and creative edits invalidate prior review.
+
+Pocket Planet Film Generator is a separate custom tool inside Google Flow. The owner transfers an approved v1.1 Production Brief JSON into Flow and brings back a finished MP4 and a matching Production Report JSON. Flow inspects the story, generates a 9:16 keyframe with Nano Banana 3, adapts the prompts to the observed frame, then generates and checks clips with Veo 3.1 Lite. An approved clip’s final frame anchors the next shot. The tool trims, overlays, mixes and renders the cut at 720p or 1080p. The owner approves credit spend, makes audio choices, watches and listens to the finished cut, and verifies rights and synthetic-content disclosure before release. Legacy v1.0 JSON remains supported and missing metrics remain unknown.
+
+In one verified December 2026 run, two eight-second scenes passed on their first generation with zero manual prompt rewrites. Review exposed a late motion artifact and audio change. The cut was trimmed and exported as a 13-second, 1080p Short. The JSON round trip, private MP4 playback, sign-off and direct YouTube upload were verified on that run. Elapsed labor savings are unmeasured.
+
+Autopilot reconciles the returned MP4 and report, binds sign-off to the approved file, and reads back YouTube’s actual upload visibility. Its deterministic Learning Engine joins authorized YouTube Analytics and production outcomes without model calls. Observations from fewer than five published Shorts are treated as hypotheses. The owner approves updates to the creative guide.
+
+---
+
 ## ADDITIONAL PROJECTS (EXTENDED ARCHIVE)
 
 Slide Doctor — Presentation intelligence meets operational storytelling. Live at https://slidedoctor.houseofnamus.com. An AI-assisted presentation auditing system analyzing structure, visual hierarchy, narrative flow, and executive communication quality.
