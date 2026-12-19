@@ -414,6 +414,15 @@
 .aiNotes p { margin-top: .55rem; color: var(--muted); }
 .analyticsNotes article { border-color: var(--paper-line); }
 
+.arcSection { background: radial-gradient(ellipse at 12% 25%, #322a3d, transparent 68%), var(--graphite); }
+.arcSection .sectionHeading em { color: var(--violet); }
+.arcSteps { padding: 0 clamp(.85rem, 3vw, 1.4rem); list-style: none; }
+.arcSteps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; padding-block: 1rem; }
+.arcSteps li + li { border-top: 1px solid var(--line); }
+.arcSteps svg { margin-top: .13rem; color: var(--tone); }
+.arcSteps p { margin-top: .35rem; color: var(--muted); font-size: .88rem; }
+.arcSteps strong { color: var(--violet); }
+
 .chart { padding: clamp(.9rem, 2.8vw, 1.5rem); }
 .chart figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .85rem; color: var(--text); font-weight: 800; }
 .chart figcaption svg { color: var(--brass); }

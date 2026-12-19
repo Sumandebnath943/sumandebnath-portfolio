@@ -23,8 +23,9 @@ import styles from "./outreach.module.css";
 
 const PATH = "/crms/outreachos";
 const URL = `${SITE_URL}${PATH}`;
-const TITLE = "OutreachOS · Job-search CRM for Gmail";
-const DESCRIPTION = "Suman Debnath’s private Gmail CRM for job-search outreach. Explore its eight-stage pipeline, CSV import, four-touch templates, approval modes, and AI reply triage.";
+const TITLE = "OutreachOS · Job-search CRM for Gmail + Arc";
+const DESCRIPTION = "Suman Debnath’s private Gmail CRM for job search, with an eight-stage pipeline, four-touch sequences, AI reply triage, and Arc for one-off outreach.";
+const ARC_SUMMARY = "Arc is the private AI outreach assistant inside OutreachOS. From signed-in web chat or the owner’s private Telegram chat, Arc answers questions about leads and pipeline activity, drafts job applications and networking emails, and can send one-off messages through Gmail.";
 const SOCIAL_IMAGE = {
   url: "/outreachos/og.png",
   width: 1200,
@@ -38,6 +39,7 @@ export const metadata: Metadata = {
   keywords: [
     "OutreachOS", "Suman Debnath", "job-search CRM", "Gmail outreach CRM",
     "recruiter outreach tracker", "email prechecks", "AI reply triage",
+    "OutreachOS Arc", "AI job application assistant", "Telegram outreach assistant",
   ],
   alternates: { canonical: PATH },
   openGraph: { type: "website", title: TITLE, description: DESCRIPTION, url: URL, images: [SOCIAL_IMAGE] },
@@ -57,6 +59,13 @@ const schema = {
       isPartOf: { "@id": `${SITE_URL}/#website` },
       author: { "@id": `${SITE_URL}/#person` },
       mainEntity: { "@id": `${URL}#software` },
+      hasPart: {
+        "@type": "WebPageElement",
+        "@id": `${URL}#arc`,
+        url: `${URL}#arc`,
+        name: "Arc in OutreachOS",
+        description: ARC_SUMMARY,
+      },
     },
     {
       "@type": "WebApplication",
@@ -77,6 +86,10 @@ const schema = {
         "Approval Gate and Auto-Pilot",
         "AI reply triage and human-reviewed drafts",
         "Outreach analytics and Telegram alerts",
+        "Arc AI assistant in private web chat and Telegram",
+        "One-off Gmail applications with résumé PDF attachments and send approval controls",
+        "Arc lead tracking for Gmail replies, bounces and portfolio visits",
+        "Telegram follow-up reminders after four business days with same-thread drafts",
       ],
     },
   ],
@@ -125,6 +138,36 @@ function DispatchPreview() {
         </div>
       </div>
     </figure>
+  );
+}
+
+function ArcSection() {
+  return (
+    <section id="arc" aria-label="Arc in OutreachOS" className={`${styles.section} ${styles.arcSection}`}>
+      <div className={styles.wrap}>
+        <Heading label="Arc · AI outreach assistant" aside={ARC_SUMMARY}>
+          Arc brings one-off outreach <em>into the pipeline.</em>
+        </Heading>
+        <div className={styles.aiGrid}>
+          <figure className={styles.aiExample}>
+            <figcaption className={styles.panelBar}>
+              <span><Workflow size={16} aria-hidden /> From draft to follow-up</span>
+              <span>Example workflow</span>
+            </figcaption>
+            <ol className={styles.arcSteps}>
+              <li data-tone="violet"><Mail size={18} aria-hidden /><div><h3>Draft an application.</h3><p>Arc reads a pasted job description or screenshot, checks the role and recipient, and can attach the owner’s saved résumé PDF.</p></div></li>
+              <li data-tone="info"><Inbox size={18} aria-hidden /><div><h3>Track it in OutreachOS.</h3><p>After sending through Gmail, Arc records professional outreach under a violet <strong>ARC</strong> badge. The pipeline tracks replies, bounces and attributed portfolio visits. The campaign sequence stays off for these leads.</p></div></li>
+              <li data-tone="teal"><Send size={18} aria-hidden /><div><h3>Pick up the same Gmail thread.</h3><p>After four business days without a reply, a Telegram reminder offers a tailored follow-up draft for the original thread. The owner chooses whether to send it.</p></div></li>
+            </ol>
+          </figure>
+          <div className={styles.aiNotes}>
+            <article><h3>Drafts draw from verified experience.</h3><p>Arc uses the owner’s résumé, portfolio and editable memory to describe relevant experience. It asks for clarification when a recipient is unclear, a role is a poor fit or a posting requires salary details.</p></article>
+            <article><h3>The owner controls when mail goes out.</h3><p>Approval Gate puts each Arc draft up for review. Auto Send lets Arc act on an explicit send request after its checks pass. The web editor lets the owner revise the subject and body before sending.</p></article>
+            <article><h3>Voice mode starts with a draft.</h3><p>The optional web voice mode transcribes the owner’s request and reads Arc’s answer aloud. Email requests made by voice create a draft, and sending requires approval in text mode.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -354,6 +397,8 @@ export default function OutreachOsPage() {
             </div>
           </div>
         </section>
+
+        <ArcSection />
 
         <div className={styles.closing}>
           <div className={`${styles.wrap} ${styles.closingIntro}`}>

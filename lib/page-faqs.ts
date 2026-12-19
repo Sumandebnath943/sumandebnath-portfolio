@@ -364,6 +364,18 @@ export const PAGE_FAQS: Record<string, PageFaq[]> = {
       q: "Can OutreachOS email prechecks verify an individual mailbox?",
       a: "OutreachOS prechecks verify address syntax, domain mail routing, and local suppression rules. A pass confirms the domain can accept mail in principle. An individual mailbox or catch-all status is still unknown because OutreachOS uses DNS and skips SMTP mailbox probing.",
     },
+    {
+      q: "What is Arc in OutreachOS?",
+      a: "Arc is the private AI outreach assistant inside Suman Debnath’s OutreachOS CRM. It answers questions about leads and pipeline activity in signed-in web chat and the owner’s private Telegram chat. Arc can draft one-off job applications or networking emails from pasted job descriptions and screenshots, attach a saved résumé PDF, and send through the connected Gmail account.",
+    },
+    {
+      q: "When can Arc send an email through Gmail?",
+      a: "Arc sends from the OutreachOS owner’s connected Gmail account. Approval Gate requires confirmation of the draft, while Auto Send can act on an explicit one-off send request after its checks pass. Voice requests create drafts and require an explicit send action in text mode.",
+    },
+    {
+      q: "How does OutreachOS track Arc emails and follow-ups?",
+      a: "OutreachOS logs professional Arc sends as ARC leads and tracks Gmail replies, bounces, and attributed portfolio visits. The campaign sequence stays off for ARC leads. After four business days without a reply, Arc can send a Telegram reminder with an option to draft a tailored follow-up in the original Gmail thread.",
+    },
   ],
 
   // ── Site sections ────────────────────────────────────────────────────────

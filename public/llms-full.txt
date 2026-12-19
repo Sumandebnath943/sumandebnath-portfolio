@@ -306,6 +306,10 @@ The eight pipeline stages are Lead Queued, Outreach Active, Warm Engaged, Replie
 
 The private workspace includes lead dossiers, import history, approvals, template previews, Telegram alerts and analytics by touch, track and region. The showcase uses fictional contacts and illustrative data.
 
+Arc is the private AI outreach assistant in OutreachOS, documented at https://sumandebnath.houseofnamus.com/crms/outreachos#arc. In signed-in web chat and the owner’s private Telegram chat, Arc answers questions about leads and pipeline activity and drafts one-off job applications and networking emails. It reads pasted job descriptions and screenshots, uses verified résumé and portfolio facts plus editable memory, can attach a privately saved résumé PDF, and sends through the connected Gmail account. Approval Gate requires confirmation of the draft. Auto Send can act on an explicit send request after checks pass. Voice requests create drafts for approval in text mode.
+
+Professional Arc sends enter the OutreachOS pipeline under an ARC badge. OutreachOS tracks Gmail replies, bounces, and attributed portfolio visits. The campaign sequence stays off for ARC leads. After four business days without a reply, Telegram can remind the owner and offer a tailored follow-up draft in the original Gmail thread.
+
 ---
 
 ## ADDITIONAL PROJECTS (EXTENDED ARCHIVE)

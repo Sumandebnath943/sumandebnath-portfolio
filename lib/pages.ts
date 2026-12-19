@@ -221,7 +221,7 @@ export const PAGES: PageEntry[] = [
   {
     href: "/crms/outreachos",
     label: "OutreachOS",
-    blurb: "Suman Debnath’s private job-search CRM with Gmail follow-ups, an eight-stage pipeline, email prechecks, and AI reply triage",
+    blurb: "Suman Debnath’s private job-search CRM with Gmail follow-ups, an eight-stage pipeline, email prechecks, AI reply triage, and Arc for one-off applications",
     group: "apps",
     accent: "#DDBD89",
   },
