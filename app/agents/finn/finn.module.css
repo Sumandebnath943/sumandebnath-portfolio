@@ -276,6 +276,7 @@
 .demoControls button:hover { border-color: #a3264b; }
 .demoControls button[aria-pressed="true"] { background: #702d4c; border-color: #702d4c; color: #fff; }
 .demoBody { display: grid; grid-template-columns: 0.83fr 1.17fr; gap: 24px; align-items: center; margin-top: 15px; }
+.demoBody[hidden], .stateDescription[hidden] { display: none; }
 .demoCopy { padding: 12px clamp(10px, 2.7vw, 31px); }
 .demoCopy img { width: 82px; height: auto; margin-bottom: 14px; transform: rotate(-8deg); }
 .demoCopy h3 { font-size: clamp(1.65rem, 3.3vw, 2.8rem); font-weight: 800; letter-spacing: -0.065em; line-height: 1.09; }

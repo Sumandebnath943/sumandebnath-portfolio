@@ -63,8 +63,6 @@ const steps = [
 
 export function CallWalkthrough() {
   const [active, setActive] = useState(0);
-  const step = steps[active];
-  const Icon = step.icon;
 
   return (
     <div className={styles.demo}>
@@ -75,24 +73,36 @@ export function CallWalkthrough() {
           </button>
         ))}
       </div>
-      <div className={styles.demoBody} aria-live="polite" aria-atomic="true">
-        <div className={styles.demoCopy}>
-          <Image src={finnAvatar} sizes="(max-width: 760px) 49px, 82px" alt="" />
-          <h3>{step.title}</h3>
-          <p>{step.text}</p>
-        </div>
-        <div className={styles.demoCard} data-step={active}>
-          <h4><Icon size={19} aria-hidden="true" /> {step.cardTitle}</h4>
-          <dl>
-            {step.lines.map(([speaker, line], index) => (
-              <div key={index}>
-                <dt>{speaker}</dt>
-                <dd>{line}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
+      {steps.map((step, index) => {
+        const Icon = step.icon;
+        const isActive = index === active;
+        return (
+          <div
+            key={step.label}
+            className={styles.demoBody}
+            hidden={!isActive}
+            aria-live={isActive ? "polite" : undefined}
+            aria-atomic={isActive ? "true" : undefined}
+          >
+            <div className={styles.demoCopy}>
+              <Image src={finnAvatar} sizes="(max-width: 760px) 49px, 82px" alt="" />
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+            <div className={styles.demoCard} data-step={index}>
+              <h4><Icon size={19} aria-hidden="true" /> {step.cardTitle}</h4>
+              <dl>
+                {step.lines.map(([speaker, line], lineIndex) => (
+                  <div key={lineIndex}>
+                    <dt>{speaker}</dt>
+                    <dd>{line}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -120,7 +130,16 @@ export function VoiceStates() {
           </button>
         ))}
       </div>
-      <p className={styles.stateDescription} aria-live="polite">{voiceStates[active].text}</p>
+      {voiceStates.map((state, index) => (
+        <p
+          key={state.id}
+          className={styles.stateDescription}
+          hidden={index !== active}
+          aria-live={index === active ? "polite" : undefined}
+        >
+          {state.text}
+        </p>
+      ))}
     </div>
   );
 }

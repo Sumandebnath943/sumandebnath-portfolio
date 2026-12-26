@@ -209,6 +209,7 @@
 }
 
 .previewCopy p { margin-top: .15rem; color: var(--slate); font-size: .8rem; }
+.previewCopy p[hidden] { display: none; }
 
 .switcher {
   display: flex;

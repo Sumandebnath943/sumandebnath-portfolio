@@ -31,7 +31,11 @@ export function NanamiPreview() {
       <figcaption className={styles.previewCaption}>
         <div className={styles.previewCopy}>
           <span className={styles.previewLabel}>Liquid Glass desktop preview</span>
-          <p aria-live="polite">{active.caption}</p>
+          {states.map((state) => (
+            <p key={state.id} hidden={state.id !== active.id} aria-live={state.id === active.id ? "polite" : undefined}>
+              {state.caption}
+            </p>
+          ))}
         </div>
         <div className={styles.switcher} role="group" aria-label="Preview a Nanami desktop state">
           {states.map((state) => (

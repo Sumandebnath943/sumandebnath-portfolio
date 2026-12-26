@@ -121,6 +121,20 @@ export const reviewedText: {
     "title": "MIGI · Full walkthrough",
     "detail": "No verified transcript. Public showcase descriptions, features and captions are indexed.",
     "sections": []
+  },
+  {
+    "href": "https://www.youtube.com/shorts/1F85KElDMqA",
+    "parentHref": "/agents/finn",
+    "title": "Finn · Finn in action",
+    "detail": "No verified transcript. Public showcase descriptions, features and captions are indexed.",
+    "sections": []
+  },
+  {
+    "href": "https://www.youtube.com/shorts/z8cs6RKyPr8",
+    "parentHref": "/agents/finn",
+    "title": "Finn · Logo intro",
+    "detail": "No verified transcript. Public showcase descriptions, features and captions are indexed.",
+    "sections": []
   }
 ],
 };
@@ -144,4 +158,8 @@ export const reviewedProjectNotes: Readonly<Record<string, string>> = {
     "NUNO is Suman's twist on UNO for the browser. It combines familiar card-game rules with six game modes and seven visual themes, several inspired by anime. Players can use bots or play with friends. In multiplayer, the host's browser runs the game and peers connect over WebRTC.",
   "https://soulcanvas.houseofnamus.com/":
     "Soul Canvas is an interactive art experience. It asks 24 questions and turns a person's answers into a living 3D particle sculpture that represents how they see themselves on the inside. The portfolio describes 47 possible generative art forms.",
+  "https://finn.houseofnamus.com/":
+    "Finn is Suman Debnath's personal, voice-first AI calling agent for outbound calls to approved Indian phone numbers in English, Hindi and Hinglish. Visitors can explore sample contacts, editable call plans and call results in public Showcase Mode, while live calling and real mission edits require owner access.",
+  "https://designmuseum.houseofnamus.com/":
+    "The Design Museum is a walkable 3D portfolio museum Suman Debnath built for graphic designer Shraddha Sonel. It opens with a 150,000-particle constellation (React Three Fiber and Three.js) before transitioning into a first-person WASD marble gallery hosted by a talking AI guide powered by Groq (Llama 3.3) with hands-free voice chat, spotlit exhibits, benches and a résumé download kiosk.",
 };

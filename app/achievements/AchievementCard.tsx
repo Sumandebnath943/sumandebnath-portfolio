@@ -68,7 +68,7 @@ export default function AchievementCard({ achievement }: { achievement: Achievem
                     <h3 className={styles.badgeName} id={`${milestoneId}-name`}>
                       {milestone.label}<span className="sr-only"> badge</span>
                       {milestone.credentialName && (
-                        <span className={styles.credentialName}>{milestone.credentialName}</span>
+                        <>{" "}<span className={styles.credentialName}>{milestone.credentialName}</span></>
                       )}
                     </h3>
                     <p className={styles.badgeDescription} id={`${milestoneId}-description`}>

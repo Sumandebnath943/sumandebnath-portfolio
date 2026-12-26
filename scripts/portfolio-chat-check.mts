@@ -8,6 +8,7 @@ import type { ChatMessage, PortfolioIndex } from "../lib/portfolio-chat/types";
 import { createUtteranceDetector, encodeUtterance } from "../lib/portfolio-chat/utterance";
 import { normalizeGroqWave } from "../lib/portfolio-chat/voice";
 import { allPosts, postUrl } from "../lib/notebook";
+import { PAGE_FAQS } from "../lib/page-faqs";
 import { PAGES } from "../lib/pages";
 import { reviewedProjectNotes } from "./portfolio-reviewed-text.mjs";
 
@@ -20,6 +21,14 @@ for (const post of allPosts()) {
   assert(page, "Missing published article " + post.slug);
   for (const block of post.blocks) {
     if (block.kind === "h2") assert(page.passages.some((passage) => passage.sectionIds?.includes(block.id)), "Missing published article section " + block.id);
+  }
+}
+for (const [href, faqs] of Object.entries(PAGE_FAQS)) {
+  const page = index.pages.find((entry) => entry.href === href);
+  assert(page, "Missing FAQ page " + href);
+  const fullText = page.passages.map((passage) => `${passage.heading} ${passage.text}`).join("\n");
+  for (const faq of faqs) {
+    assert(fullText.includes(faq.q), `Missing indexed PageFaq on ${href}: ${faq.q}`);
   }
 }
 for (const page of index.pages) {
@@ -45,6 +54,15 @@ const cases: [question: string, href: string, detail: RegExp][] = [
   ["How large a marketing team did Suman manage?", "/experience", /team|21/i],
   ["Where can I watch the film Who am I?", "/", /film|documentary/i],
   ["What is Career Mode?", "/resume", /playable version|game version|hire\.sumandebnath/i],
+  ["Can Finn make outbound calls in Hindi and Hinglish?", "/agents/finn", /Hindi.*Hinglish|Sarvam/i],
+  ["How does Finn's voice orb show listening and planning states?", "/agents/finn", /red waveform|amber glow/i],
+  ["How is Nanami's Windows app different from Nanami Studio?", "/agents/nanami", /Nanami Studio/i],
+  ["What does Nanami's Private state mean?", "/agents/nanami", /Privacy Shield is active/i],
+  ["How does Pocket Planet Autopilot use Google Flow?", "/creative-automation/pocket-planet", /JSON v1\.1|Pocket Planet Film Generator/i],
+  ["What is Arc in OutreachOS?", "/crms/outreachos", /ARC badge|four business days/i],
+  ["What did Suman earn at Google Startup Buildathon India 2026?", "/achievements", /Shipped and demoed a working AI MVP/i],
+  ["What tools does Suman's Buildathon Builder badge credit?", "/achievements", /Google AI Studio/i],
+  ["Tell me about The Design Museum", "/fun-apps", /Shraddha Sonel|150,000 GPU particles/i],
   ["Who is Suman Debnath?", "/about", /marketing|brand/i],
   ["what does he do?", "/faq", /designs and ships AI.native products/i],
   ["What is his job?", "/faq", /Senior Brand Marketing Manager/i],

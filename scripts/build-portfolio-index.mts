@@ -25,6 +25,9 @@ const BOUNDARY_TAGS = new Set([
   "ARTICLE", "ASIDE", "BLOCKQUOTE", "BR", "DD", "DETAILS", "DIV", "DL", "DT", "FIGCAPTION",
   "FIGURE", "HEADER", "HR", "LI", "OL", "P", "PRE", "SECTION", "SUMMARY", "TABLE", "TD", "TH", "TR", "UL",
 ]);
+const SECTION_TAGS = new Set([
+  "ARTICLE", "ASIDE", "DETAILS", "DIV", "FIGURE", "LI", "MAIN", "SECTION",
+]);
 
 function isNavigation(href: string) {
   return /^\/notebook\/(all|category\/[^/]+|page\/\d+)$/.test(href);
@@ -120,7 +123,7 @@ function sectionText(root: HTMLElement, title: string, external = false) {
       return;
     }
 
-    const startsSection = Boolean(anchor && anchor !== parentAnchor);
+    const startsSection = Boolean(anchor && anchor !== parentAnchor && SECTION_TAGS.has(tag));
     if (startsSection) {
       flush();
       activeAnchor = anchor;
@@ -130,7 +133,7 @@ function sectionText(root: HTMLElement, title: string, external = false) {
       const alt = clean(node.getAttribute("alt") || "");
       if (alt) buffer += `\nImage: ${alt}\n`;
     }
-    if (tag === "P" || tag === "LI" || tag === "PRE" || tag === "FIGCAPTION" || tag === "TR") textBlocks++;
+    if (tag === "P" || tag === "LI" || tag === "DD" || tag === "PRE" || tag === "FIGCAPTION" || tag === "TR") textBlocks++;
     const publishedText = external ? undefined : node.getAttribute("data-chat-text");
     if (publishedText) buffer += publishedText;
     else for (const child of node.childNodes) visit(child, anchor);
@@ -173,7 +176,8 @@ async function buildIndex(): Promise<PortfolioIndex> {
     if (!dates.has(href)) throw new Error(`Published registry entry missing from sitemap: ${href}`);
   }
 
-  const funApps: ChatSourceEntry[] = [];
+  const funApps: { title: string; href: string; aliases?: string[] }[] = [];
+  const linkedProductHosts = new Map<string, { href: string; page: string }>();
   const pages: IndexedPage[] = [];
   for (const [href, updated] of dates) {
     if (isNavigation(href)) continue;
@@ -198,10 +202,35 @@ async function buildIndex(): Promise<PortfolioIndex> {
         }
       }
       if (href === "/fun-apps") {
-        for (const heading of root.querySelectorAll("h2")) funApps.push({ title: clean(heading.text), href });
+        for (const heading of root.querySelectorAll("h2")) {
+          const full = clean(heading.text);
+          const base = clean(full.replace(/\s*\([^)]*\)\s*$/, ""));
+          funApps.push({
+            title: base || full,
+            href,
+            aliases: base && base !== full ? [full] : undefined,
+          });
+        }
+      }
+      for (const link of root.querySelectorAll("a[href]")) {
+        const raw = link.getAttribute("href");
+        if (!raw || !/^https?:\/\//i.test(raw)) continue;
+        try {
+          const parsed = new URL(raw);
+          const host = parsed.hostname.toLowerCase();
+          if (host.endsWith(".houseofnamus.com") && host !== "sumandebnath.houseofnamus.com" && !linkedProductHosts.has(host)) {
+            linkedProductHosts.set(host, { href: parsed.href, page: href });
+          }
+        } catch {
+          // Ignore malformed links.
+        }
       }
 
       const passages = sectionText(root, title);
+      if (!post && !root.querySelector("#page-faq-heading")) {
+        const faq = doc.querySelector('section[aria-labelledby="page-faq-heading"]');
+        if (faq) passages.push(...sectionText(faq, title));
+      }
       if (post) {
         const indexedHeadingIds = new Set(passages.flatMap((passage) => passage.sectionIds ?? []));
         for (const block of post.blocks) {
@@ -253,6 +282,16 @@ async function buildIndex(): Promise<PortfolioIndex> {
   }
 
   const additional = await additionalSourcePages({ sectionText, passageParts });
+  const coveredHosts = new Set(
+    additional.coverage
+      .filter((entry) => entry.kind === "external")
+      .map((entry) => new URL(entry.href).hostname.toLowerCase()),
+  );
+  for (const [host, { href, page }] of linkedProductHosts) {
+    if (!coveredHosts.has(host)) {
+      throw new Error(`Linked product host ${host} (from ${page}: ${href}) is missing from scripts/portfolio-public-sources.mts`);
+    }
+  }
   return {
     version: INDEX_VERSION,
     buildId: readOutput(".next/BUILD_ID").trim(),
@@ -267,14 +306,16 @@ type ChatSourceEntry = Pick<CatalogEntry, "title" | "href">;
 
 const PROJECT_ALIASES: Record<string, string[]> = {
   "/agents/migi": ["MIGI"],
+  "/agents/nanami": ["Nanami by HoN", "HoN Nanami", "Nanami Studio"],
   "/banking/rm-copilot": ["RM Copilot", "Banking RM Copilot"],
   "/creative-automation/pocket-planet": ["Pocket Planet", "Pocket Planet Film Generator"],
+  "/crms/outreachos": ["OutreachOS Arc", "Arc assistant", "Arc outreach"],
   "/games/pixelville-next-dimension": ["Next Dimension", "PixelVille 3D"],
   "/llms/qdex-1.5b": ["Qdex"],
   "/slms/pentacmd": ["PentaCMD"],
 };
 
-function buildCatalog(funApps: ChatSourceEntry[], postByHref: Map<string, ReturnType<typeof allPosts>[number]>) {
+function buildCatalog(funApps: { title: string; href: string; aliases?: string[] }[], postByHref: Map<string, ReturnType<typeof allPosts>[number]>) {
   const items: CatalogEntry[] = [];
   const names = new Map<string, CatalogEntry>();
   const urls = new Map<string, CatalogEntry>();
@@ -306,7 +347,7 @@ function buildCatalog(funApps: ChatSourceEntry[], postByHref: Map<string, Return
       if (!title.startsWith("+")) add({ title: title.split(" — ")[0], href: "/projects" });
     }
   }
-  for (const item of funApps) add(item);
+  for (const item of funApps) add({ title: item.title, href: item.href }, undefined, item.aliases);
   for (const project of [...flagshipProjects, ...additionalProjects]) {
     add({ title: project.name, href: project.href ?? "/resume" }, project.status);
   }

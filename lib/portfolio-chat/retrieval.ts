@@ -125,6 +125,7 @@ export function createPortfolioSearch(index: PortfolioIndex) {
 
     const ranked = prepared.map((row) => ({ row, score: score(row) }))
       .filter((item) => item.score >= 1.7).sort((a, b) => b.score - a.score);
+    const topHref = ranked[0]?.row.page.href;
     const selected: Evidence[] = [];
     const used = new Set<PreparedPassage>();
     const perPage = new Map<string, number>();
@@ -139,7 +140,7 @@ export function createPortfolioSearch(index: PortfolioIndex) {
     function add(row: PreparedPassage) {
       const { page, passage } = row;
       const count = perPage.get(page.href) ?? 0;
-      if (used.has(row) || count >= (matchedPaths.has(page.href) ? 4 : 2)) return;
+      if (used.has(row) || count >= (matchedPaths.has(page.href) || page.href === topHref ? 4 : 2)) return;
       used.add(row);
       perPage.set(page.href, count + 1);
       const href = page.citationHref || (passage.anchor && !page.href.includes("#") ? `${page.href}#${passage.anchor}` : page.href);

@@ -19,6 +19,8 @@ const SHOWCASES = [
   ["/projects/imprint", "IMPRINT", "https://imprint.houseofnamus.com/glossary"],
   ["/projects/imprint", "IMPRINT", "https://imprint.houseofnamus.com/faq"],
   ["/agents/milo", "Milo", "https://milo.houseofnamus.com/about.html"],
+  ["/agents/finn", "Finn", "https://finn.houseofnamus.com/"],
+  ["/agents/nanami", "Nanami", "https://nanami.houseofnamus.com/"],
   ["/resume", "Career Mode", "https://hire.sumandebnath.houseofnamus.com/"],
   ["/ar/video-resume", "AR Video Resume", "https://sumandebnath943.github.io/poster-ar/"],
   ["/crawlers/that-one-crawler", "That One Crawler", "https://thatonecrawler.houseofnamus.com/"],
@@ -27,6 +29,7 @@ const SHOWCASES = [
   ["/games/nuno", "NUNO", "https://nuno.houseofnamus.com/"],
   ["/banking/rm-copilot", "Banking Co-pilot", "https://bankingcopilot.houseofnamus.com/"],
   ["/fun-apps", "Soul Canvas", "https://soulcanvas.houseofnamus.com/"],
+  ["/fun-apps", "The Design Museum", "https://designmuseum.houseofnamus.com/"],
 ] as const;
 
 function externalSources() {
