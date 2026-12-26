@@ -4,9 +4,18 @@ Where the project stands, what changed most recently, and what is worth doing
 next. For how the system is built read **PROJECT_BIBLE.md**; for how the site
 writes and what each page argues read **PORTFOLIO_HANDOFF.md**.
 
-**Last updated:** 17 December 2026
+**Last updated:** 27 December 2026
 **Branch:** `main`. Check `git log --oneline @{u}..` before offering a push — this line goes stale.
-**Last session (16–17 Dec 2026)** — Spotlight shipped to the notebook index,
+**Last session (26–27 Dec 2026)** — Audited the build-time portfolio RAG after
+recent page/project launches and closed five coverage and retrieval gaps at
+`c27d840` (pushed and verified live on production): `<PageFaq>` outside
+`<main>` now indexed across all 24 FAQ routes, inactive Finn and Nanami preview
+panels kept in the prerendered DOM with `hidden`, `finn`/`nanami`/`designmuseum`
+external sources registered with a build-time `*.houseofnamus.com` drift gate,
+Fun Apps catalog titles and aliases cleaned up, and `/achievements` heading
+spacing, milestone passage splitting, and top-page retrieval cap fixed. See
+§1.41.
+**Earlier session (16–17 Dec 2026):** Spotlight shipped to the notebook index,
 article readers, and archives at `a232ee0`. All 48 notebook pages passed the
 pre-deployment content and metadata comparison. Live PageSpeed found high
 blocking time, and local traces reproduced the mascot's WebGL startup stall
@@ -114,7 +123,7 @@ Recent history, newest first, gives an accurate picture of the trajectory:
 | **Accessibility** | Two full WCAG AA passes across every page. Done. |
 | **About / Philosophy / FAQ / Contact** | Given distinct identities in `b6e18ff`. Done. |
 | **Résumé** (`/resume`) | Rebuilt as two converging registers, `1ca629c`. Done. |
-| **AI assistant** | Role-injection closed and cost bounded, `df067e5`. Model is `openai/gpt-oss-120b`. |
+| **AI assistant** | Build-time RAG index (`build/portfolio-chat/index.json`, 152 pages / 2,385 passages / 78 catalog entries) bundled into `/api/chat` on `openai/gpt-oss-120b` with Gemini/Groq voice and strict citation/output guardrails. Hardened at `c27d840` with universal `PAGE_FAQS` indexing, `*.houseofnamus.com` subdomain drift gate, and 28 retrieval checks (§1.41). |
 | **Navigation + ⌘K** | Restructured around Home / Portfolio / About Me, mounted site-wide. |
 | **Site tour** | Crosses routes and survives navigation, `8adf5ee`. |
 | **The film** (`Who am I?`) | Made 17–18 Aug. 5:57, on YouTube as `4AP2eui9720`, embedded on the homepage. Retitled 19 Aug. Done. |
@@ -3130,6 +3139,69 @@ shader startup stall that also appeared on an archived pre-Spotlight article.
 The performance investigation made no additional code changes. The baseline,
 live reports, and limits of the comparison are in
 [PAGE_OPTIMIZATION.md §2.1](PAGE_OPTIMIZATION.md#21-notebook-spotlight-december-2026).
+
+### 1.41 Portfolio RAG audit, indexing fixes, and drift guards (26–27 Dec 2026)
+
+Audited the build-time portfolio RAG (`scripts/build-portfolio-index.mts`,
+`lib/portfolio-chat/retrieval.ts`, `build/portfolio-chat/index.json`) to verify
+whether newly added pages and projects (`/achievements`, `/agents/finn`,
+`/agents/nanami`, `/crms/outreachos#arc`, `/creative-automation/pocket-planet`,
+`/fun-apps` · The Design Museum, and the December Notebook posts) were being
+learned automatically. Every new canonical page was already being picked up on
+`npm run build`, but the audit surfaced five coverage and retrieval gaps, all
+fixed and deployed at `c27d840`:
+
+1. **`<PageFaq>` outside `<main>` dropped on 20/24 FAQ routes** — including
+   `/agents/finn` and `/achievements` (whose FAQ carried the only mention of
+   *Google AI Studio* for the Buildathon badge). `build-portfolio-index.mts` now
+   also extracts `section[aria-labelledby="page-faq-heading"]` when rendered
+   outside `<main>` (without duplicating pages that mount it inside `<main>`),
+   and `scripts/portfolio-chat-check.mts` asserts 100% `PAGE_FAQS` coverage on
+   every build.
+2. **Client-only inactive `useState` tabs omitted** — Finn's `CallWalkthrough`
+   steps 1–3 and `VoiceStates` captions (`app/agents/finn/showcase.tsx`) and
+   Nanami's `NanamiPreview` captions (`app/agents/nanami/preview.tsx`) now keep
+   inactive panels in the prerendered DOM with `hidden` (same pattern as Milo),
+   paired with explicit `[hidden] { display: none; }` rules in their CSS modules
+   so author `display: grid` rules cannot reveal hidden panels.
+3. **New external product URLs & media missing from allowlists** — added
+   `https://finn.houseofnamus.com/`, `https://nanami.houseofnamus.com/`, and
+   `https://designmuseum.houseofnamus.com/` to `SHOWCASES` in
+   `scripts/portfolio-public-sources.mts`, added reviewed notes in
+   `scripts/portfolio-reviewed-text.mts` for the two sparse-HTML SPAs (`finn`
+   and `designmuseum`; `nanami` indexes live HTML directly), logged Finn's two
+   YouTube Shorts in `reviewedText.media`, and added a **build-time drift gate**
+   that fails the build if any linked `*.houseofnamus.com` product subdomain is
+   missing from `portfolio-public-sources.mts`.
+4. **Catalog titles & aliases** — stripped trailing parentheticals from
+   `/fun-apps` `<h2>` headings when building catalog entries so `"The Design
+   Museum"` matches `namedEntries()` directly (added to `public/llms-full.txt`
+   as well), and added `PROJECT_ALIASES` for Nanami (`Nanami by HoN`, `HoN
+   Nanami`, `Nanami Studio`) and OutreachOS Arc (`OutreachOS Arc`, `Arc
+   assistant`, `Arc outreach` — avoiding bare `"Arc"` to prevent false matches
+   on normal English phrases).
+5. **`/achievements` heading fusion and 2-passage truncation** — added a
+   flex-invisible space before `credentialName` in
+   `app/achievements/AchievementCard.tsx` (fixing `BuilderPrototype Shipper`),
+   restricted `startsSection` in `build-portfolio-index.mts` to section-level
+   containers (`SECTION_TAGS`) so `<p id="...-description">` inside `<a>` does
+   not orphan credential URLs into separate passages, and raised the per-page
+   retrieval cap in `lib/portfolio-chat/retrieval.ts` from 2 to 4 for the
+   top-ranked page (`topHref`) so non-catalog pages return all relevant sections.
+
+**Two small traps caught while building:** `<PageFaq>` uses `<dl>/<dt>/<dd>`,
+and `sectionText()` initially rejected it with `"No substantive rendered
+content"` until `DD` was added to the `textBlocks` counter; and `.demoBody` on
+`/agents/finn` declares `display: grid`, which overrides the UA `[hidden]` rule
+unless `.demoBody[hidden] { display: none; }` is declared alongside it.
+
+**Verified locally and live on `sumandebnath.houseofnamus.com`:** `npm run
+build` clean (152 indexed pages, 2,385 passages, 78 catalog entries),
+`portfolio-chat-check.mts` passing 24/24 FAQ routes and 28 evidence queries,
+`eslint` clean on all modified files, and live browser checks confirmed zero
+console errors, single-panel tab switching on Finn and Nanami, clean
+Achievements alignment, and accurate cited RAG answers for Buildathon (all 3
+badges), Finn's voice orb states, and The Design Museum.
 
 ---
 
