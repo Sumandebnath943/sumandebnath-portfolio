@@ -52,6 +52,10 @@ import nextjsMarkdownContentNegotiation from "./posts/nextjs-markdown-content-ne
 import aiCatalog10SchemaChanges from "./posts/ai-catalog-1-0-schema-changes";
 import retrievalAugmentedGenerationRag from "./posts/retrieval-augmented-generation-rag";
 import humanisingAiWritingAndGraphicDesign from "./posts/humanising-ai-writing-and-graphic-design";
+import aiAgents2027FiveReliabilityLayers from "./posts/ai-agents-2027-five-reliability-layers";
+import agiRgiAi2027PredictionsTested from "./posts/agi-rgi-ai-2027-predictions-tested";
+import twoAiFrontsCompaniesMustWinIn2027 from "./posts/two-ai-fronts-companies-must-win-in-2027";
+import why2027DemandsCrossDomainAiOperators from "./posts/why-2027-demands-cross-domain-ai-operators";
 
 export type { Post, Block, PostFact, Category } from "./types";
 export {
@@ -64,6 +68,10 @@ export {
 
 /** Newest first. `allPosts()` sorts by date, so ordering here is not load-bearing. */
 const POSTS: Post[] = [
+  aiAgents2027FiveReliabilityLayers,
+  agiRgiAi2027PredictionsTested,
+  why2027DemandsCrossDomainAiOperators,
+  twoAiFrontsCompaniesMustWinIn2027,
   humanisingAiWritingAndGraphicDesign,
   retrievalAugmentedGenerationRag,
   aiCatalog10SchemaChanges,

@@ -1752,6 +1752,26 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
       1280
     ]
   },
+  "/notebook/agi-rgi-ai-2027-predictions-tested.webp": {
+    "id": "08edf14315",
+    "w": [
+      256,
+      480,
+      828,
+      1200,
+      1248
+    ]
+  },
+  "/notebook/ai-agents-2027-five-reliability-layers.webp": {
+    "id": "8430252413",
+    "w": [
+      256,
+      480,
+      828,
+      1200,
+      1248
+    ]
+  },
   "/notebook/ai-catalog-1-0-schema-changes.webp": {
     "id": "0aa266ff0e",
     "w": [
@@ -2122,6 +2142,16 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
       1280
     ]
   },
+  "/notebook/two-ai-fronts-companies-must-win-in-2027.webp": {
+    "id": "499ffc3dd7",
+    "w": [
+      256,
+      480,
+      828,
+      1200,
+      1280
+    ]
+  },
   "/notebook/what-a-marketer-has-to-learn.webp": {
     "id": "9dd0491cc9",
     "w": [
@@ -2194,6 +2224,16 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
   },
   "/notebook/when-to-add-a-rule-to-agents-md.webp": {
     "id": "da384ced9c",
+    "w": [
+      256,
+      480,
+      828,
+      1200,
+      1280
+    ]
+  },
+  "/notebook/why-2027-demands-cross-domain-ai-operators.webp": {
+    "id": "28194ebf66",
     "w": [
       256,
       480,

@@ -14,7 +14,7 @@ export const ROUTE_DATES: Record<string, string> = {
   "/journey": "2026-11-24",
   "/about": "2026-08-27",
   "/profile": "2026-08-28",
-  "/achievements": "2026-11-27",
+  "/achievements": "2026-12-26",
   "/contact": "2026-11-24",
   "/projects": "2026-12-19",
   "/learnings": "2026-08-27",
@@ -28,8 +28,8 @@ export const ROUTE_DATES: Record<string, string> = {
   "/agents/pentashell": "2026-11-24",
   "/agents/migi": "2026-09-07",
   "/agents/milo": "2026-12-19",
-  "/agents/finn": "2026-12-01",
-  "/agents/nanami": "2026-12-19",
+  "/agents/finn": "2026-12-26",
+  "/agents/nanami": "2026-12-26",
   "/slms/pentacmd": "2026-11-24",
   "/llms/qdex-1.5b": "2026-08-27",
   "/apps/forget-anything": "2026-12-04",
@@ -41,7 +41,7 @@ export const ROUTE_DATES: Record<string, string> = {
   "/crawlers/that-one-crawler": "2026-10-23",
   "/ar/video-resume": "2026-11-22",
   "/crms/outreachos": "2026-12-19",
-  "/creative-automation/pocket-planet": "2026-12-19", // no git history yet
+  "/creative-automation/pocket-planet": "2026-12-19",
   "/notebook": "2026-12-16",
 };
 
@@ -50,7 +50,7 @@ export const ROUTE_DATES: Record<string, string> = {
 export const PROJECT_DOSSIER_DATE = "2026-12-08";
 
 /** Used when a route has no entry above — a page added without regenerating. */
-export const FALLBACK_DATE = "2026-12-19";
+export const FALLBACK_DATE = "2026-12-26";
 
 export function routeDate(route: string): Date {
   return new Date(ROUTE_DATES[route] ?? FALLBACK_DATE);
