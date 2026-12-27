@@ -548,6 +548,16 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
       941
     ]
   },
+  "/images/chatgpt-citation.png": {
+    "id": "81f6c88c48",
+    "w": [
+      256,
+      480,
+      828,
+      1200,
+      1335
+    ]
+  },
   "/images/suman.png": {
     "id": "b553b3664b",
     "w": [

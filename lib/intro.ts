@@ -52,14 +52,14 @@ export const INTRO_NAV_CLASS = "sd-intro-nav";
 export const INTRO_OUT_CLASS = "sd-intro-out";
 
 /** After the loader (first visit) / after mount (everything else). */
-export const NAV_DELAY_MS = 1_000; // intro only; other loads show it at once
+export const NAV_DELAY_MS = 180; // intro only; other loads show it at once
 export const MASCOT_INTRO_MS = 2_500;
 export const MASCOT_PLAIN_MS = 800;
 export const CHAT_INTRO_MS = 3_500;
 export const CHAT_PLAIN_MS = 1_400;
 
 /** How long the black cover takes to fade once the loader is finished. */
-export const COVER_FADE_MS = 600;
+export const COVER_FADE_MS = 220;
 
 export function hasSeenLoader(): boolean {
   try {

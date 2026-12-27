@@ -45,9 +45,10 @@ export default function LoaderGate() {
   }, [visible]);
 
   // The loader is on screen, so React is demonstrably alive — stand the inline
-  // script's failsafe down and let the sequence below own the timing. Without
-  // this, slow hydration plus a ~6s loader can push past the script's 8s
-  // deadline, which then lifts the cover and frees the nav mid-intro.
+  // script's failsafe down and let the sequence below own the timing. Once
+  // <Loader /> has painted its own solid-black z-[99999] layer (one rAF), drop
+  // the pre-paint `.sd-intro` cover underneath it so there is zero hero flash
+  // during hydration AND zero double-black fade hitch when <Loader /> exits.
   useEffect(() => {
     if (!visible) return;
     const w = window as Window & { __sdIntroFailsafe?: ReturnType<typeof setTimeout> };
@@ -55,19 +56,22 @@ export default function LoaderGate() {
       clearTimeout(w.__sdIntroFailsafe);
       w.__sdIntroFailsafe = undefined;
     }
+    const raf = requestAnimationFrame(() => {
+      document.documentElement.classList.remove(INTRO_CLASS, INTRO_OUT_CLASS);
+    });
+    return () => cancelAnimationFrame(raf);
   }, [visible]);
 
   /**
-   * Lift the pre-paint cover once the loader is done, and release the nav a
-   * second after that.
+   * Lift any remaining pre-paint cover once the loader is done, and release
+   * the nav shortly after.
    *
    * The condition is deliberately NOT `!visible`. During hydration
    * `useSyncExternalStore` hands back the *server* snapshot first — "already
    * seen" — so `visible` is false for one render before the client snapshot
    * corrects it. Keying off that lifted the cover the instant React booted,
    * uncovering the hero before the loader had painted, and started the mascot's
-   * five-second clock so early that it revealed *during* the loading screen.
-   * Both were measured, not theorised.
+   * clock so early that it revealed *during* the loading screen.
    *
    * So: if the loader is going to run on this load, wait for it to finish.
    * Otherwise there is nothing to wait for. The inline script's own 8s failsafe
@@ -77,20 +81,23 @@ export default function LoaderGate() {
     if (introRunsThisLoad() && !dismissed) return;
     const root = document.documentElement;
 
-    // Fade the cover out rather than dropping it on a frame, then take it off
-    // the tree once the transition has run. `markIntroDone` fires immediately:
-    // the sequence downstream is measured from the loader ending, not from the
-    // fade finishing, and the fade is a reveal of what is already there.
-    root.classList.add(INTRO_OUT_CLASS);
     markIntroDone();
 
-    const lift = setTimeout(() => {
-      root.classList.remove(INTRO_CLASS, INTRO_OUT_CLASS);
-    }, COVER_FADE_MS);
+    // If `.sd-intro` is still present (e.g. reduced-motion fast exit before
+    // the mount rAF ran), fade it cleanly; otherwise <Loader /> already did
+    // the single smooth reveal into the hero.
+    let lift: ReturnType<typeof setTimeout> | undefined;
+    if (root.classList.contains(INTRO_CLASS)) {
+      root.classList.add(INTRO_OUT_CLASS);
+      lift = setTimeout(() => {
+        root.classList.remove(INTRO_CLASS, INTRO_OUT_CLASS);
+      }, COVER_FADE_MS);
+    }
+
     const nav = setTimeout(() => root.classList.remove(INTRO_NAV_CLASS), NAV_DELAY_MS);
 
     return () => {
-      clearTimeout(lift);
+      if (lift) clearTimeout(lift);
       clearTimeout(nav);
     };
   }, [dismissed]);

@@ -100,10 +100,10 @@ export default function CareerModeButton({ variant }: { variant: Variant }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={A11Y_NAME}
-      className="group flex items-center justify-center gap-2.5 rounded-full bg-[#FF5500] px-5 py-2.5 lg:px-6 lg:py-3 text-[#0A0A0C] transition-all hover:bg-[#FF6B1A] hover:scale-[1.02] active:scale-[0.98] motion-reduce:hover:scale-100 motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F0E6] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+      className="group flex items-center justify-center gap-1.5 lg:gap-2.5 rounded-full bg-[#FF5500] px-3.5 py-2.5 lg:px-6 lg:py-3 text-[#0A0A0C] transition-all hover:bg-[#FF6B1A] hover:scale-[1.02] active:scale-[0.98] motion-reduce:hover:scale-100 motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F0E6] focus-visible:ring-offset-2 focus-visible:ring-offset-black whitespace-nowrap"
     >
-      <PixelPad className="h-[9px] w-4" />
-      <span className="font-anton text-[13px] lg:text-[14px] uppercase tracking-[0.06em] leading-none">
+      <PixelPad className="h-[9px] w-4 shrink-0" />
+      <span className="font-anton text-[12px] lg:text-[14px] uppercase tracking-[0.06em] leading-none">
         Play my career
       </span>
       <span aria-hidden className="text-[12px] leading-none transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none">

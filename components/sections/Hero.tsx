@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { m } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type DragEvent,
+  type MouseEvent,
+} from "react";
+import { ArrowRight, X } from "lucide-react";
 import Image from "next/image";
-// The hero lock now lives in components/ui/HeroLock.tsx, because the same
-// collision exists on all ten product landing pages — the reasoning, and the
-// measurements for every one of them, are written out there. This page keeps
-// the hook form because it already holds a ref on its own section; the server
-// components use the <HeroLock /> component from the same module.
 import { useHeroLock } from "@/components/ui/HeroLock";
 import CareerModeButton from "@/components/ui/CareerModeButton";
 
@@ -35,7 +37,19 @@ function useClock(timeZone: string) {
   return time;
 }
 
-const EASE = [0.16, 1, 0.3, 1] as const;
+const SLIDE_INTERVAL_MS = 6_500;
+const CHATGPT_POST_HREF = "/notebook/cited-by-chatgpt-what-i-changed";
+const CHATGPT_LIVE_HREF =
+  "https://chatgpt.com/?q=Who+is+Suman+Debnath%3F&temporary-chat=true&hints=search";
+
+const NO_SAVE_STYLE: CSSProperties = {
+  WebkitTouchCallout: "none",
+  WebkitUserSelect: "none",
+};
+
+function blockSave(e: MouseEvent | DragEvent) {
+  e.preventDefault();
+}
 
 export default function Hero() {
   const localHour = useClock("Asia/Kolkata");
@@ -43,215 +57,623 @@ export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   useHeroLock(heroRef);
 
+  const [slide, setSlide] = useState<0 | 1>(0);
+  const [cycleKey, setCycleKey] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const goToSlide = useCallback((next: 0 | 1) => {
+    setSlide(next);
+    setCycleKey((k) => k + 1);
+  }, []);
+
+  const toggleSlide = useCallback(() => {
+    setSlide((prev) => (prev === 0 ? 1 : 0));
+    setCycleKey((k) => k + 1);
+  }, []);
+
+  // Auto-cycle every 6.5s; pauses while pointer hovers hero, drawer is open,
+  // or prefers-reduced-motion is enabled.
+  useEffect(() => {
+    if (paused || drawerOpen || reducedMotion) return;
+    const id = setTimeout(() => {
+      setSlide((prev) => (prev === 0 ? 1 : 0));
+      setCycleKey((k) => k + 1);
+    }, SLIDE_INTERVAL_MS);
+    return () => clearTimeout(id);
+  }, [slide, cycleKey, paused, drawerOpen, reducedMotion]);
+
+  // Escape key & scroll lock while Option B slide-over sheet is open.
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDrawerOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [drawerOpen]);
+
   return (
-    <section
-      ref={heroRef}
-      id="hero"
-      // svh, not vh: on a phone `100vh` is the *large* viewport, so with the
-      // browser toolbar showing the CTA row at the bottom of the hero can sit
-      // behind it. svh sizes to the smallest viewport, so the buttons are
-      // reachable whether the toolbar is expanded or collapsed. Identical to
-      // 100vh on desktop.
-      className="relative flex flex-col h-[100svh] min-h-[620px] overflow-hidden bg-[#0A0A0C] text-[#F5F0E6]"
-    >
-      {/* ── Background layers ──────────────────────────────────────────── */}
-      {/* Deep warm gradient base */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_75%_45%,rgba(60,28,12,0.55)_0%,transparent_60%),radial-gradient(ellipse_70%_60%_at_20%_90%,rgba(20,16,14,0.6)_0%,transparent_70%)]" />
-      {/* Crosshair technical grid */}
-      <div className="absolute inset-0 hero-crosshair opacity-70" />
-      {/* Electric-orange ambient glow behind the portrait */}
-      <div className="absolute right-[8%] top-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-[#FF5500] opacity-[0.13] blur-[150px] pointer-events-none" />
-      {/* Film grain */}
-      <div className="absolute inset-0 hero-grain opacity-[0.06] mix-blend-overlay pointer-events-none" />
+    <>
+      <section
+        ref={heroRef}
+        id="hero"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        // svh, not vh: sizes to the smallest mobile viewport so all 4 CTAs
+        // remain reachable with the browser toolbar expanded.
+        className="relative flex flex-col h-[100svh] min-h-[640px] overflow-hidden bg-[#0A0A0C] text-[#F5F0E6]"
+      >
+        {/* ── Shared Fixed Background Layers ────────────────────────────── */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_75%_45%,rgba(60,28,12,0.55)_0%,transparent_60%),radial-gradient(ellipse_70%_60%_at_20%_90%,rgba(20,16,14,0.6)_0%,transparent_70%)]" />
+        <div className="absolute inset-0 hero-crosshair opacity-70" />
+        <div className="absolute right-[8%] top-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-[#FF5500] opacity-[0.13] blur-[150px] pointer-events-none" />
+        <div className="absolute inset-0 hero-grain opacity-[0.06] mix-blend-overlay pointer-events-none" />
 
-      {/*
-        Visually-hidden semantic H1 for SEO/AI search. Carries the full
-        keyword payload so crawlers see the canonical entity line, without
-        altering the cinematic visual headline below.
-      */}
-      <h1 className="sr-only">
-        Suman Debnath — Senior Brand Marketing Manager and AI-native product builder.
-        A rare cross-domain profile bridging brand strategy and hands-on AI product engineering.
-      </h1>
+        {/* Visually-hidden semantic H1 for SEO/AI search */}
+        <h1 className="sr-only">
+          Suman Debnath — Senior Brand Marketing Manager and AI-native product
+          builder. A rare cross-domain profile bridging brand strategy and
+          hands-on AI product engineering.
+        </h1>
 
-      {/* ── Portrait — right side, bleeds off edge, spans full hero height.
-            On mobile it's nudged down so the face sits in the clear band
-            between the meta text and the headline. ──────────────────────── */}
-      <div className="absolute top-0 right-0 bottom-0 w-[92%] sm:w-[58%] lg:w-[44%] translate-y-[7%] lg:translate-y-0 pointer-events-none select-none">
-        <div className="relative w-full h-full">
-          <Image
-            src="/images/suman.png"
-            alt="Portrait of Suman Debnath, AI-Native Product Builder and AI Generalist"
-            fill
-            priority
-            fetchPriority="high"
-            sizes="(min-width: 1024px) 44vw, 80vw"
-            className="object-cover object-[center_22%] grayscale brightness-[0.82] contrast-[1.05]"
-            style={{
-              maskImage:
-                "linear-gradient(to right, transparent 0%, black 32%, black 84%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 14%, black 88%, transparent 100%)",
-              maskComposite: "intersect",
-              WebkitMaskImage:
-                "linear-gradient(to right, transparent 0%, black 32%, black 84%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 14%, black 88%, transparent 100%)",
-              WebkitMaskComposite: "source-in",
-            }}
-          />
-          {/* Warm electric-orange tint over the B&W portrait */}
-          <div
-            className="absolute inset-0 bg-[#FF5500] mix-blend-color opacity-[0.42]"
-            style={{
-              maskImage:
-                "linear-gradient(to right, transparent 0%, black 32%, black 84%, transparent 100%)",
-              WebkitMaskImage:
-                "linear-gradient(to right, transparent 0%, black 32%, black 84%, transparent 100%)",
-            }}
-          />
-          {/* Soft orange highlight to make the tint feel "electric" */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_55%_40%,rgba(255,100,0,0.35)_0%,transparent_70%)] mix-blend-screen opacity-70" />
-
-          {/* Radar dot-grid overlay */}
-          <div
-            className="absolute inset-0 hero-radar-dots opacity-[0.45]"
-            style={{
-              maskImage:
-                "radial-gradient(ellipse 52% 50% at 55% 42%, black 0%, transparent 75%)",
-              WebkitMaskImage:
-                "radial-gradient(ellipse 52% 50% at 55% 42%, black 0%, transparent 75%)",
-            }}
-          />
-          {/* The single pulsing radar dot with expanding ping ring */}
-          <div className="absolute left-[56%] top-[40%] -translate-x-1/2 -translate-y-1/2">
-            <span className="block w-2 h-2 rounded-full bg-[#FF5500] shadow-[0_0_12px_4px_rgba(255,85,0,0.8)] animate-pulse-glow" />
-            <span
-              className="absolute inset-0 w-2 h-2 rounded-full border border-[#FF8000]"
-              style={{ animation: "radar-ping 2.4s ease-out infinite" }}
+        {/* ── SLIDE 01 VISUAL: Portrait (Desktop right 44% untouched; Mobile
+              framed cleanly in the open middle band so zero text covers face) ─ */}
+        <div
+          aria-hidden={slide !== 0}
+          className={`pointer-events-none select-none transition-all duration-500 ease-out motion-reduce:transition-none absolute inset-x-0 top-[148px] bottom-[155px] lg:inset-x-auto lg:top-0 lg:right-0 lg:bottom-0 lg:w-[44%] ${
+            slide === 0 ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
+          }`}
+        >
+          <div className="relative w-full h-full">
+            <Image
+              src="/images/suman.png"
+              alt="Portrait of Suman Debnath, AI-Native Product Builder and AI Generalist"
+              fill
+              priority
+              fetchPriority="high"
+              sizes="(min-width: 1024px) 44vw, 90vw"
+              className="object-cover object-[54%_18%] lg:object-[center_22%] grayscale brightness-[0.86] lg:brightness-[0.82] contrast-[1.06]"
+              style={{
+                maskImage:
+                  "linear-gradient(to right, transparent 0%, black 22%, black 88%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 15%, black 76%, transparent 100%)",
+                maskComposite: "intersect",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0%, black 22%, black 88%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 15%, black 76%, transparent 100%)",
+                WebkitMaskComposite: "source-in",
+              }}
             />
+            {/* Warm electric-orange tint over the B&W portrait */}
+            <div
+              className="absolute inset-0 bg-[#FF5500] mix-blend-color opacity-[0.42]"
+              style={{
+                maskImage:
+                  "linear-gradient(to right, transparent 0%, black 32%, black 84%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0%, black 32%, black 84%, transparent 100%)",
+              }}
+            />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_55%_40%,rgba(255,100,0,0.35)_0%,transparent_70%)] mix-blend-screen opacity-70" />
+            <div
+              className="absolute inset-0 hero-radar-dots opacity-[0.45]"
+              style={{
+                maskImage:
+                  "radial-gradient(ellipse 52% 50% at 55% 42%, black 0%, transparent 75%)",
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 52% 50% at 55% 42%, black 0%, transparent 75%)",
+              }}
+            />
+            <div className="absolute left-[62%] top-[38%] lg:left-[56%] lg:top-[40%] -translate-x-1/2 -translate-y-1/2">
+              <span className="block w-2 h-2 rounded-full bg-[#FF5500] shadow-[0_0_12px_4px_rgba(255,85,0,0.8)] animate-pulse-glow" />
+              <span
+                className="absolute inset-0 w-2 h-2 rounded-full border border-[#FF8000]"
+                style={{ animation: "radar-ping 2.4s ease-out infinite" }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* ── SLIDE 02 DESKTOP VISUAL: Viewport-Height Scaled Studio Bezel ──
+            Sized off viewport height (`min(55svh, 420px)` × exact 1335:1178
+            aspect ratio) so it NEVER clips at the bottom of a real 1366×640
+            Chrome window and stays completely clear of [001.2], the headline,
+            the Ask about Suman pill, the 3D robot, and the right dock. */}
+        <div
+          aria-hidden={slide !== 1}
+          className={`hidden lg:block sd-studio-stage absolute z-20 right-[68px] xl:right-[74px] top-[122px] xl:top-[146px] transition-all duration-500 ease-out motion-reduce:transition-none ${
+            slide === 1
+              ? "opacity-100 translate-y-0 pointer-events-auto"
+              : "opacity-0 translate-y-2 pointer-events-none"
+          }`}
+        >
+          {/* Matching atmospheric radar dots + warm orange backlight */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -inset-10 hero-radar-dots opacity-35"
+            style={{
+              maskImage:
+                "radial-gradient(ellipse 65% 65% at 50% 50%, black 0%, transparent 75%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 65% 65% at 50% 50%, black 0%, transparent 75%)",
+            }}
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -inset-5 rounded-[26px] bg-[radial-gradient(ellipse_at_60%_30%,rgba(255,85,0,0.28),transparent_68%)] blur-2xl"
+          />
+
+          <button
+            type="button"
+            tabIndex={slide === 1 ? 0 : -1}
+            onClick={() => setDrawerOpen(true)}
+            onContextMenu={blockSave}
+            onDragStart={blockSave}
+            style={NO_SAVE_STYLE}
+            aria-label="Inspect logged-out ChatGPT screenshot citing Suman Debnath"
+            className="sd-studio-bezel group relative block h-[min(55svh,420px)] aspect-[1335/1178] text-left rounded-[16px] p-[8px] bg-gradient-to-b from-white/[0.15] via-white/[0.04] to-white/[0.02] border border-white/[0.16] shadow-[0_38px_84px_-18px_rgba(0,0,0,0.95),0_0_46px_-14px_rgba(255,85,0,0.24)] backdrop-blur-xl cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8000]"
+          >
+            {/* Specular top edge highlight */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent"
+            />
+            <div className="relative w-full h-full rounded-[10px] overflow-hidden bg-white ring-1 ring-black/25">
+              {/* Transparent anti-save shield + subtle top-left glass sheen */}
+              <div aria-hidden className="absolute inset-0 z-10" />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(128deg,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0.03)_26%,transparent_48%)]"
+              />
+              <Image
+                src="/images/chatgpt-citation.png"
+                alt="Logged-out ChatGPT response citing Suman Debnath as Brand Marketing Leader and AI Product Builder"
+                width={1335}
+                height={1178}
+                sizes="480px"
+                draggable={false}
+                className="block w-full h-full object-contain pointer-events-none select-none"
+              />
+            </div>
+          </button>
+        </div>
+
+        {/* ── Bottom scrim — keeps headline legible over portrait ──────── */}
+        <div className="absolute inset-x-0 bottom-0 h-[44%] z-[5] pointer-events-none bg-gradient-to-t from-[#0A0A0C] via-[#0A0A0C]/90 to-transparent lg:h-[46%] lg:via-[#0A0A0C]/35" />
+
+        {/* ── Shared Fixed Top Status Bar ───────────────────────────────── */}
+        <div className="relative z-20 flex items-center justify-between px-5 sm:px-6 md:px-12 lg:px-16 pt-20 lg:pt-24 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] text-[#9a8f86]">
+          <div className="flex items-center gap-4 sm:gap-8">
+            <span className="tabular-nums">
+              LOCAL HOUR:{" "}
+              <span className="text-[#F5F0E6]">{localHour ?? "--:--:--"}</span>{" "}
+              <span className="hidden sm:inline">[GMT +5:30]</span>
+            </span>
+            <span className="hidden md:inline tabular-nums">
+              USA HOUR:{" "}
+              <span className="text-[#F5F0E6]">{usaHour ?? "--:--:--"}</span>{" "}
+              [GMT −5]
+            </span>
+          </div>
+          <a
+            href="/contact"
+            className="group flex items-center gap-2 transition-colors hover:text-[#F5F0E6]"
+          >
+            <span className="hidden sm:inline">GET IN TOUCH:</span>
+            <span className="text-[#FF8000] group-hover:text-[#FFB347]">
+              EMAIL
+            </span>
+          </a>
+        </div>
+
+        {/* ── Shared Fixed Meta Grid ([001.1] & [001.2] NEVER CHANGE!) ──── */}
+        <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-6 px-5 sm:px-6 md:px-12 lg:px-16 mt-3 lg:mt-5">
+          {/* [001.1] role + Option 1 inline zero-footprint slide controls */}
+          <div className="lg:col-span-4">
+            <div className="flex items-center gap-3.5 mb-1.5 lg:mb-2">
+              <span className="font-mono text-[10px] lg:text-[11px] tracking-[0.2em] text-[#FF8000]">
+                [001.1]
+              </span>
+
+              {/* Option 1: quiet inline ‹ 01 / 02 › on [001.1]'s own mono line (0px extra height) */}
+              <div className="hidden lg:inline-flex items-center gap-1.5 font-dmmono text-[10.5px] tracking-[0.16em] text-[#9a8f86] border-l border-white/15 pl-3.5">
+                <button
+                  type="button"
+                  onClick={toggleSlide}
+                  aria-label="Previous banner slide"
+                  className="px-1 hover:text-[#F5F0E6] transition-colors cursor-pointer"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  onClick={() => goToSlide(0)}
+                  className={`transition-colors cursor-pointer ${
+                    slide === 0 ? "text-[#FF8000]" : "text-[#9a8f86] hover:text-[#F5F0E6]"
+                  }`}
+                >
+                  01
+                </button>
+                <span className="text-white/25">/</span>
+                <button
+                  type="button"
+                  onClick={() => goToSlide(1)}
+                  className={`transition-colors cursor-pointer ${
+                    slide === 1 ? "text-[#FF8000]" : "text-[#9a8f86] hover:text-[#F5F0E6]"
+                  }`}
+                >
+                  02
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleSlide}
+                  aria-label="Next banner slide"
+                  className="px-1 hover:text-[#F5F0E6] transition-colors cursor-pointer"
+                >
+                  ›
+                </button>
+              </div>
+            </div>
+
+            <h2 className="font-anton text-[18px] sm:text-lg lg:text-[23px] leading-[1.06] tracking-wide uppercase text-[#F5F0E6]">
+              Brand Marketing Leader
+              <span className="lg:hidden"> &amp; AI Product Builder</span>
+              <span className="hidden lg:inline">
+                <br />
+                &amp; AI Product Builder
+              </span>
+            </h2>
+          </div>
+
+          {/* [001.2] tagline — shifted to col-start-5 max-w-[300px] on desktop
+              so Slide 02's right-hand bezel has generous clean space. */}
+          <div className="lg:col-span-4 lg:col-start-5 lg:max-w-[300px]">
+            <span className="hidden lg:block font-mono text-[11px] tracking-[0.2em] text-[#9a8f86] mb-2">
+              [001.2]
+            </span>
+            <p className="font-mono text-[9.5px] sm:text-[11px] leading-[1.5] lg:leading-[1.65] uppercase tracking-wide text-[#b8ada3]">
+              Senior Brand Marketing Manager who builds AI-native products —
+              bridging brand strategy and hands-on AI product engineering.
+            </p>
+          </div>
+        </div>
+
+        {/* ── MOBILE MIDDLE FLEX VISUAL STAGE (< lg) ──────────────────────
+            On Slide 01: open breathing window so the portrait face sits clear.
+            On Slide 02: renders the full, 100% UNCROPPED 1335x1178 ChatGPT PNG
+            inside a smoked glass bezel — zero vertical slicing or overlap! */}
+        <div className="relative z-20 flex-1 flex items-center justify-center px-5 py-2.5 min-h-0 lg:hidden">
+          <button
+            type="button"
+            tabIndex={slide === 1 ? 0 : -1}
+            aria-hidden={slide !== 1}
+            onClick={() => setDrawerOpen(true)}
+            onContextMenu={blockSave}
+            onDragStart={blockSave}
+            style={NO_SAVE_STYLE}
+            aria-label="Inspect logged-out ChatGPT screenshot citing Suman Debnath"
+            className={`relative w-full max-w-[306px] sm:max-w-[340px] rounded-[15px] p-[6px] bg-gradient-to-b from-white/[0.16] via-white/[0.05] to-white/[0.02] border border-white/[0.16] shadow-[0_24px_60px_-14px_rgba(0,0,0,0.92),0_0_38px_-14px_rgba(255,85,0,0.28)] select-none transition-all duration-500 ease-out motion-reduce:transition-none ${
+              slide === 1
+                ? "opacity-100 translate-y-0 pointer-events-auto"
+                : "opacity-0 translate-y-2 pointer-events-none"
+            }`}
+          >
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"
+            />
+            <div className="relative rounded-[10px] overflow-hidden bg-white">
+              <div aria-hidden className="absolute inset-0 z-10" />
+              <Image
+                src="/images/chatgpt-citation.png"
+                alt="Logged-out ChatGPT response citing Suman Debnath"
+                width={1335}
+                height={1178}
+                sizes="340px"
+                draggable={false}
+                className="block w-full h-auto pointer-events-none select-none"
+              />
+            </div>
+          </button>
+        </div>
+
+        {/* ── GIANT HOOK SLOT (ONLY THE HOOK CROSS-FADES!) ──────────────── */}
+        <div className="relative z-20 lg:flex-1 flex items-end px-5 sm:px-6 md:px-12 lg:px-16 min-h-0">
+          <div className="relative w-full">
+            {/* Slide 01 Hook */}
+            <div
+              aria-hidden={slide !== 0}
+              className={`transition-all duration-500 ease-out motion-reduce:transition-none ${
+                slide === 0
+                  ? "opacity-100 translate-y-0 pointer-events-auto"
+                  : "opacity-0 translate-y-2 pointer-events-none"
+              }`}
+            >
+              <h2
+                aria-hidden="true"
+                className="font-anton uppercase text-[#F5F0E6] leading-[0.98] lg:leading-[0.93] tracking-[-0.01em] text-[31px] sm:text-[42px] md:text-[58px] lg:text-[78px] xl:text-[90px] [text-shadow:0_6px_32px_rgba(0,0,0,0.75)]"
+              >
+                <span className="block">9 Years Scaling Brands.</span>
+                <span className="block">2 Years Building</span>
+              </h2>
+              <div className="flex items-end flex-wrap">
+                <span
+                  aria-hidden="true"
+                  className="inline-block font-anton uppercase leading-[0.98] lg:leading-[0.93] tracking-[-0.01em] text-[31px] sm:text-[42px] md:text-[58px] lg:text-[78px] xl:text-[90px] text-transparent bg-clip-text bg-[linear-gradient(90deg,#FF5500_0%,#FF6B1A_26%,#FF9A4D_50%,#FF6B1A_74%,#FF5500_100%)] [text-shadow:none]"
+                >
+                  AI Systems.
+                </span>
+
+                {/* Desktop Slide 01 Option B trigger stamp */}
+                <button
+                  type="button"
+                  tabIndex={slide === 0 ? 0 : -1}
+                  onClick={() => setDrawerOpen(true)}
+                  className="hidden lg:inline-flex group flex-col text-left border-l border-white/25 hover:border-[#FF8000] pl-4 py-0.5 ml-8 mb-[10px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8000] rounded-r"
+                >
+                  <span className="font-dmmono text-[10px] uppercase tracking-[0.2em] text-[#9a8f86] leading-tight">
+                    Cited by ChatGPT
+                  </span>
+                  <span className="mt-1.5 inline-flex items-center gap-1.5 font-dmmono text-[12px] uppercase tracking-[0.06em] text-[#F5F0E6] group-hover:text-[#FF8000] transition-colors leading-tight">
+                    <span>“Who is Suman Debnath?”</span>
+                    <span className="text-[#FF8000] transition-transform group-hover:translate-x-0.5">
+                      →
+                    </span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {/* Slide 02 Hook (occupies exact same footprint via absolute inset) */}
+            <div
+              aria-hidden={slide !== 1}
+              className={`absolute inset-x-0 bottom-0 transition-all duration-500 ease-out motion-reduce:transition-none ${
+                slide === 1
+                  ? "opacity-100 translate-y-0 pointer-events-auto"
+                  : "opacity-0 translate-y-2 pointer-events-none"
+              }`}
+            >
+              <h2
+                aria-hidden="true"
+                className="font-anton uppercase text-[#F5F0E6] leading-[0.98] lg:leading-[0.93] tracking-[-0.01em] text-[31px] sm:text-[42px] md:text-[58px] lg:text-[78px] xl:text-[90px] [text-shadow:0_6px_32px_rgba(0,0,0,0.75)]"
+              >
+                <span className="block">Don’t Take My Word.</span>
+                <span className="block">Ask ChatGPT</span>
+              </h2>
+              <div className="flex items-end flex-wrap">
+                <span
+                  aria-hidden="true"
+                  className="inline-block font-anton uppercase leading-[0.98] lg:leading-[0.93] tracking-[-0.01em] text-[31px] sm:text-[42px] md:text-[58px] lg:text-[78px] xl:text-[90px] text-transparent bg-clip-text bg-[linear-gradient(90deg,#FF5500_0%,#FF6B1A_26%,#FF9A4D_50%,#FF6B1A_74%,#FF5500_100%)] [text-shadow:none]"
+                >
+                  Who I Am.
+                </span>
+
+                {/* Desktop Slide 02 live Temporary Chat + Drawer actions */}
+                <div className="hidden lg:inline-flex flex-col border-l border-white/25 pl-4 py-0.5 ml-8 mb-[10px]">
+                  <a
+                    href={CHATGPT_LIVE_HREF}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={slide === 1 ? 0 : -1}
+                    className="group inline-flex items-center gap-1.5 font-dmmono text-[12px] uppercase tracking-[0.08em] text-[#F5F0E6] hover:text-[#FF8000] transition-colors leading-tight"
+                  >
+                    <span>Test live in Temporary Chat</span>
+                    <span className="text-[#FF8000] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      ↗
+                    </span>
+                  </a>
+                  <button
+                    type="button"
+                    tabIndex={slide === 1 ? 0 : -1}
+                    onClick={() => setDrawerOpen(true)}
+                    className="mt-1.5 text-left font-dmmono text-[10px] uppercase tracking-[0.18em] text-[#9a8f86] hover:text-[#F5F0E6] transition-colors cursor-pointer leading-tight"
+                  >
+                    Or inspect screenshot &amp; story →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ── MOBILE SLIDE NAV + PROOF ACTION ROW (< lg) ────────────────── */}
+        <div className="relative z-20 flex lg:hidden items-center justify-between px-5 sm:px-6 pt-2.5 mt-2.5 border-t border-white/10">
+          <div className="inline-flex items-center gap-1.5 font-dmmono text-[10.5px] tracking-[0.16em] text-[#9a8f86]">
+            <button
+              type="button"
+              onClick={toggleSlide}
+              aria-label="Previous banner slide"
+              className="px-1 text-[#F5F0E6]/80"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              onClick={() => goToSlide(0)}
+              className={slide === 0 ? "text-[#FF8000]" : "text-[#9a8f86]"}
+            >
+              01
+            </button>
+            <span className="text-white/25">/</span>
+            <button
+              type="button"
+              onClick={() => goToSlide(1)}
+              className={slide === 1 ? "text-[#FF8000]" : "text-[#9a8f86]"}
+            >
+              02
+            </button>
+            <button
+              type="button"
+              onClick={toggleSlide}
+              aria-label="Next banner slide"
+              className="px-1 text-[#F5F0E6]/80"
+            >
+              ›
+            </button>
+          </div>
+
+          {slide === 0 ? (
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              className="font-dmmono text-[10px] uppercase tracking-[0.12em] text-[#F5F0E6] hover:text-[#FF8000] border-b border-[#FF8000]/60 pb-0.5"
+            >
+              Cited by ChatGPT →
+            </button>
+          ) : (
+            <a
+              href={CHATGPT_LIVE_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-dmmono text-[10px] uppercase tracking-[0.12em] text-[#F5F0E6] hover:text-[#FF8000] border-b border-[#FF8000]/60 pb-0.5"
+            >
+              Test live in ChatGPT ↗
+            </a>
+          )}
+        </div>
+
+        {/* ── Shared Fixed CTAs Row (2x2 balanced grid on mobile, inline row on desktop) */}
+        <div className="relative z-20 grid grid-cols-2 lg:flex lg:flex-wrap items-center gap-2 lg:gap-3 px-5 sm:px-6 md:px-12 lg:px-16 pb-6 lg:pb-8 pt-3.5 lg:pt-5">
+          <a
+            href="#experience-narrative"
+            className="group flex items-center justify-center gap-1.5 lg:gap-2 rounded-full bg-[#F5F0E6] px-4 py-2.5 lg:px-6 lg:py-3 text-[11.5px] lg:text-[13px] font-medium text-black transition-all hover:bg-white hover:scale-[1.02] active:scale-[0.98]"
+          >
+            Check Experience
+            <ArrowRight
+              size={14}
+              className="transition-transform group-hover:translate-x-0.5"
+            />
+          </a>
+          <a
+            href="#projects"
+            className="flex items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.04] px-4 py-2.5 lg:px-6 lg:py-3 text-[11.5px] lg:text-[13px] font-medium text-[#F5F0E6] backdrop-blur-md transition-colors hover:border-[#FF8000]/40 hover:bg-white/[0.08]"
+          >
+            View Projects
+          </a>
+          <a
+            href="#history"
+            className="flex items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.04] px-4 py-2.5 lg:px-6 lg:py-3 text-[11.5px] lg:text-[13px] font-medium text-[#F5F0E6] backdrop-blur-md transition-colors hover:border-[#FF8000]/40 hover:bg-white/[0.08]"
+          >
+            Career Journey
+          </a>
+          <CareerModeButton variant="hero" />
+        </div>
+      </section>
+
+      {/* ── OPTION B: REFINED EDITORIAL GLASS SLIDE-OVER SHEET ─────────────
+          Renders cleanly above Navigation (10000), RobotMascot (9999), and
+          ChatTakeover launcher (1000). Right-side sheet on desktop; bottom
+          sheet on phones. */}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="ChatGPT citation proof"
+        aria-hidden={!drawerOpen}
+        className={`fixed inset-0 z-[10050] transition-opacity duration-300 ${
+          drawerOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+        }`}
+      >
+        {/* Blurred dimmed backdrop */}
+        <div
+          onClick={() => setDrawerOpen(false)}
+          className="absolute inset-0 bg-black/75 backdrop-blur-md cursor-pointer"
+        />
+
+        {/* Sheet panel — right slide-over on lg+, bottom sheet on mobile */}
+        <div
+          className={`absolute inset-x-0 bottom-0 max-h-[88svh] rounded-t-2xl lg:inset-x-auto lg:top-0 lg:right-0 lg:bottom-0 lg:max-h-none lg:w-[560px] lg:rounded-none bg-[#0A0A0C]/95 backdrop-blur-2xl border-t lg:border-t-0 lg:border-l border-white/[0.12] shadow-[-32px_0_96px_rgba(0,0,0,0.92)] flex flex-col transition-transform duration-300 ease-out motion-reduce:transition-none ${
+            drawerOpen
+              ? "translate-y-0 lg:translate-x-0"
+              : "translate-y-full lg:translate-y-0 lg:translate-x-full"
+          }`}
+        >
+          {/* Refined Editorial Header (Manrope + Instrument Serif, zero neon clash) */}
+          <div className="flex items-start justify-between gap-4 px-6 lg:px-7 pt-6 lg:pt-7 pb-4 lg:pb-5 border-b border-white/[0.08]">
+            <div>
+              <p className="font-dmmono text-[10px] uppercase tracking-[0.22em] text-[#9a8f86]">
+                AI Search Citation · Unlogged Session
+              </p>
+              <h3 className="mt-2 font-manrope font-semibold text-[20px] lg:text-[23px] leading-[1.15] tracking-[-0.025em] text-[#F5F0E6]">
+                “Who is Suman Debnath?”{" "}
+                <span className="font-serif italic font-normal text-[#F5F0E6]/65 text-[22px] lg:text-[25px]">
+                  — answered live.
+                </span>
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(false)}
+              aria-label="Close ChatGPT proof sheet"
+              className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.03] text-[#F5F0E6]/75 hover:border-white/30 hover:text-white transition-colors"
+            >
+              <X size={15} />
+            </button>
+          </div>
+
+          {/* Body: full readable logged-out screenshot (save/right-click blocked) */}
+          <div className="flex-1 overflow-y-auto px-6 lg:px-7 py-5 space-y-4">
+            <div
+              onContextMenu={blockSave}
+              onDragStart={blockSave}
+              style={NO_SAVE_STYLE}
+              className="relative rounded-xl overflow-hidden border border-white/[0.12] shadow-2xl bg-white select-none"
+            >
+              <div aria-hidden className="absolute inset-0 z-10" />
+              <Image
+                src="/images/chatgpt-citation.png"
+                alt="Logged-out ChatGPT response citing Suman Debnath as Brand Marketing Leader and AI Product Builder"
+                width={1335}
+                height={1178}
+                sizes="(min-width: 1024px) 510px, 92vw"
+                draggable={false}
+                className="block w-full h-auto pointer-events-none select-none"
+              />
+            </div>
+
+            <p className="text-[13.5px] leading-[1.65] text-[#b8ada3]">
+              Captured in a logged-out browser (notice{" "}
+              <span className="text-[#F5F0E6]">Log in / Sign up</span> at top
+              right) — no memory, no personalization. Run the exact same query
+              yourself in a clean{" "}
+              <span className="text-[#F5F0E6]">Temporary Chat</span> below.
+            </p>
+          </div>
+
+          {/* Footer: Live Temporary Chat + Case Study Blog Link */}
+          <div className="px-6 lg:px-7 py-4 lg:py-5 border-t border-white/[0.08] bg-black/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <a
+              href={CHATGPT_LIVE_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F5F0E6] hover:bg-white px-5 py-2.5 text-[12.5px] font-medium text-black transition-colors"
+            >
+              Test live in ChatGPT (Temporary) ↗
+            </a>
+            <a
+              href={CHATGPT_POST_HREF}
+              onClick={() => setDrawerOpen(false)}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/[0.14] hover:border-[#FF8000]/50 px-4 py-2.5 font-dmmono text-[11px] uppercase tracking-[0.1em] text-[#F5F0E6] hover:text-[#FF8000] transition-colors"
+            >
+              Read how I earned it →
+            </a>
           </div>
         </div>
       </div>
-
-      {/* ── Bottom scrim — keeps the headline legible over the portrait.
-            Strong on mobile (text sits in front of the face) and lighter on
-            desktop (the text is over the dark left side). ──────────────── */}
-      <div className="absolute inset-x-0 bottom-0 h-[58%] z-[5] pointer-events-none bg-gradient-to-t from-[#0A0A0C] via-[#0A0A0C]/85 to-transparent lg:h-[48%] lg:via-[#0A0A0C]/35" />
-
-      {/* ── Top status bar ─────────────────────────────────────────────── */}
-      <m.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.1 }}
-        className="relative z-20 flex items-center justify-between px-6 md:px-12 lg:px-16 pt-20 lg:pt-24 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.15em] text-[#9a8f86]"
-      >
-        <div className="flex items-center gap-4 sm:gap-8">
-          <span className="tabular-nums">
-            LOCAL HOUR:{" "}
-            <span className="text-[#F5F0E6]">{localHour ?? "--:--:--"}</span>{" "}
-            <span className="hidden sm:inline">[GMT +5:30]</span>
-          </span>
-          <span className="hidden md:inline tabular-nums">
-            USA HOUR:{" "}
-            <span className="text-[#F5F0E6]">{usaHour ?? "--:--:--"}</span>{" "}
-            [GMT −5]
-          </span>
-        </div>
-        <a
-          href="/contact"
-          className="group flex items-center gap-2 transition-colors hover:text-[#F5F0E6]"
-        >
-          GET IN TOUCH:
-          <span className="text-[#FF8000] group-hover:text-[#FFB347]">
-            EMAIL
-          </span>
-        </a>
-      </m.div>
-
-      {/* ── Meta label grid ────────────────────────────────────────────── */}
-      <div className="relative z-20 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 px-6 md:px-12 lg:px-16 mt-4 lg:mt-6">
-        {/* [001.1] role */}
-        <m.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.25, ease: EASE }}
-          className="md:col-span-5"
-        >
-          <span className="block font-mono text-[11px] tracking-[0.2em] text-[#FF8000] mb-2.5">
-            [001.1]
-          </span>
-          <h2 className="font-anton text-base sm:text-lg lg:text-[24px] leading-[1.05] tracking-wide uppercase text-[#F5F0E6]">
-            Brand Marketing Leader
-            <br />
-            &amp; AI Product Builder
-          </h2>
-        </m.div>
-
-        {/* [001.2] tagline */}
-        <m.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
-          className="md:col-span-4 md:col-start-6"
-        >
-          <span className="block font-mono text-[11px] tracking-[0.2em] text-[#9a8f86] mb-2.5">
-            [001.2]
-          </span>
-          <p className="font-mono text-[11px] sm:text-xs leading-[1.7] uppercase tracking-wide text-[#b8ada3]">
-            Senior Brand Marketing Manager who builds AI-native products —
-            bridging brand strategy and hands-on AI product engineering.
-          </p>
-        </m.div>
-
-      </div>
-
-      {/* ── Giant headline — fills remaining space, bottom-aligned ──────── */}
-      <m.div
-        aria-hidden="true"
-        initial={{ opacity: 0, y: 28 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.1, delay: 0.4, ease: EASE }}
-        className="relative z-10 flex-1 flex items-end px-6 md:px-12 lg:px-16 min-h-0"
-      >
-        <h2 className="w-full font-anton uppercase text-[#F5F0E6] leading-[0.85] tracking-[-0.01em] text-[12vw] sm:text-[11vw] lg:text-[10vw] xl:text-[120px] [text-shadow:0_4px_40px_rgba(0,0,0,0.6)]">
-          <span className="block">I Build</span>
-          <span className="block">Experiences With</span>
-          <span className="block">
-            {/* Hot core: brightest stop sits mid-word. The old symmetric
-                orange→red→orange put its darkest stop where the eye lands,
-                which is what made it read flat. */}
-            <span className="text-transparent bg-clip-text bg-[linear-gradient(90deg,#FF5500_0%,#FF6B1A_26%,#FF9A4D_50%,#FF6B1A_74%,#FF5500_100%)] [text-shadow:none]">
-              Intelligence
-            </span>
-          </span>
-        </h2>
-      </m.div>
-
-      {/* ── CTAs — restored original trio, fully visible above the fold ─── */}
-      <m.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 0.7, ease: EASE }}
-        className="relative z-20 flex flex-wrap items-center gap-3 px-6 md:px-12 lg:px-16 pb-6 lg:pb-8 pt-4"
-      >
-        <a
-          href="#experience-narrative"
-          className="group flex items-center justify-center gap-2 rounded-full bg-[#F5F0E6] px-5 py-2.5 lg:px-6 lg:py-3 text-[12px] lg:text-[13px] font-medium text-black transition-all hover:bg-white hover:scale-[1.02] active:scale-[0.98]"
-        >
-          Check Experience
-          <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
-        </a>
-        <a
-          href="#projects"
-          className="flex items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.03] px-5 py-2.5 lg:px-6 lg:py-3 text-[12px] lg:text-[13px] font-medium text-[#F5F0E6] backdrop-blur-md transition-colors hover:border-[#FF8000]/40 hover:bg-white/[0.08]"
-        >
-          View Projects
-        </a>
-        <a
-          href="#history"
-          className="flex items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.03] px-5 py-2.5 lg:px-6 lg:py-3 text-[12px] lg:text-[13px] font-medium text-[#F5F0E6] backdrop-blur-md transition-colors hover:border-[#FF8000]/40 hover:bg-white/[0.08]"
-        >
-          Career Journey
-        </a>
-        <CareerModeButton variant="hero" />
-      </m.div>
-    </section>
+    </>
   );
 }
