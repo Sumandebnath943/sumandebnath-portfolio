@@ -6,6 +6,16 @@ writes and what each page argues read **PORTFOLIO_HANDOFF.md**.
 
 **Last updated:** 27 December 2026
 **Branch:** `main`. Check `git log --oneline @{u}..` before offering a push — this line goes stale.
+**Latest session (27 Dec 2026)** — Published four non-overlapping 2027 AI
+articles on `/notebook` (`ai-agents-2027-five-reliability-layers`,
+`agi-rgi-ai-2027-predictions-tested`,
+`why-2027-demands-cross-domain-ai-operators`, and
+`two-ai-fronts-companies-must-win-in-2027`), each with a 3:2 dark-style hero
+cover carrying the official `public/branding/logo_v2_wordmark.png` signature,
+regenerated `lib/route-dates.ts` and `lib/generated/image-manifest.ts`, verified
+zero FAQ collisions across all 237 site FAQs, passed `npm run build` (106/106
+pages, 41 articles, 156 RAG pages / 2,445 passages / 82 catalog entries), and
+pushed to `main` at `018a4fb`. See §1.42.
 **Last session (26–27 Dec 2026)** — Audited the build-time portfolio RAG after
 recent page/project launches and closed five coverage and retrieval gaps at
 `c27d840` (pushed and verified live on production): `<PageFaq>` outside
@@ -3202,6 +3212,39 @@ build` clean (152 indexed pages, 2,385 passages, 78 catalog entries),
 console errors, single-panel tab switching on Finn and Nanami, clean
 Achievements alignment, and accurate cited RAG answers for Buildathon (all 3
 badges), Finn's voice orb states, and The Design Museum.
+
+---
+
+### 1.42 Four-article 2027 AI cluster and official-logo cover workflow (27 Dec 2026)
+
+Added four distinct, non-overlapping `/notebook` articles for the 2026→2027
+transition (bringing the notebook from 37 to **41 articles** across the closed
+eight-category taxonomy), committed and pushed to `main` at `018a4fb`:
+
+| Slug | Category | Accent | Role in cluster |
+|---|---|---|---|
+| `ai-agents-2027-five-reliability-layers` | `Practice` (`featured: true`) | `#F2685E` coral red | Gartner >40% 2027 cancellation forecast + compound-error math ($0.90^{10} \approx 34.9\%$) vs. five production layers (`MIGI`, `Nanami`, `PACT Agent`, `Banking Co-pilot`, `PentaCMD-47M`). |
+| `agi-rgi-ai-2027-predictions-tested` | `Method` | `#5FE3A1` mint | Grades six viral late-2026 predictions — including **AGI & RGI (Recursive General Intelligence)**, *AI 2027* + METR task-horizon doubling, and MIT NANDA’s 95% pilot gap — against `Finn`, `Milo`, `OutreachOS + Arc`, `Pocket Planet`, `Qdex-1.5B`, and `ROASmind`. |
+| `why-2027-demands-cross-domain-ai-operators` | `Career` | `#F5C453` gold | First-person 2027 cross-domain operator thesis carrying `Suman Debnath` directly in the H1, pairing `9+` years commercial leadership with `30+` shipped AI systems and a quiet mutual-selection 2027 availability note. |
+| `two-ai-fronts-companies-must-win-in-2027` | `Marketing & AI` | `#6FC3E8` sky blue | Unifies internal bounded agent execution (IDC 97% scaling wall) with external `SEO / AEO / GEO` citing (`100/100` Is Agentic, Markdown negotiation, AI Catalog 1.0, `That One Crawler`, verified AI-crawler IP telemetry). |
+
+**Cover logo discipline:** AI-rendered script approximations of "Suman Debnath"
+were replaced with the real transparent brand asset
+`public/branding/logo_v2_wordmark.png`, composited via `sharp` at ~18.4% of
+image width in the bottom-left corner (`4.8%` left, `7.2%` bottom margin) across
+all four 3:2 masters in `_masters/notebook-covers/` before encoding to `1280`w
+WebP (`64–80 KB` each) in `public/notebook/`. See `NOTEBOOK_COVERS.md` §7.1.
+
+**Scale & capacity benchmark recorded (at 41 articles):**
+- Article sources (`lib/notebook/posts/*.ts`): `522 KB` (~12.7 KB/post).
+- Notebook WebP covers (`public/notebook/*.webp`): `6.38 MB` (~65–80 KB for new dark-style covers).
+- Portfolio RAG index (`build/portfolio-chat/index.json`): `1.42 MB` (`156` pages, `2,445` passages, `82` catalog entries; ~15 KB/article).
+- Practical headroom without architectural changes: comfortably **~250–300 more articles** before `/notebook/all` card volume (~250–300) or `/api/chat` JSON cold-start parsing (~600–1,000) warrants pagination/refactoring.
+
+**Verified locally before push (`018a4fb`):**
+- Zero blacklisted AI words across all four posts; `metaTitle` + ` · Suman Debnath` strictly `55–59` chars; all four third-person `answer` blocks `55–59` words; `237` total site FAQs across `43` files with **0 duplicates**.
+- `npm run build` passed (`tsc` 0 errors, `106/106` static routes prerendered, `verify-static-images.mjs` passed on `94` HTML routes / `1,334` `<img>` tags / `0` `/_next/image` URLs / `0` missing files, `portfolio-chat-check.mts` passed on `156` published pages / `41` articles / `28` evidence queries).
+- Pre-existing untracked `PORTFOLIO_AI_RAG_PLAN.md` was left untouched and uncommitted.
 
 ---
 

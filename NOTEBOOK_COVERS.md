@@ -546,3 +546,21 @@ its finding. It is what stops the model inventing a generic tech scene.
 The test for the scene is whether somebody who has not read the post can guess
 what it is about. "A robot at a laptop" fails that test for every article here.
 Five headstones named after the five bugs does not.
+
+### 7.1 Always composite the real logo asset — never let the model draw your signature
+
+Do not ask an image generator to invent a handwritten "Suman Debnath" signature:
+models render generic script that does not match the site's wordmark. Instead,
+instruct the generator to leave the bottom-left corner dark and empty, then
+composite the actual transparent brand asset
+**`public/branding/logo_v2_wordmark.png`** onto the 3:2 master via `sharp`
+before converting to WebP:
+
+- **Width:** `~18.4%` of the master's width (`283px` on a `1536×1024` master;
+  `230px` on a `1248×832` master).
+- **Position:** bottom-left corner, aligned with the left headline margin
+  (`~4.8%` from the left edge, `~7.2%` from the bottom edge).
+- **Pipeline:** save the composited 3:2 master to
+  `_masters/notebook-covers/<slug>.png` (git-ignored), encode to `1280`w WebP
+  (quality `80`, effort `6`) into `public/notebook/<slug>.webp`, and refresh
+  `lib/generated/image-manifest.ts` via `npm run build` / `npm run optimize:images`.
