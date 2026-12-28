@@ -259,6 +259,10 @@ Numbers are the site's main credibility device, so they carry rules:
   MIGI Android page, and neither is a growth metric.
 - Approximate honestly — `~15 MB`, `20+ routes`.
 - If a number will age badly, say what it counted and when.
+- The desktop mega-menu Spotlight (`WHAT'S INSIDE` proof bullets and stack chips
+  in `components/layout/desktop-nav-data.ts`) follows this exact rule: three
+  concrete, checkable facts per product, never filler metadata (routes, hex
+  codes, or adjectives).
 
 ### The loader is copy, not decoration (19 Aug 2026)
 

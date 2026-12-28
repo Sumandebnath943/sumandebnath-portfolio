@@ -193,6 +193,15 @@ All of them live in `components/sections/`. Reordering the homepage means
 reordering this list in `app/page.tsx` — the sections do not know about each
 other.
 
+`Hero` (`components/sections/Hero.tsx`) renders two distinct responsive layouts
+off the same two-slide carousel (portrait + logged-out ChatGPT citation proof):
+desktop (`lg+`) keeps the full-bleed right portrait column and 12-column meta
+grid untouched; mobile (`< lg`) uses an asymmetric editorial split with a
+full-bleed `top-0` pure `radial-gradient` ember glow running behind the mobile
+nav pill, `[001.2]` seated in a `max-w-[152px]` left column (collapsing cleanly
+on mobile Slide 02 so the ChatGPT bezel keeps full height), and a diffused
+CSS-gradient `SUMAN` wordmark directly above the main hook.
+
 `SignatureStrip` (added 28 Aug 2026) is the orange marquee band that closes the
 page, and it is **homepage-only** — it is not part of the footer and must not be
 mounted from the layout. Its speed tracks the reader's own scroll speed, so it
@@ -1131,6 +1140,46 @@ them without JavaScript.
    Deliberately loud. `seeAlso` filters unknown pages away silently and that has
    always been the worse trade.
 
+### 6.9 Desktop Liquid Glass navigation (`components/layout/`)
+
+Added 28 Dec 2026 (`d14f6c2`, hardened to V8 in `79558f4`). Desktop (`>= 768px`)
+uses a floating **Apple Liquid Glass** top pill and hover-activated mega-panel
+for **Home** (7 anchors + live Pune/NYC clocks), **Portfolio** (21 shipped
+products across 6 categories + right `WHAT'S INSIDE` spotlight), and **About
+Me** (6 dossiers). **Mobile (`< 768px`) and `MobileMenu.tsx` ("the slab") are
+strictly untouched.**
+
+| File | Role |
+|---|---|
+| `components/layout/Navigation.tsx` | Shared bar shell (mobile dark slab below `md`, Liquid Glass pill at `>= md`), `navLinks` for `MobileMenu.tsx`, hover-open & `140 ms` hover-out retraction, outside click / `Escape` dismissal, and separate pill/panel `<svg>` filter hosts (`pillSvgRef`, `panelSvgRef`). |
+| `components/layout/top-nav-config.ts` | Tiny (~1 KB) top-bar links, jewel accents, and `isLightNavRoute()` polarity map (`/profile`, `/resume`, `/notebook`, `/notebook/*`, `/agents/migi`, `/agents/nanami`, `/agents/finn`, `/crawlers/that-one-crawler`). Split out so mobile downloads zero bytes of mega-menu data. |
+| `components/layout/DesktopMegaPanel.tsx` | Lazy desktop-only mega-panel loaded via a module-cached dynamic import triggered on first desktop `pointermove` (0 bytes on mobile and synthetic PSI; synchronous Frame-0 render on human hover). Binds panel Snell filters synchronously in `useLayoutEffect`. |
+| `components/layout/desktop-nav-data.ts` | All 21 Portfolio products, 7 Home sections, and 6 About Me dossiers with `proof[]` (3 concrete bullets), `chips[]`, jewel palette (`color`/`color2`/`color3`/`ink`), and preserved `nativeLink` / `external` flags. Imported only by `DesktopMegaPanel.tsx`. |
+| `components/layout/liquid-glass-engine.ts` | Ultra-fast quarter-res (`0.5×` pill / `0.25×` panel) 1-PNG, 3-node Snell convex-squircle displacement map generator (`feGaussianBlur` → `feImage preserveAspectRatio="none"` → `feDisplacementMap` → `feColorMatrix`), ~140 KB texture RAM, ~1.2 ms build, cached per dimension. Dynamically imported on desktop Chromium only (`>= 768px`). |
+| `components/layout/desktop-nav.css` | Scoped strictly inside `@media (min-width: 768px)`. User-locked dark/split translucency (`0.50` pill / `0.40` panel), light-route polarity, pure CSS `-60°` directional `.sd-lg-bevel-rim`, compact `1366×640` fit (`440px` tall for all 21 items, zero scrollbar), auto-hugging height (`395px` on smaller categories), and zero panel entrance or card motion animations. |
+
+#### Three traps that cost real debugging time here
+
+1. **LightningCSS strips unprefixed `backdrop-filter: url(#...)` if `-webkit-backdrop-filter` follows it.**
+   In Next 16 Turbopack builds, writing `backdrop-filter: url(#...)` followed by
+   `-webkit-backdrop-filter: url(#...)` leaves only the prefixed rule in the
+   compiled chunk, which Chromium evaluates as `none`. Put `-webkit-backdrop-filter`
+   **first** and unprefixed `backdrop-filter` **second** on CSS blur fallbacks,
+   and write **only** unprefixed `backdrop-filter: url(#...)` on
+   `[data-lg-*-svg="ready"]` rules. Verify `.next/static/chunks/*.css` after edits.
+2. **Animating `opacity` or `scale` on an ancestor of `backdrop-filter` makes Chromium defer glass compositing until the animation finishes.**
+   Both an entrance animation on `.sd-lg-panel` and `<m.header initial={{ opacity: 0 }}>`
+   on the top bar caused a 180–600 ms unblurred snap-in. `.sd-lg-panel` carries
+   zero entrance animation, and `#tour-nav` is a plain `<header>` keeping
+   `transition-all duration-500` solely for the first-visit `.sd-intro-nav` reveal.
+3. **`next/dynamic()` adds a first-hover Suspense pause even after `import()` prefetch.**
+   Switching from `next/dynamic()` to a module-cached desktop-only dynamic import
+   (`cachedDesktopPanel` warmed on first desktop `pointermove`) eliminated a
+   531 ms first-hover blank delay while keeping 0 bytes on mobile and synthetic
+   Lighthouse/PSI runs. Separate `pillSvgRef` and `panelSvgRef` hosts also ensure
+   opening or resizing the panel never invalidates or flickers the top pill's
+   live SVG filter.
+
 ---
 
 ## 7. Data layer — `lib/`
@@ -1214,12 +1263,15 @@ Missing one of these is the most common defect in this repo. A new page needs:
 1. **The route** — `app/<section>/<slug>/page.tsx`, plus a
    `components/<slug>/<Slug>Visuals.tsx` for its client pieces and optionally
    `<slug>-data.ts`.
-2. **`components/layout/Navigation.tsx`** — add the entry under the right
-   submenu, with the product's accent colour. A new category (a new sub-menu
-   such as **Banking**) is just a nested `submenus` array; the phone menu
-   (`MobileMenu.tsx`, "the slab") renders from the same structure, so both menus
-   pick it up at once. To fold a desktop category into another on the phone (as
-   SLMs + LLMs → *Models*), add it to `MERGE` in `MobileMenu.tsx`.
+2. **`components/layout/Navigation.tsx` + `components/layout/desktop-nav-data.ts`** —
+   add the entry in **both** places: under the right submenu in `navLinks`
+   inside `Navigation.tsx` (which drives `MobileMenu.tsx`, "the slab"; fold a
+   desktop category into another on phones via `MERGE` in `MobileMenu.tsx`, as
+   SLMs + LLMs → *Models*), **and** in `PORTFOLIO_CATEGORIES` inside
+   `desktop-nav-data.ts` (which drives the desktop Liquid Glass mega-panel,
+   including `proof` bullets, `chips`, jewel palette, and `nativeLink`/`external`
+   flags). If the new page uses a light/paper background, also register its path
+   in `isLightNavRoute()` inside `components/layout/top-nav-config.ts`.
 3. **`components/layout/CommandPalette.tsx`** — add id, `/command`, label,
    description, href, icon.
 4. **`app/sitemap.ts`** — add the URL with `changeFrequency` and `priority`.

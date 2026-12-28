@@ -4,9 +4,25 @@ Where the project stands, what changed most recently, and what is worth doing
 next. For how the system is built read **PROJECT_BIBLE.md**; for how the site
 writes and what each page argues read **PORTFOLIO_HANDOFF.md**.
 
-**Last updated:** 27 December 2026
+**Last updated:** 28 December 2026
 **Branch:** `main`. Check `git log --oneline @{u}..` before offering a push — this line goes stale.
-**Latest session (27 Dec 2026)** — Published four non-overlapping 2027 AI
+**Latest session (28 Dec 2026)** — Upgraded the desktop navigation (`>= 768px`)
+to a lag-free **Apple Liquid Glass** floating pill and hover mega-menu (V7 in
+`d14f6c2`, hardened to V8 in `79558f4`) with `0.50` pill / `0.40` panel
+translucency, fast quarter-res (`0.5×`/`0.25×`) 1-PNG 3-node Snell optical
+refraction, full `1366×640` laptop fit (`440px` tall, zero scrollbar),
+auto-hugging category heights, `WHAT'S INSIDE` spotlight proof + stack chips,
+hover-out retraction, zero menu animations, and zero mobile/PSI JS or SVG
+overhead. In the same release (`79558f4`), rebuilt the mobile (`< lg`) hero
+banner in `Hero.tsx` + `globals.css` as an asymmetric editorial split with a
+full-bleed `top-0` ember glow behind the mobile nav, restored `[001.2]` clear of
+the portrait, and a diffused `SUMAN` wordmark above the main hook.
+`MobileMenu.tsx` ("the slab") and desktop (`lg+`) Hero stayed untouched. Passed
+`ESLint`, `tsc`, `npm run build`, and live headless Chrome QA, pushed and
+confirmed live on Vercel. Two untracked mockup folders
+(`temp-desktop-menu-mockups/`, `temp-mobile-banner-mockups/`) kept in the
+workspace at Suman's request. See §1.43.
+**Last session (27 Dec 2026)** — Published four non-overlapping 2027 AI
 articles on `/notebook` (`ai-agents-2027-five-reliability-layers`,
 `agi-rgi-ai-2027-predictions-tested`,
 `why-2027-demands-cross-domain-ai-operators`, and
@@ -117,7 +133,7 @@ Recent history, newest first, gives an accurate picture of the trajectory:
 
 | Area | State |
 |---|---|
-| **Notebook** (`/notebook`) | 37 articles across eight categories at the Spotlight release. The index, reading pages, category archives, full archive, and numbered archive use Spotlight (§1.40). See `PROJECT_BIBLE.md` §6.8 for the current layout, `BLOG_GUIDELINES.md` for content, and `NOTEBOOK_COVERS.md` for the 3:2 image workflow. |
+| **Notebook** (`/notebook`) | 41 articles across eight categories (Spotlight shipped at 37 in §1.40; four-article 2027 AI cluster added in §1.42). See `PROJECT_BIBLE.md` §6.8 for the current layout, `BLOG_GUIDELINES.md` for content, and `NOTEBOOK_COVERS.md` for the 3:2 image workflow. |
 | **Syndication / off-site** | Opened 27 Aug (§1.15), first article shipped 7–8 Sep (§1.23): `what-ai-agents-cost-to-run` on **dev.to, Medium and Hashnode**, all three canonicalised here and all three verified. **Medium self-canonicalises silently — always fetch the tag.** Per-platform rules, the metadata copy-vs-differentiate rule and the JPEG-twin constraint are in **`AEO_PLAYBOOK.md` §6 item 4**; **§6.2 covers cadence** — there is no posting schedule for original work (event-driven, 8–12 a year) and syndication lags publication by 3–7 days. **The 1:1 rule was overturned in one direction on 11 Sep** (§1.26): anything *syndicated* is still a canonical'd copy, but **five Medium exclusives are originals with no copy here and never will have one**. **The canonical is therefore inverted between the two sets** — syndicated copies point home; Medium originals keep Medium's own self-canonical, because "originally published elsewhere" would point at a 404. Getting this backwards is the easiest mistake in the whole process. Read both before syndicating the next one. |
 | **Machine-readable identity** | Audited 25 Aug against Vercel's Is Agentic, **79 → 83** (§1.8). **Nine profiles as of 7 Sep**, each declared three ways — `sameAs`, `rel="me"`, footer pills — with Medium and Hashnode added once their profiles pointed back (§1.23). Nine is the ceiling for the pill row. The `Person` and `WebSite` JSON-LD were emitted through `next/script` and existed only once JavaScript had run — now literal tags on all 26 routes. House of Namus added as a real `Organization`. Markdown content negotiation was **refused on purpose**; the reasoning and the one condition for revisiting it are in `AEO_PLAYBOOK.md` §8. |
 | **Profile** (`/profile`) | Built 23 Aug over two passes, extended 24 Aug with four more sections (§1.6), and given a **statement wall** 28 Aug (§1.19) — a baked ASCII portrait, ~175vh, flowing on a capped canvas, with three lines rising off it. The only light page on the site — ruled cream paper, a 280vh pinned hero that zooms into a drawn monitor, a word reveal, and a conveyor street with a walking robot. Modelled on a reference the user supplied, then pulled back towards the site's own type, pills, accents and closing. **The figure and the dog still need redrawing** — §1.5. |
@@ -134,7 +150,7 @@ Recent history, newest first, gives an accurate picture of the trajectory:
 | **About / Philosophy / FAQ / Contact** | Given distinct identities in `b6e18ff`. Done. |
 | **Résumé** (`/resume`) | Rebuilt as two converging registers, `1ca629c`. Done. |
 | **AI assistant** | Build-time RAG index (`build/portfolio-chat/index.json`, 152 pages / 2,385 passages / 78 catalog entries) bundled into `/api/chat` on `openai/gpt-oss-120b` with Gemini/Groq voice and strict citation/output guardrails. Hardened at `c27d840` with universal `PAGE_FAQS` indexing, `*.houseofnamus.com` subdomain drift gate, and 28 retrieval checks (§1.41). |
-| **Navigation + ⌘K** | Restructured around Home / Portfolio / About Me, mounted site-wide. |
+| **Navigation + ⌘K** | Restructured around Home / Portfolio / About Me, mounted site-wide. Desktop (`>= 768px`) runs lag-free V8 Apple Liquid Glass pill + hover mega-panel (`79558f4`, §1.43, `PROJECT_BIBLE.md` §6.9); mobile (`< 768px`) keeps `MobileMenu.tsx` ("the slab") untouched with 0 bytes of desktop mega-menu code downloaded. |
 | **Site tour** | Crosses routes and survives navigation, `8adf5ee`. |
 | **The film** (`Who am I?`) | Made 17–18 Aug. 5:57, on YouTube as `4AP2eui9720`, embedded on the homepage. Retitled 19 Aug. Done. |
 | **Skills declaration** | AEO, GEO, SEO and agentic readiness now land in all five surfaces that declare expertise — `knowsAbout` in the Person JSON-LD, `coreSkills` (which feeds /resume *and* the AI assistant), the capabilities FAQ, the homepage stack and `llms-full.txt`. **`AEO_PLAYBOOK.md` §3.6b is the list; read it before adding a skill anywhere.** — §1.14 |
@@ -3245,6 +3261,47 @@ WebP (`64–80 KB` each) in `public/notebook/`. See `NOTEBOOK_COVERS.md` §7.1.
 - Zero blacklisted AI words across all four posts; `metaTitle` + ` · Suman Debnath` strictly `55–59` chars; all four third-person `answer` blocks `55–59` words; `237` total site FAQs across `43` files with **0 duplicates**.
 - `npm run build` passed (`tsc` 0 errors, `106/106` static routes prerendered, `verify-static-images.mjs` passed on `94` HTML routes / `1,334` `<img>` tags / `0` `/_next/image` URLs / `0` missing files, `portfolio-chat-check.mts` passed on `156` published pages / `41` articles / `28` evidence queries).
 - Pre-existing untracked `PORTFOLIO_AI_RAG_PLAN.md` was left untouched and uncommitted.
+
+---
+
+### 1.43 Desktop Liquid Glass mega-menu (V8) and mobile editorial hero (28 Dec 2026)
+
+Two commits pushed to `main`: `d14f6c2` (initial V7 Liquid Glass desktop nav)
+followed by `79558f4` (V8 zero-lag desktop rewrite + mobile hero banner rebuild)
+after testing V7 on Suman's real `1366×640` Windows Chrome laptop. Verified live
+on Vercel.
+
+#### Decisions locked explicitly by Suman
+
+| Surface | Locked decision |
+|---|---|
+| **Desktop palette & typography** | Manrope typography throughout; dotless top nav links; light pearlescent cards at rest with vibrant jewel gradients on hover/focus and in the right Spotlight card; light-route polarity (`isLightNavRoute`) on cream/paper pages. |
+| **Desktop glass optics** | True Apple curved-bezel Snell optical refraction on **both** the top pill and mega-panel (not flat frosted blur), tuned to **`0.50` pill / `0.40` panel** smoked glass so it stays legible across dark, pure-white, crimson, and split white/black homepage sections (`The Marketer` \| `The AI Builder`). |
+| **Desktop layout & content** | All 21 Portfolio products + Spotlight CTA must fit inside a `1366×640` active Chrome window with **zero vertical scrollbar** (`440px` tall, `panelBottom: 508px`); smaller categories auto-hug height (`395px`, zero empty void); right Spotlight shows **`WHAT'S INSIDE`** (3 concrete proof bullets + 3 stack/domain chips per item, replacing route/hex filler). |
+| **Desktop interaction & zero-lag rule** | Hover-activated open + `140 ms` hover-out retraction + outside click / `Escape`. **Zero mega-menu animations** (magnetic/sticky card spring physics was prototyped in `temp-desktop-menu-mockups/` and explicitly removed by Suman). Zero lag is a hard non-negotiable constraint. |
+| **Mobile hero (`< lg`)** | Asymmetric editorial split (`Hero.tsx` + `globals.css`): full-bleed `top-0` pure `radial-gradient` warm ember glow straight behind the mobile nav pill (no top black strip cut), `[001.2]` restored in a `max-w-[152px]` left column clear of the portrait (collapses cleanly on mobile Slide 02), and a big diffused CSS-gradient `SUMAN` wordmark directly above `9 YEARS SCALING BRANDS. 2 YEARS BUILDING AI SYSTEMS.`. |
+| **Untouched surfaces** | `components/layout/MobileMenu.tsx` ("the slab") and desktop (`lg+`) Hero stayed 100% untouched. |
+
+#### Six V7 laptop defects + QA catches fixed in `79558f4`
+
+1. **Viewport clipping & scrollbar on `1366×640`:** Compacted the 3-column All-Shipped bento (1-line desc, `7px` gap, `md:pt-3.5`) from ~650 px down to **`440px`** (`ctaBottom: 477px`, `layoutScrollOverflow: 0px`), also keeping the panel completely above the bottom-right 3D robot so WebGL frames don't continuously invalidate the backdrop.
+2. **Dead space on 2–6 card categories:** Dropped fixed `min-height`; filtered categories (`Crawlers & Tools`), `Home`, and `About Me` auto-hug to `395px` with spacious 2/3-col cards.
+3. **Top pill invisible on white half of split section:** Tuned to `0.50` pill / `0.40` panel Smoked Liquid Glass + crisp text shadows; verified over `The Marketer` (white) \| `The AI Builder` (black) and `/profile` (light polarity).
+4. **Slow glass load & open lag:**
+   - Replaced full-res 3-PNG 7-node SVG displacement graphs (~9.5 MB RAM, ~250 ms build) with a quarter-res (`0.5×` pill / `0.25×` panel) 1-PNG 3-node Snell filter (~140 KB RAM, ~1.2 ms build, 65× lighter) + pure CSS `-60°` `.sd-lg-bevel-rim`.
+   - Split pill and panel SVG `<defs>` into separate `<svg>` hosts (`pillSvgRef`, `panelSvgRef`) so opening/resizing the panel never invalidates or flickers the top pill's filter.
+   - Removed `.sd-lg-panel` entrance animation and replaced `<m.header initial={{ opacity: 0 }}>` with a plain `<header id="tour-nav">` (keeping `transition-all duration-500` for `.sd-intro-nav`) so Chromium composites `backdrop-filter` on Frame 0 instead of deferring 180–600 ms.
+   - Replaced `next/dynamic()` (which caused a `531 ms` first-hover blank pause during live QA) with a module-cached desktop-only dynamic import warmed on first desktop `pointermove` + synchronous `useLayoutEffect` filter binding (`85 ms` end-to-end incl. CDP IPC on `/profile`).
+   - Fixed LightningCSS stripping unprefixed `backdrop-filter: url(#...)` (see `PROJECT_BIBLE.md` §6.9 & `PAGE_OPTIMIZATION.md` §4.11).
+5. **Mobile PSI recovery (zero mobile desktop-nav leakage):** Split `top-nav-config.ts` (~1 KB) from `desktop-nav-data.ts` + `DesktopMegaPanel.tsx` (23.8 KB lazy chunk) and `liquid-glass-engine.ts` (2.6 KB lazy chunk), strictly gated to `>= 768px` (verified `0` SVG filters and `0` panel DOM on `390×844` mobile), and removed mobile hero `blur-[150px]` / `blur-[70px]` GPU layers.
+6. **Mobile `[001.2]` ear clearance:** Live `390×844` QA caught a 2 px touch near Suman's left ear at `166px`; tightened to `max-w-[152px]` (`right: 172px`) with clean air gap.
+
+#### Kept local mockup folders (untracked — do not commit or delete)
+
+At Suman's explicit request ("keep em"), two untracked prototype directories
+remain in the repo root for reference:
+- `temp-desktop-menu-mockups/` — 26 files, `401.6 KB`
+- `temp-mobile-banner-mockups/` — 19 files, `2.36 MB`
 
 ---
 

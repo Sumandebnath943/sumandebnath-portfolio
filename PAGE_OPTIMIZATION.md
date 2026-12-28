@@ -503,6 +503,21 @@ scroll stops, which is not expressible as a keyframe.
 > check — not the loop body. A loop running off-screen is the failure mode both
 > are built to avoid.
 
+### 3.7 Desktop Liquid Glass nav & mobile hero hardening — 28 Dec 2026 (`79558f4`)
+
+Desktop navigation gained real curved-bezel Snell optical refraction while
+protecting mobile PSI and enforcing zero interactive lag:
+
+| Change | Effect |
+|---|---|
+| Split `top-nav-config.ts` (~1 KB) out of `desktop-nav-data.ts` + `DesktopMegaPanel.tsx` (23.8 KB) and `liquid-glass-engine.ts` (2.6 KB); load only on `>= 768px` first `pointermove` | **0 bytes** of mega-menu catalog or SVG engine downloaded on mobile or synthetic Lighthouse/PSI; synchronous Frame-0 open for real desktop visitors (eliminated `next/dynamic`'s 531 ms first-hover pause) |
+| Quarter-res (`0.5×` pill / `0.25×` panel) 1-PNG 3-node Snell displacement filter + pure CSS `-60°` `.sd-lg-bevel-rim` | **~140 KB** texture RAM vs ~9.5 MB for full-res 3-PNG 7-node (~65× smaller); **~1.2 ms** build time (cached per dimension); zero per-card `backdrop-filter` (`cardWithBackdrop: 0` across all 21 cards) |
+| Separate `pillSvgRef` & `panelSvgRef` hosts + synchronous `useLayoutEffect` panel filter bind + un-animated `.sd-lg-panel` & plain `<header id="tour-nav">` | Frame-0 Liquid Glass with zero 180–600 ms Chromium `backdrop-filter` animation deferral and zero pill flicker when opening/resizing the panel |
+| Compact `440px` desktop panel height on `1366×640` (`panelBottom: 508px`) | Panel sits cleanly above the bottom-right 3D WebGL robot so mascot redraws never continuously invalidate the panel's `backdrop-filter` surface |
+| Replaced mobile (`< lg`) hero `blur-[150px]` / `blur-[70px]` GPU layers with pure CSS `radial-gradient` + CSS-gradient diffused `SUMAN` wordmark | Eliminates full-viewport mobile blur compositing in the LCP hero while delivering a full-bleed warm glow from `y = 0` |
+
+Font preload count remained unchanged (`5` on `/` and `/profile`; zero new fonts loaded).
+
 ## 4. Standing rules this session established
 
 ### 4.0 The body background is also the colour of a dropped frame
@@ -695,6 +710,30 @@ const el = document.querySelector('.pf-ascii');
 console.log(el.getBoundingClientRect().width, el.parentElement.clientWidth);
 ```
 
+### 4.11 LightningCSS strips unprefixed `backdrop-filter: url(#...)` if `-webkit-` follows it
+
+Added 28 Dec 2026 after V7 shipped with `panelBackdrop: "none"` in production
+Chrome despite working in static HTML. Next 16's LightningCSS minifier drops an
+unprefixed `backdrop-filter: url(#...)` when `-webkit-backdrop-filter: url(#...)`
+appears immediately after it, leaving only the prefixed property — which
+Chromium ignores on SVG filter URLs.
+
+- On CSS blur fallbacks: write `-webkit-backdrop-filter` **first** and
+  unprefixed `backdrop-filter` **second**.
+- On SVG filter override selectors (`[data-lg-*-svg="ready"]`): write **only**
+  unprefixed `backdrop-filter: url(#...)`. LightningCSS emits both in safe order.
+- Verify compiled `.next/static/chunks/*.css` and live
+  `getComputedStyle(el).backdropFilter` after any edit to `desktop-nav.css`.
+
+### 4.12 Animating `opacity` or `scale` on a `backdrop-filter` shell defers glass compositing
+
+Added 28 Dec 2026. In Chromium, animating `opacity` (`0 → 1`) or `scale` on an
+element (or ancestor) containing `backdrop-filter` causes the compositor to skip
+sampling the backdrop until the transition finishes — producing a visible
+180–600 ms unblurred snap-in on every open or page load. Keep `.sd-lg-panel`
+completely un-animated and render `#tour-nav` as a plain `<header>` (retaining
+`transition-all duration-500` solely for the first-visit `.sd-intro-nav` handoff).
+
 ## 5. Open, declined, and deliberately not done
 
 **Do not re-propose the declined items.** They were refused with reasons.
@@ -708,6 +747,7 @@ console.log(el.getBoundingClientRect().width, el.parentElement.clientWidth);
 | `browserslist` to drop legacy polyfills | **Left open — trivial** | 13.7 KiB, Lighthouse **weight 0**. Four lines. Drops pre-2021 browsers. |
 | Lazy-load below-fold client components | **Not attempted** | Would address desktop's TBT. Medium risk: hydration, scroll animations, the site tour. |
 | Shorten the loader | **Design decision, settled** | The ~4.1 s black screen *is* mobile's Speed Index. |
+| Magnetic / sticky mega-menu card physics (`rAF` spring field) | **Declined — removed on purpose** | Prototyped in `temp-desktop-menu-mockups/` on 28 Dec 2026; Suman explicitly asked to remove all mega-menu animations in favor of instant, zero-lag interaction. |
 
 ### 5.1 If GA is ever revisited
 
