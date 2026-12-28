@@ -45,8 +45,9 @@ const RASTER_EXTS = new Set([".png", ".jpg", ".jpeg", ".webp"]);
 
 // Target responsive width ladder. For each image of native width W, we emit
 // every tier < W plus min(W, MAX_WIDTH), so we never upscale and always cover
-// 2x Retina displays up to 1920px cleanly.
-const WIDTH_TIERS = [256, 480, 828, 1200, 1920];
+// 2x Retina displays up to 1920px cleanly. Includes 720 so 412px mobile hero
+// viewports (721px physical at 1.75x DPR) don't jump all the way to 828w.
+const WIDTH_TIERS = [256, 480, 720, 828, 1200, 1920];
 const MAX_WIDTH = 1920;
 
 // Paths that do not pass through next/image's loader (raw <img>, CSS mask,

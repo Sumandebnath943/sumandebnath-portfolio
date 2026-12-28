@@ -20,8 +20,8 @@ const nextConfig: NextConfig = {
     // Transformations/month) while preserving responsive srcSet and Retina clarity.
     loader: "custom",
     loaderFile: "./lib/static-image-loader.ts",
-    deviceSizes: [640, 828, 1080, 1200, 1920],
-    imageSizes: [64, 128, 256, 384],
+    deviceSizes: [640, 720, 828, 1080, 1200, 1920],
+    imageSizes: [64, 128, 256, 384, 480],
   },
   // ── Immutable static assets ────────────────────────────────────────────
   // /public is served `Cache-Control: public, max-age=0`, so every repeat visit

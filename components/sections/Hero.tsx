@@ -59,9 +59,16 @@ export default function Hero() {
 
   const [slide, setSlide] = useState<0 | 1>(0);
   const [cycleKey, setCycleKey] = useState(0);
+  const [mobileSlide2Loaded, setMobileSlide2Loaded] = useState(false);
   const [paused, setPaused] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerLoaded, setDrawerLoaded] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+
+  const openDrawer = useCallback(() => {
+    setDrawerLoaded(true);
+    setDrawerOpen(true);
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -72,6 +79,7 @@ export default function Hero() {
   }, []);
 
   const toggleSlide = useCallback(() => {
+    setMobileSlide2Loaded(true);
     setSlide((prev) => (prev === 0 ? 1 : 0));
     setCycleKey((k) => k + 1);
   }, []);
@@ -81,6 +89,7 @@ export default function Hero() {
   useEffect(() => {
     if (paused || drawerOpen || reducedMotion) return;
     const id = setTimeout(() => {
+      setMobileSlide2Loaded(true);
       setSlide((prev) => (prev === 0 ? 1 : 0));
       setCycleKey((k) => k + 1);
     }, SLIDE_INTERVAL_MS);
@@ -146,7 +155,7 @@ export default function Hero() {
               fill
               priority
               fetchPriority="high"
-              sizes="(min-width: 1024px) 44vw, 440px"
+              sizes="(min-width: 1024px) 44vw, (min-width: 640px) 460px, 410px"
               className="sd-portrait-mask object-cover object-top lg:object-[center_22%] grayscale brightness-[1.14] contrast-[1.05] sepia-[0.26] saturate-[1.85] hue-rotate-[-14deg] lg:sepia-0 lg:saturate-100 lg:hue-rotate-0 lg:brightness-[0.82] lg:contrast-[1.06]"
             />
             {/* Warm electric-orange tint over the desktop B&W portrait (desktop only;
@@ -204,7 +213,7 @@ export default function Hero() {
           <button
             type="button"
             tabIndex={slide === 1 ? 0 : -1}
-            onClick={() => setDrawerOpen(true)}
+            onClick={openDrawer}
             onContextMenu={blockSave}
             onDragStart={blockSave}
             style={NO_SAVE_STYLE}
@@ -371,7 +380,7 @@ export default function Hero() {
             <button
               type="button"
               tabIndex={slide === 1 ? 0 : -1}
-              onClick={() => setDrawerOpen(true)}
+              onClick={openDrawer}
               onContextMenu={blockSave}
               onDragStart={blockSave}
               style={NO_SAVE_STYLE}
@@ -388,15 +397,17 @@ export default function Hero() {
                   aria-hidden
                   className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(128deg,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0.03)_26%,transparent_48%)]"
                 />
-                <Image
-                  src="/images/chatgpt-citation.png"
-                  alt="Logged-out ChatGPT response citing Suman Debnath"
-                  width={1335}
-                  height={1178}
-                  sizes="360px"
-                  draggable={false}
-                  className="block w-full h-full object-contain pointer-events-none select-none"
-                />
+                {(mobileSlide2Loaded || slide === 1) && (
+                  <Image
+                    src="/images/chatgpt-citation.png"
+                    alt="Logged-out ChatGPT response citing Suman Debnath"
+                    width={1335}
+                    height={1178}
+                    sizes="272px"
+                    draggable={false}
+                    className="block w-full h-full object-contain pointer-events-none select-none"
+                  />
+                )}
               </div>
             </button>
           </div>
@@ -443,7 +454,7 @@ export default function Hero() {
                 <button
                   type="button"
                   tabIndex={slide === 0 ? 0 : -1}
-                  onClick={() => setDrawerOpen(true)}
+                  onClick={openDrawer}
                   className="hidden lg:inline-flex group flex-col text-left border-l border-white/25 hover:border-[#FF8000] pl-4 py-0.5 ml-8 mb-[10px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8000] rounded-r"
                 >
                   <span className="font-dmmono text-[10px] uppercase tracking-[0.2em] text-[#9a8f86] leading-tight">
@@ -500,7 +511,7 @@ export default function Hero() {
                   <button
                     type="button"
                     tabIndex={slide === 1 ? 0 : -1}
-                    onClick={() => setDrawerOpen(true)}
+                    onClick={openDrawer}
                     className="mt-1.5 text-left font-dmmono text-[10px] uppercase tracking-[0.18em] text-[#9a8f86] hover:text-[#F5F0E6] transition-colors cursor-pointer leading-tight"
                   >
                     Or inspect screenshot &amp; story →
@@ -547,7 +558,7 @@ export default function Hero() {
           {slide === 0 ? (
             <button
               type="button"
-              onClick={() => setDrawerOpen(true)}
+              onClick={openDrawer}
               className="inline-flex items-center min-h-[24px] font-dmmono text-[10px] uppercase tracking-[0.12em] text-[#F5F0E6] hover:text-[#FF8000] border-b border-[#FF8000]/60 pb-0.5"
             >
               Cited by ChatGPT →
@@ -653,15 +664,17 @@ export default function Hero() {
               className="relative rounded-xl overflow-hidden border border-white/[0.12] shadow-2xl bg-white select-none"
             >
               <div aria-hidden className="absolute inset-0 z-10" />
-              <Image
-                src="/images/chatgpt-citation.png"
-                alt="Logged-out ChatGPT response citing Suman Debnath as Brand Marketing Leader and AI Product Builder"
-                width={1335}
-                height={1178}
-                sizes="(min-width: 1024px) 510px, 92vw"
-                draggable={false}
-                className="block w-full h-auto pointer-events-none select-none"
-              />
+              {(drawerLoaded || drawerOpen) && (
+                <Image
+                  src="/images/chatgpt-citation.png"
+                  alt="Logged-out ChatGPT response citing Suman Debnath as Brand Marketing Leader and AI Product Builder"
+                  width={1335}
+                  height={1178}
+                  sizes="(min-width: 1024px) 510px, 92vw"
+                  draggable={false}
+                  className="block w-full h-auto pointer-events-none select-none"
+                />
+              )}
             </div>
 
             <p className="text-[13.5px] leading-[1.65] text-[#b8ada3]">

@@ -16,6 +16,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -26,6 +27,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1363
@@ -49,6 +51,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -59,6 +62,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1361
@@ -77,6 +81,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200
     ]
@@ -86,6 +91,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1920
@@ -96,6 +102,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -106,6 +113,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -116,6 +124,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -126,6 +135,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -136,6 +146,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -146,6 +157,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -156,6 +168,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200
     ]
@@ -165,6 +178,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -175,6 +189,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -185,6 +200,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1520
@@ -195,6 +211,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1520
@@ -205,6 +222,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1482
@@ -215,6 +233,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1774
@@ -225,6 +244,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1774
@@ -235,6 +255,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1920
@@ -268,6 +289,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -278,6 +300,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -288,6 +311,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -298,6 +322,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -308,6 +333,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -318,6 +344,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -328,6 +355,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -338,6 +366,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1024
     ]
@@ -347,6 +376,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1915
@@ -357,6 +387,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1448
@@ -367,6 +398,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1672
@@ -377,6 +409,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1915
@@ -387,6 +420,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1402
@@ -397,6 +431,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1413
@@ -407,6 +442,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1024
     ]
@@ -416,6 +452,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1915
@@ -426,6 +463,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1915
@@ -436,6 +474,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1024
     ]
@@ -445,6 +484,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1024
     ]
@@ -454,6 +494,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1024
     ]
@@ -463,6 +504,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1024
     ]
@@ -472,6 +514,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1024
     ]
@@ -481,6 +524,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1024
     ]
@@ -490,6 +534,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       941
     ]
@@ -499,6 +544,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       941
     ]
@@ -508,6 +554,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       941
     ]
@@ -517,6 +564,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       941
     ]
@@ -526,6 +574,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       941
     ]
@@ -535,6 +584,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       941
     ]
@@ -544,6 +594,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       941
     ]
@@ -553,6 +604,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1335
@@ -563,6 +615,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1024
     ]
@@ -572,6 +625,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -582,6 +636,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -592,6 +647,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -602,6 +658,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -612,6 +669,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -622,6 +680,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -632,6 +691,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -642,6 +702,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -652,6 +713,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -662,6 +724,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -672,6 +735,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -682,6 +746,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -692,6 +757,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -702,6 +768,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -712,6 +779,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -722,6 +790,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -747,6 +816,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1580
@@ -757,6 +827,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       930
     ]
@@ -766,6 +837,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       930
     ]
@@ -775,6 +847,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       860
     ]
@@ -784,6 +857,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1010
     ]
@@ -793,6 +867,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       910
     ]
@@ -802,6 +877,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       914
     ]
@@ -811,6 +887,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       835
     ]
@@ -820,6 +897,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       926
     ]
@@ -829,6 +907,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1080
     ]
@@ -838,6 +917,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       912
     ]
@@ -847,6 +927,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       919
     ]
@@ -856,6 +937,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       912
     ]
@@ -865,6 +947,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1024
     ]
@@ -874,6 +957,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -884,6 +968,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -894,6 +979,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -904,6 +990,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1348
@@ -914,6 +1001,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1350
@@ -924,6 +1012,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -934,6 +1023,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1350
@@ -944,6 +1034,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1348
@@ -954,6 +1045,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -964,6 +1056,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1350
@@ -974,6 +1067,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1335
@@ -984,6 +1078,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1348
@@ -994,6 +1089,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1348
@@ -1004,6 +1100,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1350
@@ -1014,6 +1111,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -1037,6 +1135,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -1047,6 +1146,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1350
@@ -1063,6 +1163,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       800
     ]
   },
@@ -1071,6 +1172,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1350
@@ -1081,6 +1183,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1350
@@ -1098,6 +1201,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1350
@@ -1108,6 +1212,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -1118,6 +1223,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1346
@@ -1128,6 +1234,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1342
@@ -1138,6 +1245,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -1156,6 +1264,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1348
@@ -1166,6 +1275,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1176,6 +1286,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1186,6 +1297,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1196,6 +1308,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1206,6 +1319,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1216,6 +1330,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1226,6 +1341,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1236,6 +1352,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1246,6 +1363,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1256,6 +1374,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1266,6 +1385,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1276,6 +1396,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1292,6 +1413,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1254
@@ -1302,6 +1424,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1312,6 +1435,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1322,6 +1446,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1332,6 +1457,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1342,6 +1468,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1352,6 +1479,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1362,6 +1490,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1372,6 +1501,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1382,6 +1512,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1392,6 +1523,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1402,6 +1534,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1412,6 +1545,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1422,6 +1556,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1432,6 +1567,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1442,6 +1578,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1452,6 +1589,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1462,6 +1600,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1472,6 +1611,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1482,6 +1622,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1492,6 +1633,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1502,6 +1644,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1512,6 +1655,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1522,6 +1666,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1532,6 +1677,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1542,6 +1688,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1552,6 +1699,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1562,6 +1710,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1572,6 +1721,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1582,6 +1732,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1592,6 +1743,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1602,6 +1754,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1612,6 +1765,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1622,6 +1776,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       780
     ]
   },
@@ -1630,6 +1785,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -1640,6 +1796,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       780
     ]
   },
@@ -1648,6 +1805,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       780
     ]
   },
@@ -1656,6 +1814,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       780
     ]
   },
@@ -1664,6 +1823,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       780
     ]
   },
@@ -1672,6 +1832,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1682,6 +1843,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200
     ]
@@ -1709,6 +1871,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1600
@@ -1719,6 +1882,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200
     ]
@@ -1728,6 +1892,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200
     ]
@@ -1737,6 +1902,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1600
@@ -1747,6 +1913,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1757,6 +1924,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1767,6 +1935,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1777,6 +1946,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1248
@@ -1787,6 +1957,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1797,6 +1968,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1807,6 +1979,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1817,6 +1990,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1827,6 +2001,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1837,6 +2012,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1248
@@ -1847,6 +2023,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1857,6 +2034,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1820
@@ -1867,6 +2045,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1877,6 +2056,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1887,6 +2067,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1897,6 +2078,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1907,6 +2089,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1917,6 +2100,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1927,6 +2111,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1937,6 +2122,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1947,6 +2133,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1957,6 +2144,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1967,6 +2155,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1977,6 +2166,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1987,6 +2177,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -1997,6 +2188,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2007,6 +2199,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2017,6 +2210,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2027,6 +2221,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2037,6 +2232,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2047,6 +2243,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2057,6 +2254,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2067,6 +2265,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2077,6 +2276,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2087,6 +2287,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2097,6 +2298,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2107,6 +2309,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2117,6 +2320,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2127,6 +2331,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2137,6 +2342,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2147,6 +2353,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2157,6 +2364,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2167,6 +2375,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2177,6 +2386,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2187,6 +2397,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2197,6 +2408,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2207,6 +2419,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2217,6 +2430,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2227,6 +2441,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2237,6 +2452,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2247,6 +2463,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2257,6 +2474,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1280
@@ -2267,6 +2485,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2277,6 +2496,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2287,6 +2507,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2297,6 +2518,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2307,6 +2529,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2317,6 +2540,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2327,6 +2551,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2337,6 +2562,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2347,6 +2573,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2357,6 +2584,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200
     ]
@@ -2390,6 +2618,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2400,6 +2629,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2410,6 +2640,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2420,6 +2651,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2430,6 +2662,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2440,6 +2673,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2450,6 +2684,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2460,6 +2695,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2470,6 +2706,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2480,6 +2717,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2490,6 +2728,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2500,6 +2739,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2510,6 +2750,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2520,6 +2761,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2530,6 +2772,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2540,6 +2783,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2550,6 +2794,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2560,6 +2805,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2570,6 +2816,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2580,6 +2827,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2590,6 +2838,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -2600,6 +2849,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200
     ]
@@ -2609,6 +2859,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1352
@@ -2619,6 +2870,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1920
@@ -2629,6 +2881,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1672
@@ -2639,6 +2892,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1915
@@ -2649,6 +2903,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1254
@@ -2667,6 +2922,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1600
@@ -2677,6 +2933,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1254
@@ -2687,6 +2944,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1182
     ]
@@ -2696,6 +2954,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1218
@@ -2706,6 +2965,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1672
@@ -2716,6 +2976,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1915
@@ -2726,6 +2987,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1425
@@ -2736,6 +2998,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1337
@@ -2754,6 +3017,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -2777,6 +3041,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -2787,6 +3052,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -2797,6 +3063,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -2807,6 +3074,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -2817,6 +3085,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -2827,6 +3096,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -2837,6 +3107,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -2847,6 +3118,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -2864,6 +3136,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -2874,6 +3147,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1672
@@ -2884,6 +3158,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -2894,6 +3169,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -2904,6 +3180,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1364
@@ -2914,6 +3191,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1400
@@ -2937,6 +3215,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1365
@@ -3049,6 +3328,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1600
@@ -3059,6 +3339,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200
     ]
@@ -3068,6 +3349,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -3078,6 +3360,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -3088,6 +3371,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -3098,6 +3382,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -3108,6 +3393,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -3118,6 +3404,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -3192,6 +3479,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1672
@@ -3202,6 +3490,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1672
@@ -3212,6 +3501,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -3222,6 +3512,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1024
     ]
@@ -3231,6 +3522,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1920
@@ -3241,6 +3533,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1920
@@ -3251,6 +3544,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1024
     ]
@@ -3260,6 +3554,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1672
@@ -3270,6 +3565,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -3288,6 +3584,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -3298,6 +3595,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -3308,6 +3606,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -3318,6 +3617,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -3328,6 +3628,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -3338,6 +3639,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -3348,6 +3650,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200
     ]
@@ -3357,6 +3660,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       760
     ]
   },
@@ -3365,6 +3669,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -3375,6 +3680,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -3385,6 +3691,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -3395,6 +3702,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -3405,6 +3713,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -3415,6 +3724,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -3425,6 +3735,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1440
@@ -3435,6 +3746,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -3445,6 +3757,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -3462,6 +3775,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -3472,6 +3786,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       843
     ]
@@ -3481,6 +3796,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536
@@ -3491,6 +3807,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       824
     ]
   },
@@ -3499,6 +3816,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1653
@@ -3509,6 +3827,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     "w": [
       256,
       480,
+      720,
       828,
       1200,
       1536

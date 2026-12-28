@@ -8,8 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { driver, type Driver } from "driver.js";
-import "driver.js/dist/driver.css";
+import type { Driver } from "driver.js";
 import { Route, X } from "lucide-react";
 import { m, AnimatePresence } from "framer-motion";
 import { chapterFor, TOUR_STEPS, TOUR_POSITION_KEY } from "@/lib/tour-steps";
@@ -156,7 +155,13 @@ export default function SiteTour() {
       const { start, end } = chapterFor(index);
       const chapter = TOUR_STEPS.slice(start, end + 1);
 
-      await waitForElement(TOUR_STEPS[index].element);
+      const [{ driver }] = await Promise.all([
+        import("driver.js"),
+        // Load driver.js styles only when a tour actually starts or resumes so
+        // driver.css is never a render-blocking stylesheet on initial load.
+        import("driver.js/dist/driver.css"),
+        waitForElement(TOUR_STEPS[index].element),
+      ]);
       // The visitor navigated away, or exited, while we were waiting.
       if (readPosition() === null) {
         runningRef.current = false;
@@ -334,7 +339,8 @@ export default function SiteTour() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: `
+      {inProgress && (
+        <style dangerouslySetInnerHTML={{ __html: `
         .driverjs-theme {
           background-color: #0A0A0C !important;
           color: #F5F0E6 !important;
@@ -382,6 +388,7 @@ export default function SiteTour() {
           letter-spacing: 0.04em !important;
         }
       `}} />
+      )}
 
       {/* Sticky Right-Edge Button */}
       {/* Below the nav (10000) so an open phone menu covers this tab rather
