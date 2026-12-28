@@ -40,7 +40,7 @@ const post: Post = {
   readingMinutes: 11,
   cover: "/notebook/humanising-ai-writing-and-graphic-design.webp",
   coverAlt:
-    "A dark walnut desk lit by a single brass architect’s desk lamp, with a crumpled glossy purple-blue poster crossed out in red behind a clipped printed manuscript where the word ‘delves’ is struck through in red ink, beside a brass magnifying loupe on a monochrome 35mm film contact sheet and a two-swatch olive-and-taupe colour fan.",
+    "A sunlit buttercream plaster studio wall with a brass hanging wire holding three artifacts side by side: a garish glossy neon-purple AI poster crossed out with red painter's tape, a printed manuscript page with the word 'delves' circled and struck through in crimson ink, and a monochrome 35mm film contact sheet beside an open earthy colour-swatch fan.",
   shareCover: true,
   facts: [
     {

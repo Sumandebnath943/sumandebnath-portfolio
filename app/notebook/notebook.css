@@ -1381,9 +1381,6 @@
 }
 .nb-site ::selection { background: #ffc395; color: #1c100a; }
 .nb-site :focus-visible { outline: 2px solid #da5620; outline-offset: 3px; }
-.nb-picture {
-  filter: url(#nb-amber);
-}
 .nb-dark {
   color-scheme: dark;
   --nb-paper: #0c0c0c;

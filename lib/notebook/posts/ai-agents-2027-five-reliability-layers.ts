@@ -35,7 +35,7 @@ const post: Post = {
   readingMinutes: 10,
   cover: "/notebook/ai-agents-2027-five-reliability-layers.webp",
   coverAlt:
-    "A dark walnut workbench lit by a warm brass desk lamp, showing three red-stamped rejection slips marked NO EVALS, UNVERIFIED, and TOKEN SPIKE stopped behind a heavy brass bar while one clean five-check engineering card sits flat in the lamplight beside a brass loupe.",
+    "A bright daylight architectural corridor next to a cobalt-blue painted wall: five colour-coded steel and glass checkpoint gates numbered 01 through 05 lead toward a green PRODUCTION sign at the far end, while three red rejection tags reading NO EVALS, UNVERIFIED, and TOKEN SPIKE are stopped against the glass doors of Gate 01.",
   shareCover: true,
   facts: [
     {

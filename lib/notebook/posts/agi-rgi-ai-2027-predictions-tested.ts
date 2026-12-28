@@ -34,7 +34,7 @@ const post: Post = {
   readingMinutes: 11,
   cover: "/notebook/agi-rgi-ai-2027-predictions-tested.webp",
   coverAlt:
-    "A dark wooden editorial desk lit by a single warm brass lamp, with a printed 2027 forecast ledger pinned beneath a brass vernier caliper, marked with handwritten mint-green checkmarks and red strikethroughs beside a mechanical stopwatch and neatly stacked index cards.",
+    "A bright daylight engineering inspection board framed in sky-blue steel titled '2027 PREDICTIONS', holding six acrylic tiles in a 2-by-3 grid — three intact emerald-stamped 'HELD' tiles and three cracked crimson-stamped 'FAILED' tiles — above a stainless-steel ledge holding a vernier caliper and a marigold-yellow stopwatch.",
   shareCover: true,
   facts: [
     {

@@ -61,10 +61,10 @@ CSS pixels at the full desktop reading width.
 
 The notebook index masthead has its own headline and introduction. The
 featured image appears inside the story beneath it, with the title and
-summary. Spotlight applies the warm `#nb-amber` colour treatment to
-`.nb-picture` at render time. The source WebP and social image keep their
-original colours. Preview covers on the live notebook as well as in the
-source file when checking colour and text contrast.
+summary. Covers render in their true original colours (the earlier `#nb-amber`
+colour-matrix tint was removed on 28 Dec 2026 because it flattened distinct
+cover palettes into uniform amber-brown). Preview covers on the live notebook
+as well as in the source file when checking colour and text contrast.
 
 #### Why earlier layouts cropped covers
 
@@ -113,52 +113,55 @@ applies.
 
 ## 2. The style block — paste this first
 
-**Current house style, updated 28 Dec 2026.** Distinct, self-explanatory
-cinematic scene photography — **never a repeated desk-and-lamp template.**
+**Current house style, updated 28 Dec 2026.** Vibrant, colourful, well-lit,
+self-explanatory editorial photography & 3D studio scenes — **done with dark
+black backgrounds and repeated desk-and-lamp templates.**
 
-> **Standing rule (28 Dec 2026): No repeating desk setups.** Earlier dark covers
-> converged on the exact same walnut desk + brass architect's lamp + notebook
-> template, which makes adjacent cards on `/notebook` look stamped out of one
-> mould. **Every new blog cover must use a distinct, unique physical setting,
-> camera angle, lighting source, and visual metaphor that belongs specifically
-> to that article's topic.** A reader looking at the hero image alone must
-> immediately understand the core message of the post without reading the body.
-> Family resemblance across the notebook comes from the **layout, display serif,
-> 3:2 ratio, dark readable left third, and composited bottom-left wordmark** —
-> never from reusing the same desk.
+> **Standing rule (28 Dec 2026): Colourful, distinct, non-desk, self-explanatory.**
+> Earlier covers converged on dark moody black rooms and the same walnut desk +
+> brass lamp template, making adjacent cards on `/notebook` look cloned.
+> **From now on, every new blog cover must be colourful and well-lit (bright
+> daylight, rich architectural colour, vivid studio palettes — no dark gloomy
+> black backdrops), use a distinct physical setting and visual metaphor unique
+> to that post's topic, and communicate the article's core message at a glance.**
+> Never default to a desk, desk lamp, or notebook. Family resemblance across
+> the notebook comes from the **3:2 aspect ratio, clean left-third editorial
+> display serif typography with an accent closing clause, and the composited
+> bottom-left wordmark** — never from repeating dark backdrops or desks.
 
-> House style for my blog hero images. Cinematic, photorealistic photography or
-> 3D render of a **unique, topic-specific real physical scene** — dark, moody,
-> tactile, and shallow-focus, lit by a practical light source that belongs to
-> that world (e.g. a backlit broadcast indicator panel, overhead studio light,
-> industrial control wall, street/transit signage at dusk, laboratory optical
-> bench, printing press, architectural atrium, glass archive). **Do NOT default
-> to a desk, desk lamp, coffee mug, or open notebook** unless the article is
-> literally about desk work and no recent cover uses one. Not flat illustration,
-> not vector, not generic neon cyberpunk.
+> House style for my blog hero images. Vibrant, colourful, well-lit editorial
+> photography or tactile 3D studio render of a **unique, topic-specific real
+> physical scene** — rich daylight or crisp colourful studio lighting, bold
+> intentional colour palette tailored to the article (cobalt blue, terracotta,
+> warm ochre, emerald teal, sunlit ivory, coral, sky blue, violet — **NOT dark
+> black/brown moody scenes**). **Do NOT default to a desk, desk lamp, coffee
+> mug, or open notebook.** Not generic neon cyberpunk, not flat clip art.
 >
 > **Layout: the left third is type, the right two-thirds is the scene.** The
-> headline sits in a large high-contrast display serif, white, with the final
-> clause in one accent colour I will name each time. Optionally one small grey
-> sans-serif strapline beneath it. Generous dark negative space behind the type
-> so every word stays legible. Leave the bottom-left corner completely dark and
-> empty for the composited wordmark (§7.1).
+> headline sits in a large high-contrast display serif on clean, uncluttered
+> negative space (either deep ink `#14181F` with a vivid accent clause on a
+> bright light/pastel surface, or crisp white with a vivid accent clause on a
+> rich saturated colour surface such as cobalt, teal, terracotta, or emerald).
+> Optionally one small clean sans-serif strapline beneath it. Leave the
+> bottom-left corner clean and empty for the composited wordmark (§7.1).
 >
 > **Format: 3:2, 1536 × 1024 (or 1248 × 832).** Nothing is cropped, but keep the
 > outer few per cent clear of anything that matters.
 >
 > **Self-explanatory visual metaphor:** The scene in the right two-thirds must
 > tell the article's exact thesis at a glance — show the contrast, tension, or
-> mechanism (what worked vs. what failed, 1 vs. 3, before vs. after, broken vs.
-> fixed) using tactile real-world objects specific to the topic. Never invent
-> fake stats, IP addresses, or gibberish charts.
+> mechanism (what worked vs. what failed, 1 vs. 3, before vs. after, 5 gates
+> blocking failures, source linked to citation) using colourful, tactile
+> real-world objects specific to the topic. Never invent fake stats, IP
+> addresses, or gibberish charts.
 >
 > Render every word of text exactly as given and spell it correctly. No people's
 > faces. No brand logos other than the one I composite.
 
 Then, per image: the article's full title, the on-image text (clear, punchy,
-self-explanatory), the accent colour, the **unique non-desk physical scene**,
-and the empty bottom-left instruction for §7.1 compositing.
+self-explanatory), the **colour palette & accent colour** (distinct from
+neighbouring covers), the **unique non-desk physical scene**, and the empty
+bottom-left instruction for §7.1 compositing.
 
 > **The signature is why §1.1 exists.** It sits at a frame edge on purpose, so
 > no slot may crop. Do not move it to the centre to make a crop safe; fix the
@@ -575,11 +578,15 @@ walnut desk with a brass lamp fails test (b).
 
 Do not ask an image generator to invent a handwritten "Suman Debnath" signature:
 models render generic script that does not match the site's wordmark. Instead,
-instruct the generator to leave the bottom-left corner dark and empty, then
+instruct the generator to leave the bottom-left corner clean and empty, then
 composite the actual transparent brand asset
 **`public/branding/logo_v2_wordmark.png`** onto the 3:2 master via `sharp`
 before converting to WebP:
 
+- **Colour contrast:** Sample the bottom-left corner's luminance — use the
+  original light wordmark on rich dark/saturated backgrounds (cobalt, teal,
+  deep emerald), and tint its opaque RGB to deep ink (`#14181F`) via `sharp` on
+  bright/light backgrounds (ivory, buttercream, sky chalk).
 - **Width:** `~18.4%` of the master's width (`283px` on a `1536×1024` master;
   `230px` on a `1248×832` master).
 - **Position:** bottom-left corner, aligned with the left headline margin

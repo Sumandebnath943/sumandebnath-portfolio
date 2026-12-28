@@ -1763,17 +1763,17 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     ]
   },
   "/notebook/agi-rgi-ai-2027-predictions-tested.webp": {
-    "id": "08edf14315",
+    "id": "467e3b0145",
     "w": [
       256,
       480,
       828,
       1200,
-      1248
+      1280
     ]
   },
   "/notebook/ai-agents-2027-five-reliability-layers.webp": {
-    "id": "8430252413",
+    "id": "240721ce5c",
     "w": [
       256,
       480,
@@ -1983,7 +1983,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     ]
   },
   "/notebook/humanising-ai-writing-and-graphic-design.webp": {
-    "id": "feae326706",
+    "id": "5485173f7a",
     "w": [
       256,
       480,
@@ -2093,7 +2093,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     ]
   },
   "/notebook/retrieval-augmented-generation-rag.webp": {
-    "id": "b129b5f9d1",
+    "id": "2b7727b544",
     "w": [
       256,
       480,

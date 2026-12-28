@@ -23,7 +23,8 @@ const post: Post = {
   ],
   readingMinutes: 11,
   cover: "/notebook/retrieval-augmented-generation-rag.webp",
-  coverAlt: "A violet thread connects a highlighted archive card to a numbered citation on an answer sheet.",
+  coverAlt:
+    "A sunlit botanical deep-teal wall beside terracotta-trimmed white modular archive shelves labelled Sources, Documents, Articles, and Source Archive: an open drawer reveals tabbed cards led by '[1] Article' with a highlighted purple passage tied by a taut electric-violet cord straight to a pinned Answer card carrying the violet citation badge '[1]'.",
   shareCover: true,
   blocks: [
     {
