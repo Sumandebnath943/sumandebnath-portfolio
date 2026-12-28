@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import type { NextFetchEvent, NextRequest } from "next/server";
 import { ADMIN_PATH, SESSION_COOKIE, authConfigured, internalKey, verifySession } from "@/lib/auth";
 import { classifyPath, identifyCrawler, isPageRequest } from "@/lib/crawler";
 
@@ -16,7 +16,7 @@ import { classifyPath, identifyCrawler, isPageRequest } from "@/lib/crawler";
 
 const LOGIN_PATH = `${ADMIN_PATH}/login`;
 
-export async function proxy(request: NextRequest) {
+export function proxy(request: NextRequest, event: NextFetchEvent) {
   const { pathname } = request.nextUrl;
 
   if (pathname === ADMIN_PATH || pathname.startsWith(`${ADMIN_PATH}/`)) {
@@ -28,7 +28,10 @@ export async function proxy(request: NextRequest) {
   const crawler = isPageRequest(pathname) ? identifyCrawler(ua) : null;
   if (!crawler) return NextResponse.next(); // the overwhelmingly common case
 
-  await reportCrawler(request, pathname, ua, crawler);
+  // Non-blocking background handoff: keeps the invocation alive until /api/crawl
+  // finishes without adding a serverless roundtrip to TTFB/LCP for Googlebot,
+  // AI crawlers, or PageSpeed Insights.
+  event.waitUntil(reportCrawler(request, pathname, ua, crawler));
   return NextResponse.next();
 }
 
@@ -62,9 +65,9 @@ function gateDashboard(request: NextRequest, pathname: string) {
  * Hand the sighting to /api/crawl, which owns the Telegram message and the row.
  *
  * Done as a call rather than inline so the database driver never has to be
- * bundled into a proxy that runs on every request. Awaited, because work started
- * and not awaited here may be killed when the response is returned — but the
- * timeout is short and only a crawler ever waits on it.
+ * bundled into a proxy that runs on every request. Scheduled via
+ * `event.waitUntil()` so the HTML response goes out immediately (0 ms TTFB
+ * penalty) while the runtime still keeps the background POST alive until done.
  */
 async function reportCrawler(request: NextRequest, pathname: string, ua: string, crawler: string) {
   try {
