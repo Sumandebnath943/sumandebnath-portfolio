@@ -8,6 +8,18 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve("."),
   },
+  experimental: {
+    // Keep route-specific CSS Modules (outreach, finn, nanami, pocket-planet,
+    // achievements, Bricolage font) off the homepage's render-blocking CSS.
+    // Default loose chunking glued ~72 KB of unrelated route styles onto
+    // desktop-nav.css; graph mode splits them back to their own routes while
+    // leaving desktop-nav.css and global styles completely untouched.
+    cssChunking: {
+      type: "graph",
+      requestCost: 4000,
+      weightDistribution: 0.5,
+    },
+  },
   // The build prepares this path for Next's trace and fills it from the
   // prerendered pages before the deployment packages the Function.
   outputFileTracingIncludes: {

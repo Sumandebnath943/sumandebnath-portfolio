@@ -611,7 +611,7 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
     ]
   },
   "/images/suman.png": {
-    "id": "b553b3664b",
+    "id": "a6a080ae7c",
     "w": [
       256,
       480,

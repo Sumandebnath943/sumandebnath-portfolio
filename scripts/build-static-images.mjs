@@ -93,6 +93,14 @@ function isLogoOrIcon(rel) {
   return base.includes("logo") || base.includes("icon") || base.includes("wordmark");
 }
 
+// Soft alpha cutout rendered grayscale + warm-tinted + radial-masked in Hero.tsx.
+// Lossless alphaQuality:100 doubled its WebP size on invisible 1-bit edge noise;
+// quality:78 + alphaQuality:80 cuts 720w from 160 -> 84 KiB and 1024w from
+// 324 -> 179 KiB with <= 0.2 dB PSNR delta.
+function isHeroPortrait(rel) {
+  return rel === "/images/suman.png";
+}
+
 function walk(dir, out = []) {
   if (!existsSync(dir)) return out;
   for (const ent of readdirSync(dir, { withFileTypes: true })) {
@@ -120,15 +128,14 @@ function computeWidths(rel, nativeWidth) {
   return widths;
 }
 
-function makeHash(rel, buf) {
-  return createHash("sha256")
+function makeHash(rel, buf, encodeTag = "") {
+  const h = createHash("sha256")
     .update(PIPELINE_VERSION)
     .update("\0")
     .update(rel)
-    .update("\0")
-    .update(buf)
-    .digest("hex")
-    .slice(0, 10);
+    .update("\0");
+  if (encodeTag) h.update(encodeTag).update("\0");
+  return h.update(buf).digest("hex").slice(0, 10);
 }
 
 async function processImage(fullPath, stats) {
@@ -140,9 +147,12 @@ async function processImage(fullPath, stats) {
   const widths = computeWidths(rel, nativeWidth);
   if (widths.length === 0) return null;
 
-  const id = makeHash(rel, buf);
   const pixelArt = isPixelArt(rel);
   const logo = isLogoOrIcon(rel);
+  const heroPortrait = isHeroPortrait(rel);
+  // Only salt the hash for custom-tuned assets so their new immutable /_opt/
+  // URLs bust caches cleanly while leaving all other 373 images' hashes intact.
+  const id = makeHash(rel, buf, heroPortrait ? "hero-q78-aq80" : "");
   const producedFiles = [];
 
   for (const w of widths) {
@@ -180,6 +190,8 @@ async function processImage(fullPath, stats) {
       pipeline = pipeline.webp({ lossless: true, effort: 4 });
     } else if (logo) {
       pipeline = pipeline.webp({ quality: 90, alphaQuality: 100, effort: 5 });
+    } else if (heroPortrait) {
+      pipeline = pipeline.webp({ quality: 78, alphaQuality: 80, effort: 5 });
     } else {
       pipeline = pipeline.webp({ quality: 84, alphaQuality: 100, effort: 5 });
     }
