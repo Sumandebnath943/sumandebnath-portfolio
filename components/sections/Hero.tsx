@@ -71,11 +71,6 @@ export default function Hero() {
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  const goToSlide = useCallback((next: 0 | 1) => {
-    setSlide(next);
-    setCycleKey((k) => k + 1);
-  }, []);
-
   const toggleSlide = useCallback(() => {
     setSlide((prev) => (prev === 0 ? 1 : 0));
     setCycleKey((k) => k + 1);
@@ -152,12 +147,12 @@ export default function Hero() {
               priority
               fetchPriority="high"
               sizes="(min-width: 1024px) 44vw, 440px"
-              className="sd-portrait-mask object-cover object-top lg:object-[center_22%] grayscale brightness-[0.94] contrast-[1.1] sepia-[0.26] saturate-[1.85] hue-rotate-[-14deg] lg:sepia-0 lg:saturate-100 lg:hue-rotate-0 lg:brightness-[0.82] lg:contrast-[1.06]"
+              className="sd-portrait-mask object-cover object-top lg:object-[center_22%] grayscale brightness-[1.14] contrast-[1.05] sepia-[0.26] saturate-[1.85] hue-rotate-[-14deg] lg:sepia-0 lg:saturate-100 lg:hue-rotate-0 lg:brightness-[0.82] lg:contrast-[1.06]"
             />
             {/* Warm electric-orange tint over the desktop B&W portrait (desktop only;
                 mobile uses full-bleed top-0 radial glow so there is zero rectangular seam) */}
             <div className="hidden lg:block sd-portrait-tint-mask absolute inset-0 bg-[#FF5500] mix-blend-color opacity-[0.42]" />
-            <div className="hidden lg:block absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_55%_40%,rgba(255,100,0,0.35)_0%,transparent_70%)] mix-blend-screen opacity-70" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_55%_40%,rgba(255,100,0,0.35)_0%,transparent_70%)] mix-blend-screen opacity-65 lg:opacity-70" />
             <div
               className="absolute inset-0 hero-radar-dots opacity-[0.45]"
               style={{
@@ -278,40 +273,33 @@ export default function Hero() {
                 [001.1]
               </span>
 
-              {/* Option 1: quiet inline ‹ 01 / 02 › on [001.1]'s own mono line (0px extra height) */}
-              <div className="hidden lg:inline-flex items-center gap-1.5 font-dmmono text-[10.5px] tracking-[0.16em] text-[#9a8f86] border-l border-white/15 pl-3.5">
+              {/* Option A: two 24x24px WCAG-compliant arrows flanking plain 01 / 02 text */}
+              <div className="hidden lg:inline-flex items-center gap-1 font-dmmono text-[10.5px] tracking-[0.16em] text-[#9a8f86] border-l border-white/15 pl-2.5 -my-1.5">
                 <button
                   type="button"
                   onClick={toggleSlide}
                   aria-label="Previous banner slide"
-                  className="px-1 hover:text-[#F5F0E6] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center min-w-[24px] min-h-[24px] hover:text-[#F5F0E6] transition-colors cursor-pointer"
                 >
                   ‹
                 </button>
-                <button
-                  type="button"
-                  onClick={() => goToSlide(0)}
-                  className={`transition-colors cursor-pointer ${
-                    slide === 0 ? "text-[#FF8000]" : "text-[#9a8f86] hover:text-[#F5F0E6]"
-                  }`}
+                <span
+                  aria-live="polite"
+                  className="inline-flex items-center gap-1.5 px-0.5 select-none"
                 >
-                  01
-                </button>
-                <span className="text-white/25">/</span>
-                <button
-                  type="button"
-                  onClick={() => goToSlide(1)}
-                  className={`transition-colors cursor-pointer ${
-                    slide === 1 ? "text-[#FF8000]" : "text-[#9a8f86] hover:text-[#F5F0E6]"
-                  }`}
-                >
-                  02
-                </button>
+                  <span className={slide === 0 ? "text-[#FF8000]" : "text-[#9a8f86]"}>
+                    01
+                  </span>
+                  <span className="text-white/25">/</span>
+                  <span className={slide === 1 ? "text-[#FF8000]" : "text-[#9a8f86]"}>
+                    02
+                  </span>
+                </span>
                 <button
                   type="button"
                   onClick={toggleSlide}
                   aria-label="Next banner slide"
-                  className="px-1 hover:text-[#F5F0E6] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center min-w-[24px] min-h-[24px] hover:text-[#F5F0E6] transition-colors cursor-pointer"
                 >
                   ›
                 </button>
@@ -420,7 +408,7 @@ export default function Hero() {
               the main title (pure CSS gradient text — zero blur filter cost). */}
           <div
             aria-hidden="true"
-            className={`lg:hidden pointer-events-none select-none font-anton uppercase text-[28vw] sm:text-[112px] leading-[0.76] tracking-[-0.02em] -mb-[10px] sm:-mb-[14px] text-transparent bg-clip-text bg-[linear-gradient(180deg,rgba(255,240,224,0.13)_0%,rgba(255,155,95,0.055)_60%,transparent_100%)] transition-opacity duration-500 motion-reduce:transition-none ${
+            className={`lg:hidden pointer-events-none select-none font-anton uppercase text-[28vw] sm:text-[112px] leading-[0.98] pt-1 tracking-[-0.02em] -mb-[18px] sm:-mb-[22px] text-transparent bg-clip-text bg-[linear-gradient(180deg,rgba(255,240,224,0.13)_0%,rgba(255,155,95,0.055)_60%,transparent_100%)] transition-opacity duration-500 motion-reduce:transition-none ${
               slide === 0 ? "opacity-100" : "opacity-0"
             }`}
           >
@@ -524,36 +512,33 @@ export default function Hero() {
         </div>
 
         {/* ── MOBILE SLIDE NAV + PROOF ACTION ROW (< lg) ────────────────── */}
-        <div className="relative z-20 flex lg:hidden items-center justify-between px-5 sm:px-6 pt-2.5 mt-2.5 border-t border-white/10">
-          <div className="inline-flex items-center gap-1.5 font-dmmono text-[10.5px] tracking-[0.16em] text-[#9a8f86]">
+        <div className="relative z-20 flex lg:hidden items-center justify-between px-5 sm:px-6 pt-2 mt-2 border-t border-white/10">
+          <div className="inline-flex items-center gap-1 font-dmmono text-[10.5px] tracking-[0.16em] text-[#9a8f86] -ml-1.5">
             <button
               type="button"
               onClick={toggleSlide}
               aria-label="Previous banner slide"
-              className="px-1 text-[#F5F0E6]/80"
+              className="inline-flex items-center justify-center min-w-[24px] min-h-[24px] text-[#F5F0E6]/80"
             >
               ‹
             </button>
-            <button
-              type="button"
-              onClick={() => goToSlide(0)}
-              className={slide === 0 ? "text-[#FF8000]" : "text-[#9a8f86]"}
+            <span
+              aria-live="polite"
+              className="inline-flex items-center gap-1.5 px-0.5 select-none"
             >
-              01
-            </button>
-            <span className="text-white/25">/</span>
-            <button
-              type="button"
-              onClick={() => goToSlide(1)}
-              className={slide === 1 ? "text-[#FF8000]" : "text-[#9a8f86]"}
-            >
-              02
-            </button>
+              <span className={slide === 0 ? "text-[#FF8000]" : "text-[#9a8f86]"}>
+                01
+              </span>
+              <span className="text-white/25">/</span>
+              <span className={slide === 1 ? "text-[#FF8000]" : "text-[#9a8f86]"}>
+                02
+              </span>
+            </span>
             <button
               type="button"
               onClick={toggleSlide}
               aria-label="Next banner slide"
-              className="px-1 text-[#F5F0E6]/80"
+              className="inline-flex items-center justify-center min-w-[24px] min-h-[24px] text-[#F5F0E6]/80"
             >
               ›
             </button>
@@ -563,7 +548,7 @@ export default function Hero() {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="font-dmmono text-[10px] uppercase tracking-[0.12em] text-[#F5F0E6] hover:text-[#FF8000] border-b border-[#FF8000]/60 pb-0.5"
+              className="inline-flex items-center min-h-[24px] font-dmmono text-[10px] uppercase tracking-[0.12em] text-[#F5F0E6] hover:text-[#FF8000] border-b border-[#FF8000]/60 pb-0.5"
             >
               Cited by ChatGPT →
             </button>
@@ -572,7 +557,7 @@ export default function Hero() {
               href={CHATGPT_LIVE_HREF}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-dmmono text-[10px] uppercase tracking-[0.12em] text-[#F5F0E6] hover:text-[#FF8000] border-b border-[#FF8000]/60 pb-0.5"
+              className="inline-flex items-center min-h-[24px] font-dmmono text-[10px] uppercase tracking-[0.12em] text-[#F5F0E6] hover:text-[#FF8000] border-b border-[#FF8000]/60 pb-0.5"
             >
               Test live in ChatGPT ↗
             </a>

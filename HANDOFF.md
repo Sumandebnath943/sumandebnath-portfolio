@@ -3294,7 +3294,11 @@ on Vercel.
    - Replaced `next/dynamic()` (which caused a `531 ms` first-hover blank pause during live QA) with a module-cached desktop-only dynamic import warmed on first desktop `pointermove` + synchronous `useLayoutEffect` filter binding (`85 ms` end-to-end incl. CDP IPC on `/profile`).
    - Fixed LightningCSS stripping unprefixed `backdrop-filter: url(#...)` (see `PROJECT_BIBLE.md` §6.9 & `PAGE_OPTIMIZATION.md` §4.11).
 5. **Mobile PSI recovery (zero mobile desktop-nav leakage):** Split `top-nav-config.ts` (~1 KB) from `desktop-nav-data.ts` + `DesktopMegaPanel.tsx` (23.8 KB lazy chunk) and `liquid-glass-engine.ts` (2.6 KB lazy chunk), strictly gated to `>= 768px` (verified `0` SVG filters and `0` panel DOM on `390×844` mobile), and removed mobile hero `blur-[150px]` / `blur-[70px]` GPU layers.
-6. **Mobile `[001.2]` ear clearance:** Live `390×844` QA caught a 2 px touch near Suman's left ear at `166px`; tightened to `max-w-[152px]` (`right: 172px`) with clean air gap.
+6. **Mobile `[001.2]` ear clearance, portrait lighting, wordmark & WCAG touch targets:**
+   - Tightened `[001.2]` to `max-w-[152px]` (`right: 172px`) so it sits clear of Suman's left ear at `390px`.
+   - Raised mobile portrait brightness (`brightness-[1.14] contrast-[1.05]`) and restored the soft `mix-blend-screen` radial face light on mobile so face lighting matches desktop without a rectangular seam.
+   - Changed diffused `SUMAN` wordmark `leading-[0.76]` → `leading-[0.98] pt-1` so `bg-clip-text` no longer clips the top of Anton uppercase letters.
+   - Replaced the four cramped inline `‹` `01` `02` `›` slide buttons with two WCAG `24×24px` arrow buttons (`88px` apart) flanking plain `01 / 02` indicator text on both desktop and mobile (eliminating the PageSpeed `target-size` Accessibility audit that dropped Accessibility from `100` to `97`).
 
 #### Kept local mockup folders (untracked — do not commit or delete)
 
