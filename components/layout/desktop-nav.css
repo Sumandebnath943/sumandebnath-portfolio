@@ -1,13 +1,18 @@
 /* ============================================================================
-   DESKTOP APPLE REGULAR LIQUID GLASS NAVIGATION (V7 · SCOPED TO >= 768px)
+   DESKTOP LIQUID GLASS NAVIGATION (V8 · SCOPED TO >= 768px)
    ----------------------------------------------------------------------------
    - Strictly scoped under `.sd-lg-nav` inside `@media (min-width: 768px)` so
      mobile (< 768px) and MobileMenu.tsx remain 100% untouched.
-   - Single outer `backdrop-filter` per shell (zero nested backdrop-filters or
-     blur filters on the 21 inside cards, honoring PAGE_OPTIMIZATION.md §3.5).
-   - Graceful fallback: standard CSS glass by default (Safari / Firefox / pre-idle
-     first paint); upgrades automatically to real Chromium SVG Snell refraction
-     once `[data-lg-svg="ready"]` is attached on desktop Chromium.
+   - Fits 100% inside 1366x640 active laptop screens with zero scrollbar.
+   - Auto-hugging dynamic height for smaller categories (zero dead space).
+   - User-locked translucency: 0.50 pill / 0.40 panel — readable across Dark,
+     Light, and Split White/Black sections simultaneously.
+   - Instant Frame-0 glass: ZERO opacity/scale animation on .sd-lg-panel so
+     Chromium never defers backdrop-filter.
+   - Ultra-fast 0.25x 1-PNG 3-node Snell curved-bezel refraction in Chromium,
+     with pure GPU CSS fallback in Safari/Firefox.
+   - Single outer backdrop-filter per shell (zero nested blur/backdrop filters
+     on the 21 inner cards, honoring PAGE_OPTIMIZATION.md §3.5).
    ============================================================================ */
 
 .sd-lg-svg-defs {
@@ -55,106 +60,124 @@
     z-index: 1;
   }
 
-  /* ── DARK POLARITY — CSS Fallback (Safari/Firefox/Pre-idle) ──────────── */
+  /* Directional -60 deg Liquid Specular Rim (pure GPU CSS — zero extra SVG passes!) */
+  .sd-lg-bevel-rim {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    pointer-events: none;
+    z-index: 3;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+
+  /* ── DARK / SPLIT POLARITY — CSS Fallback (Safari/Firefox/Pre-idle) ──── */
   .sd-lg-dark .sd-lg-bar .sd-lg-optic-bg {
-    background: rgba(14, 17, 28, 0.42);
-    -webkit-backdrop-filter: blur(14px) saturate(180%);
-    backdrop-filter: blur(14px) saturate(180%);
+    background: linear-gradient(180deg, rgba(18, 22, 34, 0.52) 0%, rgba(10, 13, 22, 0.48) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(220%);
+    backdrop-filter: blur(18px) saturate(220%);
     box-shadow:
-      0 24px 56px -14px rgba(0, 0, 0, 0.82),
-      0 4px 12px rgba(0, 0, 0, 0.44),
-      inset 0 1px 1px rgba(255, 255, 255, 0.16),
-      inset 0 -1px 2px rgba(0, 0, 0, 0.52);
+      0 18px 42px -12px rgba(0, 0, 0, 0.52),
+      0 2px 10px rgba(0, 0, 0, 0.22),
+      0 0 0 1px rgba(10, 12, 20, 0.14),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.26),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.40);
   }
 
   .sd-lg-dark .sd-lg-panel .sd-lg-optic-bg {
-    background: rgba(14, 17, 28, 0.56);
-    -webkit-backdrop-filter: blur(18px) saturate(185%);
-    backdrop-filter: blur(18px) saturate(185%);
+    background: linear-gradient(165deg, rgba(22, 28, 44, 0.42) 0%, rgba(14, 18, 30, 0.38) 100%);
+    -webkit-backdrop-filter: blur(22px) saturate(235%) brightness(1.08);
+    backdrop-filter: blur(22px) saturate(235%) brightness(1.08);
     box-shadow:
-      0 42px 104px -22px rgba(0, 0, 0, 0.86),
-      0 8px 24px rgba(0, 0, 0, 0.48),
-      inset 0 1px 1.5px rgba(255, 255, 255, 0.14),
-      inset 0 -2px 3px rgba(0, 0, 0, 0.58);
+      0 34px 86px -20px rgba(0, 0, 0, 0.64),
+      0 8px 22px rgba(0, 0, 0, 0.28),
+      0 0 0 1px rgba(10, 12, 20, 0.15),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.28),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.40);
   }
 
-  /* ── DARK POLARITY — Real Chromium SVG Snell Liquid Glass (V7) ───────── */
-  /* Unprefixed backdrop-filter ONLY (Chromium ignores -webkit-backdrop-filter: url(#...)) */
+  /* ── DARK / SPLIT POLARITY — Fast 0.25x 3-Node Chromium Snell Refraction */
+  /* Unprefixed backdrop-filter ONLY so LightningCSS never strips it! */
   .sd-lg-dark[data-lg-pill-svg="ready"] .sd-lg-bar .sd-lg-optic-bg {
-    background: rgba(14, 17, 28, 0.24);
     backdrop-filter: url(#sd-lg-pill-dark);
-    box-shadow:
-      0 24px 56px -14px rgba(0, 0, 0, 0.82),
-      0 4px 12px rgba(0, 0, 0, 0.44),
-      inset 0 1px 1px rgba(255, 255, 255, 0.14),
-      inset 0 -1px 2px rgba(0, 0, 0, 0.52);
   }
 
   .sd-lg-dark[data-lg-panel-svg="ready"] .sd-lg-panel .sd-lg-optic-bg {
-    background: rgba(14, 17, 28, 0.30);
     backdrop-filter: url(#sd-lg-panel-dark);
-    box-shadow:
-      0 42px 104px -22px rgba(0, 0, 0, 0.86),
-      0 8px 24px rgba(0, 0, 0, 0.48),
-      inset 0 1px 1.5px rgba(255, 255, 255, 0.12),
-      inset 0 -2px 3px rgba(0, 0, 0, 0.58);
   }
 
   /* ── LIGHT POLARITY — CSS Fallback (Safari/Firefox/Pre-idle) ─────────── */
   .sd-lg-light .sd-lg-bar .sd-lg-optic-bg {
-    background: rgba(255, 255, 255, 0.56);
-    -webkit-backdrop-filter: blur(14px) saturate(170%);
-    backdrop-filter: blur(14px) saturate(170%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(250, 251, 255, 0.76) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(185%);
+    backdrop-filter: blur(18px) saturate(185%);
     box-shadow:
-      0 20px 46px -14px rgba(22, 20, 14, 0.16),
-      0 2px 8px rgba(22, 20, 14, 0.06),
-      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.94),
-      inset 0 -1px 2px rgba(22, 20, 14, 0.07);
+      0 16px 38px -12px rgba(22, 20, 14, 0.18),
+      0 2px 8px rgba(22, 20, 14, 0.08),
+      0 0 0 1px rgba(22, 20, 14, 0.09),
+      inset 0 1.5px 0 #FFFFFF,
+      inset 0 -1px 2px rgba(22, 20, 14, 0.06);
   }
 
   .sd-lg-light .sd-lg-panel .sd-lg-optic-bg {
-    background: rgba(255, 255, 255, 0.66);
-    -webkit-backdrop-filter: blur(18px) saturate(175%);
-    backdrop-filter: blur(18px) saturate(175%);
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.82) 0%, rgba(248, 250, 255, 0.74) 100%);
+    -webkit-backdrop-filter: blur(22px) saturate(195%);
+    backdrop-filter: blur(22px) saturate(195%);
     box-shadow:
-      0 38px 92px -22px rgba(22, 20, 14, 0.19),
-      0 6px 18px rgba(22, 20, 14, 0.07),
-      inset 0 2px 2px rgba(255, 255, 255, 0.94),
+      0 32px 80px -20px rgba(22, 20, 14, 0.22),
+      0 6px 18px rgba(22, 20, 14, 0.08),
+      0 0 0 1px rgba(22, 20, 14, 0.08),
+      inset 0 2px 1px #FFFFFF,
       inset 0 -2px 3px rgba(22, 20, 14, 0.07);
   }
 
-  /* ── LIGHT POLARITY — Real Chromium SVG Snell Liquid Glass (V7) ──────── */
+  /* ── LIGHT POLARITY — Fast 0.25x 3-Node Chromium Snell Refraction ────── */
   .sd-lg-light[data-lg-pill-svg="ready"] .sd-lg-bar .sd-lg-optic-bg {
-    background: rgba(255, 255, 255, 0.34);
+    background: rgba(255, 255, 255, 0.56);
     backdrop-filter: url(#sd-lg-pill-light);
   }
 
   .sd-lg-light[data-lg-panel-svg="ready"] .sd-lg-panel .sd-lg-optic-bg {
-    background: rgba(255, 255, 255, 0.44);
+    background: rgba(255, 255, 255, 0.48);
     backdrop-filter: url(#sd-lg-panel-light);
   }
 
-  /* ── Wet Convex Dome Reflection ──────────────────────────────────────── */
-  .sd-lg-dark .sd-lg-wet-dome {
+  /* ── Specular Rim & Wet Meniscus Sheen ───────────────────────────────── */
+  .sd-lg-dark .sd-lg-bevel-rim {
     background: linear-gradient(
-      174deg,
-      rgba(255, 255, 255, 0.075) 0%,
-      rgba(255, 255, 255, 0.02) 22%,
-      transparent 40%,
-      transparent 82%,
-      rgba(147, 197, 253, 0.04) 100%
+      136deg,
+      rgba(235, 245, 255, 0.42) 0%,
+      rgba(190, 220, 255, 0.14) 20%,
+      rgba(255, 255, 255, 0.02) 48%,
+      rgba(255, 255, 255, 0.03) 76%,
+      color-mix(in srgb, var(--spot-c, #38BDF8) 42%, rgba(255, 255, 255, 0.14)) 100%
     );
   }
 
-  .sd-lg-light .sd-lg-wet-dome {
+  .sd-lg-light .sd-lg-bevel-rim {
     background: linear-gradient(
-      174deg,
-      rgba(255, 255, 255, 0.56) 0%,
-      rgba(255, 255, 255, 0.14) 24%,
-      transparent 42%,
-      transparent 84%,
-      rgba(0, 153, 255, 0.07) 100%
+      136deg,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(255, 255, 255, 0.45) 26%,
+      rgba(255, 255, 255, 0.08) 54%,
+      color-mix(in srgb, var(--spot-c, #2F6BFF) 30%, rgba(255, 255, 255, 0.7)) 100%
     );
+  }
+
+  .sd-lg-dark .sd-lg-wet-dome {
+    background:
+      radial-gradient(ellipse 48% 54% at 92% 24%, color-mix(in srgb, var(--spot-c, #2F6BFF) 22%, transparent) 0%, transparent 72%),
+      radial-gradient(ellipse 40% 44% at 10% 12%, rgba(255, 255, 255, 0.08) 0%, transparent 64%),
+      linear-gradient(176deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 22%, transparent 40%);
+  }
+
+  .sd-lg-light .sd-lg-wet-dome {
+    background:
+      radial-gradient(ellipse 46% 52% at 92% 24%, color-mix(in srgb, var(--spot-c, #2F6BFF) 12%, transparent) 0%, transparent 72%),
+      linear-gradient(176deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.16) 22%, transparent 40%);
   }
 
   /* ── Top Floating Pill Header (Overrides Mobile Dark Slab on >= 768px) ─ */
@@ -162,7 +185,7 @@
     width: 100%;
     max-width: 1060px !important;
     border-radius: 999px !important;
-    padding: 8px 10px 8px 18px !important;
+    padding: 6px 8px 6px 16px !important;
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
@@ -207,32 +230,33 @@
     font-weight: 600;
     line-height: 1.2;
     white-space: nowrap;
-    color: rgba(242, 246, 255, 0.88);
+    color: rgba(244, 247, 255, 0.94);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
     background: transparent;
     border: none;
     cursor: pointer;
-    transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    transition: background 0.14s ease, color 0.14s ease;
   }
 
   @media (min-width: 1024px) {
     .sd-lg-nav-btn {
-      gap: 6px;
-      padding: 8px 14px;
+      padding: 7px 13px;
       font-size: 13px;
     }
   }
 
   .sd-lg-light .sd-lg-nav-btn {
-    color: rgba(16, 18, 26, 0.82);
+    color: rgba(16, 18, 26, 0.86);
+    text-shadow: none;
   }
 
   .sd-lg-nav-btn:hover {
-    background: color-mix(in srgb, var(--accent) 20%, rgba(255, 255, 255, 0.06));
+    background: color-mix(in srgb, var(--accent) 24%, rgba(255, 255, 255, 0.08));
     color: #FFFFFF;
   }
 
   .sd-lg-light .sd-lg-nav-btn:hover {
-    background: color-mix(in srgb, var(--accent) 14%, rgba(255, 255, 255, 0.5));
+    background: color-mix(in srgb, var(--accent) 16%, rgba(255, 255, 255, 0.6));
     color: #090B10;
   }
 
@@ -252,16 +276,16 @@
   .sd-lg-light .sd-lg-nav-btn.is-active {
     background: linear-gradient(180deg, var(--accent2) 0%, var(--accent) 55%, var(--accent3) 100%);
     color: var(--accent-ink);
+    text-shadow: none;
     font-weight: 700;
     box-shadow:
-      0 8px 22px -6px color-mix(in srgb, var(--accent) 70%, transparent),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
-      inset 0 -1.5px 2px rgba(0, 0, 0, 0.14);
+      0 8px 20px -6px color-mix(in srgb, var(--accent) 70%, transparent),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
   }
 
   .sd-lg-chev {
-    opacity: 0.58;
-    transition: transform 0.18s ease, opacity 0.18s ease;
+    opacity: 0.62;
+    transition: transform 0.15s ease, opacity 0.15s ease;
   }
 
   .sd-lg-nav-btn.is-active .sd-lg-chev {
@@ -272,26 +296,25 @@
   .sd-lg-right {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
   }
 
   .sd-lg-cmd {
     display: none;
     align-items: center;
-    padding: 7px 13px;
+    padding: 6px 12px;
     border-radius: 999px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 100%);
+    background: rgba(255, 255, 255, 0.09);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      inset 0 -1px 1px rgba(0, 0, 0, 0.35),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     font-family: var(--sd-lg-mono);
-    font-size: 11.5px;
+    font-size: 11px;
     line-height: 1.2;
-    color: rgba(242, 246, 255, 0.88);
+    color: rgba(244, 247, 255, 0.9);
     cursor: pointer;
     border: none;
-    transition: background 0.15s ease;
+    transition: background 0.14s ease;
   }
 
   @media (min-width: 1024px) {
@@ -305,23 +328,18 @@
   }
 
   .sd-lg-light .sd-lg-cmd {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(244, 246, 252, 0.68) 100%);
+    background: rgba(255, 255, 255, 0.92);
     box-shadow:
       0 2px 6px rgba(18, 20, 26, 0.06),
-      inset 0 1px 0 #FFFFFF,
-      inset 0 0 0 1px rgba(18, 20, 26, 0.09);
+      inset 0 0 0 1px rgba(18, 20, 26, 0.1);
     color: #161820;
-  }
-
-  .sd-lg-light .sd-lg-cmd:hover {
-    background: #FFFFFF;
   }
 
   .sd-lg-cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 8px 16px;
+    padding: 7px 15px;
     border-radius: 999px;
     background: linear-gradient(180deg, #FFFFFF 0%, #E6ECF5 100%);
     color: #0B0D14;
@@ -332,16 +350,13 @@
     border: none;
     cursor: pointer;
     box-shadow:
-      0 8px 20px -6px rgba(0, 0, 0, 0.52),
-      inset 0 1.5px 0 #FFFFFF,
-      inset 0 -1.5px 2px rgba(15, 23, 42, 0.14);
-    transition: transform 0.15s ease;
+      0 6px 16px -6px rgba(0, 0, 0, 0.45),
+      inset 0 1.5px 0 #FFFFFF;
   }
 
   @media (min-width: 1024px) {
     .sd-lg-cta {
-      padding: 8px 18px;
-      font-size: 13px;
+      padding: 7px 16px;
     }
   }
 
@@ -349,100 +364,73 @@
     background: linear-gradient(180deg, #252A38 0%, #0E111A 100%);
     color: #FFFFFF;
     box-shadow:
-      0 10px 22px -6px rgba(14, 17, 26, 0.38),
+      0 8px 18px -6px rgba(14, 17, 26, 0.36),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.22);
   }
 
-  .sd-lg-cta:hover {
-    transform: translateY(-1px);
-  }
-
-  /* ── Mega-Panel Hover Bridge & Shell ─────────────────────────────────── */
+  /* ── Mega-Panel Shell (ZERO animation -> Frame-0 instant Liquid Glass!) ─ */
   .sd-lg-panel-bridge {
     width: 100%;
     max-width: 1216px;
-    padding-top: 14px;
+    padding-top: 10px;
     pointer-events: auto;
   }
 
   .sd-lg-panel {
     width: 100%;
-    border-radius: 28px;
+    border-radius: 26px;
     overflow: hidden;
-    animation: sdLgDrop 0.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  }
-
-  @keyframes sdLgDrop {
-    from {
-      opacity: 0;
-      transform: translateY(-8px) scale(0.99);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .sd-lg-panel {
-      animation: none;
-    }
   }
 
   .sd-lg-layout {
     position: relative;
     z-index: 2;
     display: grid;
-    grid-template-columns: 188px 1fr;
-    min-height: 460px;
-    max-height: calc(100dvh - 102px);
+    grid-template-columns: 184px 1fr;
+    align-items: stretch;
+    max-height: calc(100dvh - 82px);
     overflow-y: auto;
-  }
-
-  .sd-lg-layout.compact-layout {
-    min-height: 408px;
   }
 
   @media (min-width: 960px) {
     .sd-lg-layout {
-      grid-template-columns: 204px 1fr 252px;
-      min-height: 540px;
+      grid-template-columns: 196px 1fr 264px;
     }
   }
 
   @media (min-width: 1160px) {
     .sd-lg-layout {
-      grid-template-columns: 222px 1fr 282px;
-      min-height: 558px;
+      grid-template-columns: 206px 1fr 292px;
     }
   }
 
   /* ── Left Rail ───────────────────────────────────────────────────────── */
   .sd-lg-rail {
-    padding: 20px 14px;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-    background: transparent;
+    padding: 15px 12px;
+    border-right: 1px solid rgba(255, 255, 255, 0.09);
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 3px;
   }
 
   .sd-lg-light .sd-lg-rail {
-    border-right-color: rgba(16, 18, 26, 0.08);
+    border-right-color: rgba(16, 18, 26, 0.09);
   }
 
   .sd-lg-rail-label {
     font-family: var(--sd-lg-mono);
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(242, 246, 255, 0.56);
-    padding: 2px 10px 8px;
+    color: rgba(242, 246, 255, 0.62);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    padding: 2px 9px 6px;
   }
 
   .sd-lg-light .sd-lg-rail-label {
     color: rgba(20, 22, 30, 0.56);
+    text-shadow: none;
   }
 
   .sd-lg-cat-btn {
@@ -450,79 +438,78 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    padding: 9px 11px;
-    border-radius: 12px;
-    font-size: 13px;
+    padding: 7px 9px;
+    border-radius: 10px;
+    font-size: 12.5px;
     font-weight: 600;
-    line-height: 1.25;
-    color: rgba(245, 248, 255, 0.92);
+    line-height: 1.22;
+    color: rgba(248, 250, 255, 0.96);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.48);
     background: transparent;
     border: none;
     cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
     text-align: left;
+    transition: background 0.14s ease, color 0.14s ease;
   }
 
   .sd-lg-light .sd-lg-cat-btn {
     color: #10131C;
+    text-shadow: none;
   }
 
   .sd-lg-cat-left {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     min-width: 0;
   }
 
   .sd-lg-cat-swatch {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     flex-shrink: 0;
     border-radius: 3px;
     background: linear-gradient(180deg, var(--cat-color2) 0%, var(--cat-color) 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
   }
 
   .sd-lg-cat-count {
     font-family: var(--sd-lg-mono);
-    font-size: 10.5px;
+    font-size: 10px;
     flex-shrink: 0;
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.08);
-    color: rgba(242, 246, 255, 0.74);
+    padding: 1.5px 5.5px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.09);
+    color: rgba(242, 246, 255, 0.78);
   }
 
   .sd-lg-light .sd-lg-cat-count {
     background: rgba(16, 18, 26, 0.07);
-    color: rgba(16, 18, 26, 0.72);
+    color: rgba(16, 18, 26, 0.74);
   }
 
   .sd-lg-cat-btn:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.09);
     color: #FFFFFF;
   }
 
   .sd-lg-light .sd-lg-cat-btn:hover {
-    background: rgba(255, 255, 255, 0.74);
-    color: #0A0C12;
+    background: rgba(255, 255, 255, 0.76);
   }
 
   .sd-lg-dark .sd-lg-cat-btn.active,
   .sd-lg-light .sd-lg-cat-btn.active {
     background: linear-gradient(180deg, var(--cat-color2) 0%, var(--cat-color) 56%, var(--cat-color3) 100%);
     color: var(--cat-ink);
+    text-shadow: none;
     font-weight: 700;
     box-shadow:
-      0 10px 22px -8px color-mix(in srgb, var(--cat-color) 70%, transparent),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
-      inset 0 -1.5px 2px rgba(0, 0, 0, 0.14);
+      0 8px 18px -6px color-mix(in srgb, var(--cat-color) 65%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
   }
 
   .sd-lg-dark .sd-lg-cat-btn.active .sd-lg-cat-swatch,
   .sd-lg-light .sd-lg-cat-btn.active .sd-lg-cat-swatch {
     background: var(--cat-ink);
-    box-shadow: none;
   }
 
   .sd-lg-dark .sd-lg-cat-btn.active .sd-lg-cat-count,
@@ -532,37 +519,34 @@
     font-weight: 700;
   }
 
-  /* ── Left Info Capsule (Home & About Me) — 100% Manrope ──────────────── */
+  /* ── Left Info Capsule (Home & About Me) ─────────────────────────────── */
   .sd-lg-rail-card {
-    padding: 15px 14px;
-    border-radius: 16px;
+    padding: 13px 12px;
+    border-radius: 14px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
 
   .sd-lg-dark .sd-lg-rail-card {
-    background: linear-gradient(160deg, rgba(18, 22, 34, 0.74) 0%, rgba(10, 12, 20, 0.66) 100%);
+    background: rgba(10, 12, 20, 0.56);
     box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.14),
-      inset 0 -1px 2px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
       inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   }
 
   .sd-lg-light .sd-lg-rail-card {
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.82) 100%);
+    background: rgba(255, 255, 255, 0.92);
     box-shadow:
-      0 8px 20px -10px rgba(20, 18, 12, 0.10),
-      inset 0 1.5px 1px #FFFFFF,
-      inset 0 -1px 1.5px rgba(20, 18, 12, 0.05),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.88);
+      0 6px 16px -8px rgba(20, 18, 12, 0.1),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.9);
   }
 
   .sd-lg-rail-heading {
     font-family: var(--sd-lg-sans);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
-    line-height: 1.35;
+    line-height: 1.3;
     letter-spacing: -0.02em;
     color: #FFFFFF;
   }
@@ -573,11 +557,10 @@
 
   .sd-lg-rail-subnote {
     font-family: var(--sd-lg-sans);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 500;
-    line-height: 1.42;
+    line-height: 1.38;
     color: rgba(242, 246, 255, 0.68);
-    margin-top: -3px;
   }
 
   .sd-lg-light .sd-lg-rail-subnote {
@@ -587,9 +570,9 @@
   .sd-lg-rail-stats {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding-top: 8px;
-    border-top: 1px solid rgba(255, 255, 255, 0.075);
+    gap: 5px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .sd-lg-light .sd-lg-rail-stats {
@@ -601,14 +584,14 @@
     justify-content: space-between;
     align-items: center;
     font-family: var(--sd-lg-sans);
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 500;
-    color: rgba(242, 246, 255, 0.64);
+    color: rgba(242, 246, 255, 0.68);
   }
 
   .sd-lg-rail-stat strong {
     font-family: var(--sd-lg-mono);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 500;
     color: #FFFFFF;
   }
@@ -623,11 +606,11 @@
 
   .sd-lg-rail-foot {
     margin-top: auto;
-    padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.075);
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
 
   .sd-lg-light .sd-lg-rail-foot {
@@ -638,54 +621,43 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 13px;
-    border-radius: 12px;
+    padding: 8px 11px;
+    border-radius: 10px;
     background: linear-gradient(180deg, #FFFFFF 0%, #E6ECF5 100%);
     color: #0B0D14;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 800;
     line-height: 1.2;
     border: none;
     cursor: pointer;
     box-shadow:
-      0 8px 20px -8px rgba(0, 0, 0, 0.45),
-      inset 0 1.5px 0 #FFFFFF;
-    transition: transform 0.15s ease;
+      0 6px 14px -6px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 #FFFFFF;
   }
 
   .sd-lg-light .sd-lg-all-btn {
     background: linear-gradient(180deg, #252A38 0%, #0E111A 100%);
     color: #FFFFFF;
     box-shadow:
-      0 8px 18px -8px rgba(14, 17, 26, 0.36),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.22);
-  }
-
-  .sd-lg-all-btn:hover {
-    transform: translateY(-1px);
+      0 6px 14px -6px rgba(14, 17, 26, 0.36),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
 
   .sd-lg-play-pill {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 9px 13px;
-    border-radius: 12px;
+    padding: 8px 11px;
+    border-radius: 10px;
     background: linear-gradient(180deg, #FFF35C 0%, #FFD600 56%, #FFB300 100%);
     color: #140F00;
     font-family: var(--sd-lg-sans);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 800;
     line-height: 1.2;
     box-shadow:
-      0 10px 22px -8px rgba(255, 208, 0, 0.55),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.88),
-      inset 0 -1.5px 2px rgba(200, 110, 0, 0.22);
-    transition: transform 0.15s ease;
-  }
-
-  .sd-lg-play-pill:hover {
-    transform: translateY(-1px);
+      0 8px 18px -6px rgba(255, 208, 0, 0.5),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
   }
 
   .sd-lg-play-label {
@@ -694,12 +666,12 @@
     gap: 6px;
   }
 
-  /* ── Center Bento Canvas ─────────────────────────────────────────────── */
+  /* ── Center Bento Canvas (Fits all 21 cards in <= 474px height!) ─────── */
   .sd-lg-center {
-    padding: 20px 22px 22px;
+    padding: 15px 18px 16px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
     min-width: 0;
   }
 
@@ -707,56 +679,56 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
   }
 
   .sd-lg-center-title-wrap {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     min-width: 0;
   }
 
   .sd-lg-center-title {
     font-family: var(--sd-lg-sans);
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -0.03em;
     color: #FFFFFF;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.52);
   }
 
   .sd-lg-light .sd-lg-center-title {
     color: #0F1218;
-    text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+    text-shadow: none;
   }
 
   .sd-lg-center-subtitle {
     font-family: var(--sd-lg-sans);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     line-height: 1.2;
-    color: rgba(242, 246, 255, 0.82);
-    padding-left: 10px;
-    border-left: 1px solid rgba(255, 255, 255, 0.22);
+    color: rgba(245, 248, 255, 0.88);
     text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+    padding-left: 9px;
+    border-left: 1px solid rgba(255, 255, 255, 0.26);
   }
 
   .sd-lg-light .sd-lg-center-subtitle {
-    color: rgba(18, 22, 30, 0.78);
+    color: rgba(18, 22, 30, 0.72);
+    text-shadow: none;
     border-left-color: rgba(16, 18, 26, 0.2);
-    text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85);
   }
 
   .sd-lg-center-count {
     font-family: var(--sd-lg-mono);
-    font-size: 10.5px;
+    font-size: 10px;
     letter-spacing: 0.08em;
-    color: rgba(242, 246, 255, 0.64);
-    padding: 4px 10px;
+    color: rgba(242, 246, 255, 0.72);
+    padding: 3px 9px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.09);
     white-space: nowrap;
   }
 
@@ -768,7 +740,7 @@
   .sd-lg-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 7px;
   }
 
   @media (min-width: 1060px) {
@@ -777,15 +749,23 @@
     }
   }
 
-  /* ── Pearlescent Light-White Cards (Locked — Both Dark & Light Pages) ── */
+  .sd-lg-grid.is-spacious {
+    gap: 10px;
+  }
+
+  .sd-lg-grid.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* ── Pearlescent Light-White Cards (Locked — Instant Hover, Zero Motion) */
   .sd-lg-card {
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 6px;
-    padding: 12px 14px;
-    border-radius: 16px;
+    gap: 3px;
+    padding: 8px 11px;
+    border-radius: 13px;
     text-align: left;
     overflow: hidden;
     color: #0D1017;
@@ -793,43 +773,33 @@
     border: none;
     background: linear-gradient(
       162deg,
-      rgba(255, 255, 255, 0.94) 0%,
-      rgba(247, 249, 253, 0.86) 54%,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(247, 249, 253, 0.88) 56%,
       color-mix(in srgb, var(--item-c) 11%, rgba(255, 255, 255, 0.92)) 100%
     );
     box-shadow:
-      0 12px 26px -14px rgba(0, 0, 0, 0.45),
-      0 2px 5px rgba(0, 0, 0, 0.14),
-      inset 0 2px 1.5px #FFFFFF,
-      inset 0 -5px 12px -7px color-mix(in srgb, var(--item-c) 44%, transparent),
-      inset 0 -1px 1.5px rgba(15, 23, 42, 0.08),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.85);
-    transition:
-      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-      background 0.18s ease,
-      box-shadow 0.18s ease;
+      0 8px 18px -10px rgba(0, 0, 0, 0.42),
+      0 1.5px 4px rgba(0, 0, 0, 0.14),
+      inset 0 1.5px 1px #FFFFFF,
+      inset 0 -4px 10px -6px color-mix(in srgb, var(--item-c) 46%, transparent),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.88);
+    transition: background 0.14s ease, box-shadow 0.14s ease, color 0.12s ease;
   }
 
   .sd-lg-light .sd-lg-card {
-    background: linear-gradient(
-      162deg,
-      rgba(255, 255, 255, 0.96) 0%,
-      rgba(255, 255, 255, 0.88) 54%,
-      color-mix(in srgb, var(--item-c) 10%, rgba(255, 255, 255, 0.92)) 100%
-    );
     box-shadow:
-      0 12px 26px -14px rgba(22, 20, 14, 0.14),
-      0 2px 5px rgba(22, 20, 14, 0.05),
-      inset 0 2px 1.5px #FFFFFF,
-      inset 0 -5px 12px -7px color-mix(in srgb, var(--item-c) 34%, transparent),
-      inset 0 -1px 1.5px rgba(22, 20, 14, 0.06),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.90);
+      0 8px 18px -10px rgba(22, 20, 14, 0.16),
+      0 1.5px 4px rgba(22, 20, 14, 0.06),
+      inset 0 1.5px 1px #FFFFFF,
+      inset 0 -4px 10px -6px color-mix(in srgb, var(--item-c) 36%, transparent),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.92);
   }
 
   .sd-lg-card.sd-lg-card-lg {
-    padding: 16px 17px;
-    min-height: 112px;
-    border-radius: 18px;
+    padding: 13px 15px;
+    min-height: 92px;
+    gap: 6px;
+    border-radius: 16px;
   }
 
   .sd-lg-card::before {
@@ -840,8 +810,8 @@
     pointer-events: none;
     background: linear-gradient(
       170deg,
-      rgba(255, 255, 255, 0.78) 0%,
-      rgba(255, 255, 255, 0.22) 34%,
+      rgba(255, 255, 255, 0.65) 0%,
+      rgba(255, 255, 255, 0.14) 32%,
       transparent 48%
     );
     z-index: 1;
@@ -856,97 +826,94 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
   }
 
   .sd-lg-card-name {
     font-family: var(--sd-lg-sans);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 800;
     letter-spacing: -0.015em;
     color: #0D1017;
-    line-height: 1.22;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .sd-lg-card.sd-lg-card-lg .sd-lg-card-name {
-    font-size: 16px;
+    font-size: 15px;
     letter-spacing: -0.02em;
   }
 
   .sd-lg-card-tag {
     font-family: var(--sd-lg-mono);
-    font-size: 9px;
+    font-size: 8.5px;
     font-weight: 700;
     line-height: 1.2;
-    letter-spacing: 0.06em;
-    padding: 2.5px 7px;
-    border-radius: 6px;
+    letter-spacing: 0.05em;
+    padding: 2px 6px;
+    border-radius: 5px;
     background: linear-gradient(180deg, var(--item-c2) 0%, var(--item-c) 100%);
     color: var(--item-ink);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      0 3px 8px -3px color-mix(in srgb, var(--item-c) 60%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
     white-space: nowrap;
     flex-shrink: 0;
   }
 
   .sd-lg-card-desc {
     font-family: var(--sd-lg-sans);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 500;
-    line-height: 1.38;
+    line-height: 1.32;
     color: #424857;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
 
   .sd-lg-card.sd-lg-card-lg .sd-lg-card-desc {
-    font-size: 12.5px;
-    line-height: 1.45;
-    margin-top: 4px;
-    -webkit-line-clamp: 3;
+    font-size: 12px;
+    line-height: 1.42;
+    -webkit-line-clamp: 2;
   }
 
-  /* Active / Hovered Card — Pure Vivid Illuminated Jewel Crystal */
-  .sd-lg-dark .sd-lg-card:hover,
   .sd-lg-dark .sd-lg-card.is-focused,
-  .sd-lg-light .sd-lg-card:hover,
-  .sd-lg-light .sd-lg-card.is-focused {
-    transform: translateY(-2px);
+  .sd-lg-dark .sd-lg-card:hover,
+  .sd-lg-light .sd-lg-card.is-focused,
+  .sd-lg-light .sd-lg-card:hover {
     background: linear-gradient(156deg, var(--item-c2) 0%, var(--item-c) 52%, var(--item-c3) 100%);
     color: var(--item-ink);
     box-shadow:
-      0 18px 34px -12px color-mix(in srgb, var(--item-c) 70%, rgba(0, 0, 0, 0.25)),
+      0 14px 28px -10px color-mix(in srgb, var(--item-c) 72%, rgba(0, 0, 0, 0.28)),
       inset 0 2px 1.5px rgba(255, 255, 255, 0.72),
       inset 0 -2px 3px rgba(0, 0, 0, 0.14);
   }
 
-  .sd-lg-card:hover .sd-lg-card-name,
-  .sd-lg-card.is-focused .sd-lg-card-name {
+  .sd-lg-card.is-focused .sd-lg-card-name,
+  .sd-lg-card:hover .sd-lg-card-name {
     color: var(--item-ink);
   }
 
-  .sd-lg-card:hover .sd-lg-card-desc,
-  .sd-lg-card.is-focused .sd-lg-card-desc {
+  .sd-lg-card.is-focused .sd-lg-card-desc,
+  .sd-lg-card:hover .sd-lg-card-desc {
     color: color-mix(in srgb, var(--item-ink) 88%, transparent);
     font-weight: 600;
   }
 
-  .sd-lg-card:hover .sd-lg-card-tag,
-  .sd-lg-card.is-focused .sd-lg-card-tag {
+  .sd-lg-card.is-focused .sd-lg-card-tag,
+  .sd-lg-card:hover .sd-lg-card-tag {
     background: var(--item-ink);
     color: var(--item-c2);
     box-shadow: none;
   }
 
-  /* ── Right Live Spotlight Crystal Card ───────────────────────────────── */
+  /* ── Right High-Signal Spotlight Card (Real Proof + Stack Chips) ─────── */
   .sd-lg-spotlight {
     display: none;
-    padding: 20px 18px;
-    border-left: 1px solid rgba(255, 255, 255, 0.08);
-    background: transparent;
+    padding: 15px 15px 15px 14px;
+    border-left: 1px solid rgba(255, 255, 255, 0.09);
     flex-direction: column;
   }
 
@@ -957,26 +924,26 @@
   }
 
   .sd-lg-light .sd-lg-spotlight {
-    border-left-color: rgba(16, 18, 26, 0.08);
+    border-left-color: rgba(16, 18, 26, 0.09);
   }
 
   .sd-lg-spot-card {
     position: relative;
     flex: 1;
-    border-radius: 22px;
-    padding: 20px;
+    border-radius: 20px;
+    padding: 16px 17px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 12px;
     overflow: hidden;
     color: var(--spot-ink);
     background: linear-gradient(156deg, var(--spot-c2) 0%, var(--spot-c) 52%, var(--spot-c3) 100%);
     box-shadow:
-      0 24px 50px -16px color-mix(in srgb, var(--spot-c) 65%, rgba(0, 0, 0, 0.35)),
-      inset 0 2px 2px rgba(255, 255, 255, 0.68),
-      inset 0 -3px 6px rgba(0, 0, 0, 0.14),
-      inset 1.5px 0 2px rgba(255, 255, 255, 0.38);
-    transition: background 0.22s ease, color 0.18s ease;
+      0 20px 44px -14px color-mix(in srgb, var(--spot-c) 65%, rgba(0, 0, 0, 0.35)),
+      inset 0 2px 1.5px rgba(255, 255, 255, 0.68),
+      inset 0 -3px 5px rgba(0, 0, 0, 0.14);
+    transition: background 0.18s ease, color 0.14s ease;
   }
 
   .sd-lg-spot-card::before {
@@ -987,11 +954,9 @@
     pointer-events: none;
     background: linear-gradient(
       144deg,
-      rgba(255, 255, 255, 0.46) 0%,
-      rgba(255, 255, 255, 0.12) 24%,
-      transparent 45%,
-      transparent 78%,
-      rgba(255, 255, 255, 0.18) 100%
+      rgba(255, 255, 255, 0.44) 0%,
+      rgba(255, 255, 255, 0.10) 24%,
+      transparent 46%
     );
     z-index: 1;
   }
@@ -1004,85 +969,104 @@
   .sd-lg-spot-kicker {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
     font-family: var(--sd-lg-mono);
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    padding: 4.5px 10px;
-    border-radius: 8px;
+    padding: 4px 9px;
+    border-radius: 7px;
     background: rgba(255, 255, 255, 0.34);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
     color: var(--spot-ink);
-    align-self: flex-start;
-  }
-
-  .sd-lg-spot-body {
-    margin: 18px 0;
   }
 
   .sd-lg-spot-title {
+    margin-top: 10px;
     font-family: var(--sd-lg-sans);
-    font-size: 25px;
+    font-size: 21px;
     font-weight: 800;
-    line-height: 1.1;
+    line-height: 1.12;
     letter-spacing: -0.03em;
     color: var(--spot-ink);
   }
 
   .sd-lg-spot-desc {
-    margin-top: 10px;
+    margin-top: 6px;
     font-family: var(--sd-lg-sans);
-    font-size: 13px;
-    line-height: 1.5;
+    font-size: 12px;
+    line-height: 1.44;
     font-weight: 600;
     color: color-mix(in srgb, var(--spot-ink) 88%, transparent);
   }
 
-  .sd-lg-spot-meta {
-    margin-top: 18px;
-    padding: 13px 14px;
-    border-radius: 14px;
+  .sd-lg-spot-proof {
+    margin-top: 11px;
+    padding: 11px 12px;
+    border-radius: 13px;
     background: rgba(255, 255, 255, 0.34);
     box-shadow:
       inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
-      0 6px 16px rgba(0, 0, 0, 0.07);
+      0 6px 14px rgba(0, 0, 0, 0.06);
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
 
-  .sd-lg-spot-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+  .sd-lg-proof-label {
     font-family: var(--sd-lg-mono);
-    font-size: 10.5px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--spot-ink) 74%, transparent);
+  }
+
+  .sd-lg-proof-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sd-lg-proof-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-family: var(--sd-lg-sans);
+    font-size: 11.5px;
+    line-height: 1.35;
     font-weight: 600;
-    line-height: 1.25;
     color: var(--spot-ink);
   }
 
-  .sd-lg-spot-route {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .sd-lg-proof-list li::before {
+    content: "▸";
+    font-size: 10px;
+    line-height: 1.45;
+    opacity: 0.75;
+    flex-shrink: 0;
   }
 
-  .sd-lg-spot-swatches {
+  .sd-lg-spot-chips {
     display: flex;
-    gap: 6px;
-    margin-top: 4px;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 9px;
   }
 
-  .sd-lg-sw-pill {
-    height: 17px;
-    flex: 1;
+  .sd-lg-spot-chip {
+    font-family: var(--sd-lg-mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    padding: 3px 7px;
     border-radius: 6px;
-    border: 1.5px solid rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.38);
+    color: var(--spot-ink);
   }
 
   .sd-lg-spot-cta {
@@ -1090,23 +1074,18 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    padding: 12px 16px;
-    border-radius: 13px;
+    padding: 10px 14px;
+    border-radius: 12px;
     background: var(--spot-ink);
     color: var(--spot-c2);
     font-family: var(--sd-lg-sans);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 800;
     line-height: 1.2;
     border: none;
     cursor: pointer;
     box-shadow:
-      0 10px 24px -8px rgba(0, 0, 0, 0.32),
+      0 8px 20px -6px rgba(0, 0, 0, 0.32),
       inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    transition: transform 0.15s ease;
-  }
-
-  .sd-lg-spot-cta:hover {
-    transform: translateY(-1px);
   }
 }

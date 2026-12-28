@@ -1,18 +1,25 @@
 "use client";
 
-import { useState, useEffect, useRef, type CSSProperties, type MouseEvent } from "react";
+import {
+  useState,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  type CSSProperties,
+  type MouseEvent,
+} from "react";
 import Link from "next/link";
 import { CAREER_MODE_URL, PixelPad } from "@/components/ui/CareerModeButton";
+import type { DesktopMenuKey } from "./top-nav-config";
 import {
   ABOUT_LINKS,
   ALL_PORTFOLIO_ITEMS,
   HOME_SECTIONS,
   PORTFOLIO_CATEGORIES,
   type DesktopCardItem,
-  type DesktopMenuKey,
 } from "./desktop-nav-data";
 
-type Props = {
+export type DesktopMegaPanelProps = {
   activeMenu: DesktopMenuKey;
   onNavigate: (href: string) => void;
   onClose: () => void;
@@ -65,7 +72,7 @@ export default function DesktopMegaPanel({
   onMouseEnter,
   onMouseLeave,
   onPanelResize,
-}: Props) {
+}: DesktopMegaPanelProps) {
   const panelRef = useRef<HTMLDivElement>(null);
 
   const [cat, setCat] = useState<string>("all");
@@ -79,7 +86,7 @@ export default function DesktopMegaPanel({
     () => ABOUT_LINKS[1] // Profile default
   );
 
-  // Live Pune/NYC clocks — tick ONLY while the Home dropdown is visible.
+  // Live Pune/NYC clocks — tick ONLY while Home panel is open
   const [clocks, setClocks] = useState<{ ist: string; nyc: string }>(() => ({
     ist: formatClock("Asia/Kolkata"),
     nyc: formatClock("America/New_York"),
@@ -96,9 +103,8 @@ export default function DesktopMegaPanel({
     return () => window.clearInterval(id);
   }, [activeMenu]);
 
-  // Sync pixel-exact optical Snell bevel filter whenever panel size changes
-  // (menu switch, category filter change, or viewport resize).
-  useEffect(() => {
+  // Sync fast 0.25x Snell bezel filter synchronously BEFORE paint (Frame-0 glass!)
+  useLayoutEffect(() => {
     const el = panelRef.current;
     onPanelResize(el);
     if (!el || typeof ResizeObserver === "undefined") return;
@@ -111,8 +117,6 @@ export default function DesktopMegaPanel({
     e: MouseEvent<HTMLAnchorElement>,
     item: { href: string; external?: boolean; nativeLink?: boolean }
   ) => {
-    // Preserve native browser behavior for external tabs, nativeLink pages,
-    // and modifier clicks (Cmd/Ctrl/Shift/middle-click).
     if (
       item.external ||
       item.nativeLink ||
@@ -160,42 +164,29 @@ export default function DesktopMegaPanel({
     );
   };
 
-  const renderSpotlight = (
-    spot: DesktopCardItem,
-    kickerText: string,
-    routeLabel: string,
-    kindLabel: string
-  ) => {
+  const renderSpotlight = (spot: DesktopCardItem, kickerText: string) => {
     const href = resolveHref(spot);
     return (
       <aside className="sd-lg-spotlight">
         <div className="sd-lg-spot-card">
           <div>
             <span className="sd-lg-spot-kicker">{kickerText}</span>
-            <div className="sd-lg-spot-body">
-              <div className="sd-lg-spot-title">{spot.label}</div>
-              <p className="sd-lg-spot-desc">{spot.desc}</p>
-              <div className="sd-lg-spot-meta">
-                <div className="sd-lg-spot-row">
-                  <span>ROUTE</span>
-                  <span className="sd-lg-spot-route">
-                    {spot.external ? "EXTERNAL ↗" : routeLabel}
-                  </span>
-                </div>
-                <div className="sd-lg-spot-row">
-                  <span>COLOR</span>
-                  <span>{spot.color}</span>
-                </div>
-                <div className="sd-lg-spot-row">
-                  <span>TYPE</span>
-                  <span>{kindLabel}</span>
-                </div>
-                <div className="sd-lg-spot-swatches" aria-hidden="true">
-                  <span className="sd-lg-sw-pill" style={{ background: spot.color }} />
-                  <span className="sd-lg-sw-pill" style={{ background: "#111318" }} />
-                  <span className="sd-lg-sw-pill" style={{ background: "#FFFFFF" }} />
-                </div>
-              </div>
+            <div className="sd-lg-spot-title">{spot.label}</div>
+            <p className="sd-lg-spot-desc">{spot.desc}</p>
+            <div className="sd-lg-spot-proof">
+              <div className="sd-lg-proof-label">WHAT&apos;S INSIDE</div>
+              <ul className="sd-lg-proof-list">
+                {spot.proof.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="sd-lg-spot-chips">
+              {spot.chips.map((ch) => (
+                <span key={ch} className="sd-lg-spot-chip">
+                  {ch}
+                </span>
+              ))}
             </div>
           </div>
 
@@ -224,14 +215,14 @@ export default function DesktopMegaPanel({
       onClick={onClose}
     >
       <span className="sd-lg-play-label">
-        <PixelPad className="h-[9px] w-[15px] shrink-0" />
+        <PixelPad className="h-[8px] w-[14px] shrink-0" />
         <span>Play Career</span>
       </span>
       <span aria-hidden="true">↗</span>
     </a>
   );
 
-  // ── 1. PORTFOLIO PANEL (All 21 Shipped Builds) ─────────────────────────
+  // ── 1. PORTFOLIO PANEL (All 21 Shipped Builds — Fits 1366x640, Auto-Height!) ─
   if (activeMenu === "portfolio") {
     const activeCatObj = PORTFOLIO_CATEGORIES.find((c) => c.id === cat);
     const items: DesktopCardItem[] =
@@ -246,6 +237,13 @@ export default function DesktopMegaPanel({
     const spot = items.some((i) => i.href === portfolioSpot.href)
       ? portfolioSpot
       : items[0] ?? ALL_PORTFOLIO_ITEMS[0];
+
+    const isFiltered = cat !== "all";
+    const gridClass = isFiltered
+      ? items.length <= 4
+        ? "sd-lg-grid is-spacious cols-2"
+        : "sd-lg-grid is-spacious"
+      : "sd-lg-grid";
 
     const railCats = [
       {
@@ -294,12 +292,9 @@ export default function DesktopMegaPanel({
           role="region"
           aria-label="Portfolio menu"
         >
-          <div
-            key={`optic-${activeMenu}-${cat}`}
-            className="sd-lg-optic-bg"
-            aria-hidden="true"
-          />
+          <div key={`optic-${activeMenu}-${cat}`} className="sd-lg-optic-bg" aria-hidden="true" />
           <div className="sd-lg-wet-dome" aria-hidden="true" />
+          <div className="sd-lg-bevel-rim" aria-hidden="true" />
 
           <div className="sd-lg-layout">
             <aside className="sd-lg-rail">
@@ -358,19 +353,14 @@ export default function DesktopMegaPanel({
                 </div>
               </div>
 
-              <div className="sd-lg-grid">
+              <div className={gridClass}>
                 {items.map((it) =>
-                  renderCard(it, spot.href === it.href, setPortfolioSpot, false)
+                  renderCard(it, spot.href === it.href, setPortfolioSpot, isFiltered)
                 )}
               </div>
             </section>
 
-            {renderSpotlight(
-              spot,
-              `${spot.tag} · ${spot.catLabel ?? "SHIPPED"}`,
-              spot.href,
-              "BESPOKE PAGE"
-            )}
+            {renderSpotlight(spot, `${spot.tag} · ${spot.catLabel ?? "SHIPPED"}`)}
           </div>
         </div>
       </div>
@@ -393,14 +383,11 @@ export default function DesktopMegaPanel({
           role="region"
           aria-label="Homepage sections menu"
         >
-          <div
-            key={`optic-${activeMenu}-${cat}`}
-            className="sd-lg-optic-bg"
-            aria-hidden="true"
-          />
+          <div key={`optic-${activeMenu}`} className="sd-lg-optic-bg" aria-hidden="true" />
           <div className="sd-lg-wet-dome" aria-hidden="true" />
+          <div className="sd-lg-bevel-rim" aria-hidden="true" />
 
-          <div className="sd-lg-layout compact-layout">
+          <div className="sd-lg-layout">
             <aside className="sd-lg-rail">
               <div className="sd-lg-rail-label">HOMEPAGE</div>
               <div className="sd-lg-rail-card">
@@ -451,19 +438,14 @@ export default function DesktopMegaPanel({
                 <div className="sd-lg-center-count">07 ANCHORS</div>
               </div>
 
-              <div className="sd-lg-grid">
+              <div className="sd-lg-grid is-spacious">
                 {HOME_SECTIONS.map((h) =>
                   renderCard(h, spot.href === h.href, setHomeSpot, true)
                 )}
               </div>
             </section>
 
-            {renderSpotlight(
-              spot,
-              `SECTION ${spot.tag} · HOMEPAGE`,
-              spot.href === "/" ? "/" : `/${spot.href}`,
-              "ANCHOR"
-            )}
+            {renderSpotlight(spot, `SECTION ${spot.tag} · HOMEPAGE`)}
           </div>
         </div>
       </div>
@@ -485,14 +467,11 @@ export default function DesktopMegaPanel({
         role="region"
         aria-label="About Me menu"
       >
-        <div
-          key={`optic-${activeMenu}-${cat}`}
-          className="sd-lg-optic-bg"
-          aria-hidden="true"
-        />
+        <div key={`optic-${activeMenu}`} className="sd-lg-optic-bg" aria-hidden="true" />
         <div className="sd-lg-wet-dome" aria-hidden="true" />
+        <div className="sd-lg-bevel-rim" aria-hidden="true" />
 
-        <div className="sd-lg-layout compact-layout">
+        <div className="sd-lg-layout">
           <aside className="sd-lg-rail">
             <div className="sd-lg-rail-label">IDENTITY</div>
             <div className="sd-lg-rail-card">
@@ -543,14 +522,14 @@ export default function DesktopMegaPanel({
               <div className="sd-lg-center-count">06 PAGES</div>
             </div>
 
-            <div className="sd-lg-grid">
+            <div className="sd-lg-grid is-spacious">
               {ABOUT_LINKS.map((a) =>
                 renderCard(a, spot.href === a.href, setAboutSpot, true)
               )}
             </div>
           </section>
 
-          {renderSpotlight(spot, `${spot.tag} · ABOUT ME`, spot.href, "DOSSIER")}
+          {renderSpotlight(spot, `${spot.tag} · ABOUT ME`)}
         </div>
       </div>
     </div>

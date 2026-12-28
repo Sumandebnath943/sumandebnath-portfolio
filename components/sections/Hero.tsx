@@ -119,9 +119,13 @@ export default function Hero() {
         className="relative flex flex-col h-[100svh] min-h-[640px] overflow-hidden bg-[#0A0A0C] text-[#F5F0E6]"
       >
         {/* ── Shared Fixed Background Layers ────────────────────────────── */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_75%_45%,rgba(60,28,12,0.55)_0%,transparent_60%),radial-gradient(ellipse_70%_60%_at_20%_90%,rgba(20,16,14,0.6)_0%,transparent_70%)]" />
+        {/* Mobile (< lg): full-bleed ember studio glow from y = 0 right behind
+            the mobile nav pill (pure radial-gradient — zero blur filter cost). */}
+        <div className="lg:hidden absolute inset-0 bg-[radial-gradient(ellipse_88%_58%_at_86%_30%,rgba(255,85,0,0.68)_0%,rgba(160,44,6,0.32)_48%,transparent_78%),radial-gradient(ellipse_70%_40%_at_80%_0%,rgba(255,110,30,0.28)_0%,transparent_64%)]" />
+        {/* Desktop (lg+): original studio ambient gradients untouched */}
+        <div className="hidden lg:block absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_75%_45%,rgba(60,28,12,0.55)_0%,transparent_60%),radial-gradient(ellipse_70%_60%_at_20%_90%,rgba(20,16,14,0.6)_0%,transparent_70%)]" />
         <div className="absolute inset-0 hero-crosshair opacity-70" />
-        <div className="absolute right-[8%] top-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-[#FF5500] opacity-[0.13] blur-[150px] pointer-events-none" />
+        <div className="hidden lg:block absolute right-[8%] top-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-[#FF5500] opacity-[0.13] blur-[150px] pointer-events-none" />
         <div className="absolute inset-0 hero-grain opacity-[0.06] mix-blend-overlay pointer-events-none" />
 
         {/* Visually-hidden semantic H1 for SEO/AI search */}
@@ -132,27 +136,28 @@ export default function Hero() {
         </h1>
 
         {/* ── SLIDE 01 VISUAL: Portrait (Desktop lg+ untouched; Mobile starts at
-              top-[44px] with object-top and zero top alpha mask so hair/head at
-              14.1% from top is NEVER clipped on any phone height) ─────────── */}
+              top-0 with asymmetric right editorial framing and full-bleed warm
+              studio glow behind the nav — zero black strip cut) ───────────── */}
         <div
           aria-hidden={slide !== 0}
-          className={`pointer-events-none select-none transition-all duration-500 ease-out motion-reduce:transition-none absolute inset-x-0 top-[44px] bottom-[130px] lg:inset-x-auto lg:top-0 lg:right-0 lg:bottom-0 lg:w-[44%] ${
+          className={`pointer-events-none select-none transition-all duration-500 ease-out motion-reduce:transition-none absolute inset-0 lg:inset-x-auto lg:top-0 lg:right-0 lg:bottom-0 lg:w-[44%] ${
             slide === 0 ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
           }`}
         >
-          <div className="relative w-full h-full">
+          <div className="relative ml-auto mt-[38px] mr-[-74px] w-[412px] h-[618px] sm:mr-[-36px] sm:w-[460px] sm:h-[690px] lg:m-0 lg:w-full lg:h-full">
             <Image
               src="/images/suman.png"
               alt="Portrait of Suman Debnath, AI-Native Product Builder and AI Generalist"
               fill
               priority
               fetchPriority="high"
-              sizes="(min-width: 1024px) 44vw, 100vw"
-              className="sd-portrait-mask object-cover object-top lg:object-[center_22%] grayscale brightness-[0.88] lg:brightness-[0.82] contrast-[1.06]"
+              sizes="(min-width: 1024px) 44vw, 440px"
+              className="sd-portrait-mask object-cover object-top lg:object-[center_22%] grayscale brightness-[0.94] contrast-[1.1] sepia-[0.26] saturate-[1.85] hue-rotate-[-14deg] lg:sepia-0 lg:saturate-100 lg:hue-rotate-0 lg:brightness-[0.82] lg:contrast-[1.06]"
             />
-            {/* Warm electric-orange tint over the B&W portrait */}
-            <div className="sd-portrait-tint-mask absolute inset-0 bg-[#FF5500] mix-blend-color opacity-[0.42]" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_55%_40%,rgba(255,100,0,0.35)_0%,transparent_70%)] mix-blend-screen opacity-70" />
+            {/* Warm electric-orange tint over the desktop B&W portrait (desktop only;
+                mobile uses full-bleed top-0 radial glow so there is zero rectangular seam) */}
+            <div className="hidden lg:block sd-portrait-tint-mask absolute inset-0 bg-[#FF5500] mix-blend-color opacity-[0.42]" />
+            <div className="hidden lg:block absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_55%_40%,rgba(255,100,0,0.35)_0%,transparent_70%)] mix-blend-screen opacity-70" />
             <div
               className="absolute inset-0 hero-radar-dots opacity-[0.45]"
               style={{
@@ -162,7 +167,7 @@ export default function Hero() {
                   "radial-gradient(ellipse 52% 50% at 55% 42%, black 0%, transparent 75%)",
               }}
             />
-            <div className="absolute left-[58%] top-[36%] lg:left-[56%] lg:top-[40%] -translate-x-1/2 -translate-y-1/2">
+            <div className="hidden lg:block absolute left-[56%] top-[40%] -translate-x-1/2 -translate-y-1/2">
               <span className="block w-2 h-2 rounded-full bg-[#FF5500] shadow-[0_0_12px_4px_rgba(255,85,0,0.8)] animate-pulse-glow" />
               <span
                 className="absolute inset-0 w-2 h-2 rounded-full border border-[#FF8000]"
@@ -265,9 +270,9 @@ export default function Hero() {
         </div>
 
         {/* ── Shared Fixed Meta Grid ([001.1] & [001.2] NEVER CHANGE on desktop!) ── */}
-        <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-6 px-5 sm:px-6 md:px-12 lg:px-16 mt-2.5 lg:mt-5">
+        <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-6 px-5 sm:px-6 md:px-12 lg:px-16 mt-5 lg:mt-5">
           {/* [001.1] role + Option 1 inline zero-footprint slide controls */}
-          <div className="lg:col-span-4">
+          <div className="max-w-[186px] sm:max-w-[236px] lg:max-w-none lg:col-span-4">
             <div className="flex items-center gap-3.5 mb-1 lg:mb-2">
               <span className="font-mono text-[10px] lg:text-[11px] tracking-[0.2em] text-[#FF8000]">
                 [001.1]
@@ -313,7 +318,7 @@ export default function Hero() {
               </div>
             </div>
 
-            <h2 className="font-anton text-[16px] sm:text-lg lg:text-[23px] leading-[1.06] tracking-wide uppercase text-[#F5F0E6]">
+            <h2 className="font-anton text-[20px] sm:text-[22px] lg:text-[23px] leading-[1.03] lg:leading-[1.06] tracking-[0.01em] lg:tracking-wide uppercase text-[#F5F0E6]">
               Brand Marketing Leader
               <span className="lg:hidden"> &amp; AI Product Builder</span>
               <span className="hidden lg:inline">
@@ -323,14 +328,21 @@ export default function Hero() {
             </h2>
           </div>
 
-          {/* [001.2] tagline — hidden on small phones (< md) so the mobile hero
-              breathes as a true full-bleed poster banner without text crowding
-              the portrait or ChatGPT showcase; desktop/tablet untouched. */}
-          <div className="hidden md:block lg:col-span-4 lg:col-start-5 lg:max-w-[300px]">
-            <span className="hidden lg:block font-mono text-[11px] tracking-[0.2em] text-[#9a8f86] mb-2">
+          {/* [001.2] tagline — visible in left editorial column on mobile Slide 01
+              beside the right-offset portrait; gracefully collapses on mobile
+              Slide 02 so the ChatGPT bezel keeps full breathing room; desktop
+              12-col layout stays 100% untouched. */}
+          <div
+            className={`max-w-[152px] sm:max-w-[236px] lg:max-w-[300px] lg:col-span-4 lg:col-start-5 transition-all duration-300 motion-reduce:transition-none lg:opacity-100 lg:max-h-none lg:mt-0 lg:pt-0 lg:border-0 ${
+              slide === 0
+                ? "mt-3 pt-2.5 border-t border-white/15 opacity-100 max-h-40"
+                : "mt-0 pt-0 border-0 opacity-0 max-h-0 overflow-hidden lg:overflow-visible"
+            }`}
+          >
+            <span className="block font-mono text-[9.5px] lg:text-[11px] tracking-[0.18em] lg:tracking-[0.2em] text-[#9a8f86] mb-1 lg:mb-2">
               [001.2]
             </span>
-            <p className="font-mono text-[11px] leading-[1.65] uppercase tracking-wide text-[#b8ada3]">
+            <p className="font-mono text-[10px] lg:text-[11px] leading-[1.52] lg:leading-[1.65] uppercase tracking-[0.03em] lg:tracking-wide text-[#F5F0E6]/80 lg:text-[#b8ada3]">
               Senior Brand Marketing Manager who builds AI-native products —
               bridging brand strategy and hands-on AI product engineering.
             </p>
@@ -365,7 +377,7 @@ export default function Hero() {
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute w-[300px] h-[260px] rounded-full bg-[#FF5500] opacity-25 blur-[70px]"
+              className="pointer-events-none absolute w-[340px] h-[300px] bg-[radial-gradient(ellipse_at_center,rgba(255,85,0,0.28)_0%,transparent_70%)]"
             />
 
             <button
@@ -403,7 +415,17 @@ export default function Hero() {
         </div>
 
         {/* ── GIANT HOOK SLOT (ONLY THE HOOK CROSS-FADES!) ──────────────── */}
-        <div className="relative z-20 lg:flex-1 flex items-end px-5 sm:px-6 md:px-12 lg:px-16 min-h-0">
+        <div className="relative z-20 lg:flex-1 flex flex-col justify-end px-5 sm:px-6 md:px-12 lg:px-16 min-h-0">
+          {/* Mobile-only diffused SUMAN banner wordmark floating softly right above
+              the main title (pure CSS gradient text — zero blur filter cost). */}
+          <div
+            aria-hidden="true"
+            className={`lg:hidden pointer-events-none select-none font-anton uppercase text-[28vw] sm:text-[112px] leading-[0.76] tracking-[-0.02em] -mb-[10px] sm:-mb-[14px] text-transparent bg-clip-text bg-[linear-gradient(180deg,rgba(255,240,224,0.13)_0%,rgba(255,155,95,0.055)_60%,transparent_100%)] transition-opacity duration-500 motion-reduce:transition-none ${
+              slide === 0 ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            SUMAN
+          </div>
           <div className="relative w-full">
             {/* Slide 01 Hook */}
             <div

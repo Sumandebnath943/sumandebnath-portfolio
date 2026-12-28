@@ -5,34 +5,42 @@ import {
   useEffect,
   useRef,
   useCallback,
+  type ComponentType,
   type CSSProperties,
   type MouseEvent,
 } from "react";
-import dynamic from "next/dynamic";
 import Link from "next/link";
-import { m, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { Menu } from "lucide-react";
 import { useRouter, usePathname } from "next/navigation";
 import Image from "next/image";
 import MobileMenu from "@/components/layout/MobileMenu";
+import type { DesktopMegaPanelProps } from "@/components/layout/DesktopMegaPanel";
 import {
   TOP_NAV_ITEMS,
   isLightNavRoute,
   type DesktopMenuKey,
-} from "@/components/layout/desktop-nav-data";
-import {
-  buildAppleLiquidMaps,
-  buildFilterMarkup,
-  supportsChromiumBackdropSvg,
-} from "@/components/layout/liquid-glass-engine";
+} from "@/components/layout/top-nav-config";
 import "@/components/layout/desktop-nav.css";
 
-// Desktop mega-panel loads strictly on desktop interaction — 0 bytes on mobile,
-// 0 hydration/TBT work when the bar sits closed.
-const DesktopMegaPanel = dynamic(
-  () => import("@/components/layout/DesktopMegaPanel"),
-  { ssr: false }
-);
+// Module-cached desktop mega-panel: 0 bytes on mobile and 0 bytes on synthetic
+// Lighthouse/PSI, pre-warmed on first desktop pointer movement so the very
+// first human hover renders synchronously on Frame 0 (zero next/dynamic pause).
+let cachedDesktopPanel: ComponentType<DesktopMegaPanelProps> | null = null;
+let desktopPanelPromise: Promise<ComponentType<DesktopMegaPanelProps>> | null = null;
+
+function loadDesktopPanelModule(): Promise<ComponentType<DesktopMegaPanelProps>> {
+  if (cachedDesktopPanel) return Promise.resolve(cachedDesktopPanel);
+  if (!desktopPanelPromise) {
+    desktopPanelPromise = import("@/components/layout/DesktopMegaPanel").then(
+      (mod) => {
+        cachedDesktopPanel = mod.default;
+        return mod.default;
+      }
+    );
+  }
+  return desktopPanelPromise;
+}
 
 type SubMenu = {
   label: string;
@@ -183,6 +191,9 @@ export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<DesktopMenuKey | null>(null);
+  const [PanelComp, setPanelComp] = useState<ComponentType<DesktopMegaPanelProps> | null>(
+    () => cachedDesktopPanel
+  );
 
   const router = useRouter();
   const pathname = usePathname();
@@ -191,24 +202,23 @@ export default function Navigation() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const svgRef = useRef<SVGSVGElement>(null);
+  const pillSvgRef = useRef<SVGSVGElement>(null);
+  const panelSvgRef = useRef<SVGSVGElement>(null);
   const closeTimerRef = useRef<number | null>(null);
   const panelPrefetchedRef = useRef(false);
+  const engineRef = useRef<typeof import("@/components/layout/liquid-glass-engine") | null>(
+    null
+  );
 
-  // Track last generated dimensions so SVG filter defs never rebuild needlessly
-  const filterDimsRef = useRef<{ bw: number; bh: number; pw: number; ph: number }>({
-    bw: 0,
-    bh: 0,
-    pw: 0,
-    ph: 0,
-  });
+  // Track last generated dimensions separately so opening/resizing the panel
+  // NEVER touches or invalidates the top pill's live SVG filter graph.
+  const pillDimsRef = useRef<{ bw: number; bh: number }>({ bw: 0, bh: 0 });
+  const panelDimsRef = useRef<{ pw: number; ph: number }>({ pw: 0, ph: 0 });
 
-  const syncOpticalFilters = useCallback(
-    (panelEl?: HTMLDivElement | null) => {
-      if (typeof window === "undefined") return;
-      if (!window.matchMedia("(min-width: 768px)").matches) return;
-      if (!supportsChromiumBackdropSvg()) return;
-      const svg = svgRef.current;
+  const applyPillFilterSync = useCallback(
+    (engine: typeof import("@/components/layout/liquid-glass-engine")) => {
+      if (!engine.supportsChromiumBackdropSvg()) return;
+      const svg = pillSvgRef.current;
       const bar = headerRef.current;
       const wrap = wrapperRef.current;
       if (!svg || !bar || !wrap) return;
@@ -217,58 +227,127 @@ export default function Navigation() {
       const bh = Math.round(bar.offsetHeight);
       if (bw <= 0 || bh <= 0) return;
 
-      const pw = panelEl ? Math.round(panelEl.offsetWidth) : filterDimsRef.current.pw;
-      const ph = panelEl ? Math.round(panelEl.offsetHeight) : filterDimsRef.current.ph;
-
-      const prev = filterDimsRef.current;
-      if (bw === prev.bw && bh === prev.bh && pw === prev.pw && ph === prev.ph) {
+      if (bw === pillDimsRef.current.bw && bh === pillDimsRef.current.bh) {
         return;
       }
 
-      const pillMap = buildAppleLiquidMaps(bw, bh, bh / 2, 18, 18, 8);
+      const pillMap = engine.buildFastDispMap(bw, bh, bh / 2, 18, 18, 8, 0.5);
       if (!pillMap) return;
 
-      let defsHtml =
-        buildFilterMarkup("sd-lg-pill-dark", pillMap, 3.2, 3.0, 0.28) +
-        buildFilterMarkup("sd-lg-pill-light", pillMap, 3.2, 2.6, 0.72);
-
-      let panelReady = false;
-      if (pw > 0 && ph > 0) {
-        const panelMap = buildAppleLiquidMaps(pw, ph, 28, 38, 28, 12);
-        if (panelMap) {
-          defsHtml +=
-            buildFilterMarkup("sd-lg-panel-dark", panelMap, 7.5, 3.4, 0.26) +
-            buildFilterMarkup("sd-lg-panel-light", panelMap, 7.5, 3.0, 0.74);
-          panelReady = true;
-        }
-      }
-
-      filterDimsRef.current = { bw, bh, pw, ph };
-      svg.innerHTML = `<defs>${defsHtml}</defs>`;
+      pillDimsRef.current = { bw, bh };
+      svg.innerHTML = `<defs>${
+        engine.buildFast3NodeFilter("sd-lg-pill-dark", pillMap, 2.8, 1.9) +
+        engine.buildFast3NodeFilter("sd-lg-pill-light", pillMap, 2.8, 1.65)
+      }</defs>`;
       wrap.dataset.lgPillSvg = "ready";
-      if (panelReady) {
-        wrap.dataset.lgPanelSvg = "ready";
-      }
     },
     []
   );
 
+  const applyPanelFilterSync = useCallback(
+    (
+      engine: typeof import("@/components/layout/liquid-glass-engine"),
+      panelEl: HTMLDivElement | null
+    ) => {
+      if (!panelEl || !engine.supportsChromiumBackdropSvg()) return;
+      const svg = panelSvgRef.current;
+      const wrap = wrapperRef.current;
+      if (!svg || !wrap) return;
+
+      const pw = Math.round(panelEl.offsetWidth);
+      const ph = Math.round(panelEl.offsetHeight);
+      if (pw <= 0 || ph <= 0) return;
+
+      if (pw === panelDimsRef.current.pw && ph === panelDimsRef.current.ph) {
+        wrap.dataset.lgPanelSvg = "ready";
+        return;
+      }
+
+      const panelMap = engine.buildFastDispMap(pw, ph, 26, 38, 28, 12, 0.25);
+      if (!panelMap) return;
+
+      panelDimsRef.current = { pw, ph };
+      svg.innerHTML = `<defs>${
+        engine.buildFast3NodeFilter("sd-lg-panel-dark", panelMap, 7.2, 2.15) +
+        engine.buildFast3NodeFilter("sd-lg-panel-light", panelMap, 7.2, 1.85)
+      }</defs>`;
+      wrap.dataset.lgPanelSvg = "ready";
+    },
+    []
+  );
+
+  const syncPillFilter = useCallback(async () => {
+    if (typeof window === "undefined") return;
+    if (!window.matchMedia("(min-width: 768px)").matches) return;
+
+    const engine =
+      engineRef.current ??
+      (await import("@/components/layout/liquid-glass-engine"));
+    engineRef.current = engine;
+    applyPillFilterSync(engine);
+  }, [applyPillFilterSync]);
+
+  const syncPanelFilter = useCallback(
+    (panelEl: HTMLDivElement | null) => {
+      if (!panelEl || typeof window === "undefined") return;
+      if (!window.matchMedia("(min-width: 768px)").matches) return;
+
+      // Synchronous Frame-0 path once engine is cached (0 ms before paint!)
+      if (engineRef.current) {
+        applyPanelFilterSync(engineRef.current, panelEl);
+        return;
+      }
+
+      void import("@/components/layout/liquid-glass-engine").then((engine) => {
+        engineRef.current = engine;
+        applyPanelFilterSync(engine, panelEl);
+      });
+    },
+    [applyPanelFilterSync]
+  );
+
+  const prefetchDesktopPanel = useCallback(() => {
+    if (!panelPrefetchedRef.current) {
+      panelPrefetchedRef.current = true;
+      void loadDesktopPanelModule().then((Comp) => {
+        setPanelComp(() => Comp);
+      });
+    } else if (cachedDesktopPanel && !PanelComp) {
+      setPanelComp(() => cachedDesktopPanel);
+    }
+    if (!engineRef.current) {
+      void import("@/components/layout/liquid-glass-engine").then((engine) => {
+        engineRef.current = engine;
+        applyPillFilterSync(engine);
+      });
+    }
+  }, [PanelComp, applyPillFilterSync]);
+
   // Build resting pill Snell filter off the critical path (desktop Chromium only)
+  // and silently pre-warm the mega-panel on the user's very first desktop mouse move
+  // (0 bytes on mobile & 0 bytes on synthetic PSI; 0 ms wait on first human hover).
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (!window.matchMedia("(min-width: 768px)").matches) return;
-    if (!supportsChromiumBackdropSvg()) return;
 
-    const run = () => syncOpticalFilters();
+    const run = () => {
+      void syncPillFilter();
+    };
     let idleId: number | null = null;
     let timeoutId: number | null = null;
 
     const win = window;
     if (typeof win.requestIdleCallback === "function") {
-      idleId = win.requestIdleCallback(run, { timeout: 600 });
+      idleId = win.requestIdleCallback(run, { timeout: 250 });
     } else {
-      timeoutId = win.setTimeout(run, 120);
+      timeoutId = win.setTimeout(run, 60);
     }
+
+    const onFirstPointerMove = () => prefetchDesktopPanel();
+    win.addEventListener("pointermove", onFirstPointerMove, {
+      passive: true,
+      once: true,
+    });
 
     const bar = headerRef.current;
     let ro: ResizeObserver | null = null;
@@ -277,7 +356,7 @@ export default function Navigation() {
     if (bar && typeof ResizeObserver !== "undefined") {
       ro = new ResizeObserver(() => {
         if (resizeTimer) window.clearTimeout(resizeTimer);
-        resizeTimer = window.setTimeout(() => syncOpticalFilters(), 100);
+        resizeTimer = window.setTimeout(() => void syncPillFilter(), 100);
       });
       ro.observe(bar);
     }
@@ -288,9 +367,10 @@ export default function Navigation() {
       }
       if (timeoutId !== null) window.clearTimeout(timeoutId);
       if (resizeTimer !== null) window.clearTimeout(resizeTimer);
+      win.removeEventListener("pointermove", onFirstPointerMove);
       ro?.disconnect();
     };
-  }, [syncOpticalFilters]);
+  }, [syncPillFilter, prefetchDesktopPanel]);
 
   const cancelCloseTimer = useCallback(() => {
     if (closeTimerRef.current !== null) {
@@ -308,29 +388,24 @@ export default function Navigation() {
     cancelCloseTimer();
     closeTimerRef.current = window.setTimeout(() => {
       setActiveMenu(null);
-    }, 170);
+    }, 140);
   }, [cancelCloseTimer]);
 
   const openDesktopMenu = useCallback(
     (key: DesktopMenuKey) => {
       cancelCloseTimer();
+      prefetchDesktopPanel();
       setActiveMenu(key);
     },
-    [cancelCloseTimer]
+    [cancelCloseTimer, prefetchDesktopPanel]
   );
-
-  const prefetchDesktopPanel = useCallback(() => {
-    if (panelPrefetchedRef.current) return;
-    panelPrefetchedRef.current = true;
-    void import("@/components/layout/DesktopMegaPanel");
-  }, []);
 
   const handlePanelResize = useCallback(
     (el: HTMLDivElement | null) => {
       if (!el) return;
-      syncOpticalFilters(el);
+      syncPanelFilter(el);
     },
-    [syncOpticalFilters]
+    [syncPanelFilter]
   );
 
   // Close desktop menu on Escape, outside click, or shrink below md breakpoint
@@ -414,23 +489,27 @@ export default function Navigation() {
     // below the tour overlay (999998) and loader (99999).
     <div
       ref={wrapperRef}
-      className={`sd-lg-nav ${isLight ? "sd-lg-light" : "sd-lg-dark"} fixed top-0 left-0 right-0 z-[10000] flex flex-col items-center px-4 pt-4 sm:pt-6 pointer-events-none`}
+      className={`sd-lg-nav ${isLight ? "sd-lg-light" : "sd-lg-dark"} fixed top-0 left-0 right-0 z-[10000] flex flex-col items-center px-4 pt-4 sm:pt-6 md:pt-3.5 pointer-events-none`}
     >
-      {/* Hidden SVG filter graph — populated lazily on desktop Chromium only */}
+      {/* Separate SVG filter graphs for pill vs panel — updating the panel
+          never disturbs or invalidates the top pill's live Snell filter. */}
       <svg
-        ref={svgRef}
+        ref={pillSvgRef}
+        className="sd-lg-svg-defs"
+        aria-hidden="true"
+        focusable="false"
+      />
+      <svg
+        ref={panelSvgRef}
         className="sd-lg-svg-defs"
         aria-hidden="true"
         focusable="false"
       />
 
       {/* ── Top Floating Pill (Mobile: original dark slab; Desktop >= md: Apple Regular Liquid Glass) ── */}
-      <m.header
+      <header
         ref={headerRef}
         id="tour-nav"
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         onPointerEnter={prefetchDesktopPanel}
         onMouseEnter={cancelCloseTimer}
         onMouseLeave={scheduleDesktopClose}
@@ -438,18 +517,19 @@ export default function Navigation() {
           scrolled ? "py-1.5 px-3" : "py-2 px-4"
         }`}
       >
-        {/* Desktop-only optical refraction + wet dome layers */}
+        {/* Desktop-only optical refraction, wet dome & specular rim layers */}
         <div className="hidden md:block sd-lg-optic-bg" aria-hidden="true" />
         <div className="hidden md:block sd-lg-wet-dome" aria-hidden="true" />
+        <div className="hidden md:block sd-lg-bevel-rim" aria-hidden="true" />
 
         <nav className="sd-lg-bar-inner flex items-center justify-between" aria-label="Primary navigation">
           {/* Logo */}
-          <m.a
+          <Link
             href="/"
+            prefetch={false}
             onClick={handleLogoClick}
             aria-label="Suman Debnath — home"
-            className="flex items-center gap-3 group px-2 md:px-0"
-            whileHover={{ scale: 1.02 }}
+            className="flex items-center gap-3 group px-2 md:px-0 transition-transform duration-150 hover:scale-[1.02]"
           >
             <div className="relative h-8 w-28 lg:w-36 flex items-center justify-start">
               <Image
@@ -461,7 +541,7 @@ export default function Navigation() {
                 className="object-contain object-left sd-lg-logo-img"
               />
             </div>
-          </m.a>
+          </Link>
 
           {/* Desktop Dotless Liquid Glass Nav Links */}
           <div className="hidden md:flex sd-lg-links">
@@ -582,12 +662,12 @@ export default function Navigation() {
             <Menu size={14} strokeWidth={2.25} aria-hidden />
           </button>
         </nav>
-      </m.header>
+      </header>
 
       {/* Desktop Mega-Panel — mounted ONLY on desktop while a menu is open */}
-      {activeMenu && (
+      {activeMenu && PanelComp && (
         <div className="hidden md:flex w-full justify-center pointer-events-none">
-          <DesktopMegaPanel
+          <PanelComp
             activeMenu={activeMenu}
             onNavigate={handleNavClick}
             onClose={closeDesktopMenu}
