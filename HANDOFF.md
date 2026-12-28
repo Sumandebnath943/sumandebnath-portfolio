@@ -6,7 +6,25 @@ writes and what each page argues read **PORTFOLIO_HANDOFF.md**.
 
 **Last updated:** 28 December 2026
 **Branch:** `main`. Check `git log --oneline @{u}..` before offering a push — this line goes stale.
-**Latest session (28 Dec 2026)** — Upgraded the desktop navigation (`>= 768px`)
+**Latest session (28 Dec 2026)** — Mobile-only PageSpeed optimization pass across
+four commits (`9bb91f5`, `c3bb078`, `335bcfa`, `8c004e1`, all pushed to `main`
+and verified live) without touching desktop visuals: closed the `480`/`720`
+static image width gap (`next.config.ts` + `build-static-images.mjs`), gated
+mobile Slide 02 and the closed ChatGPT drawer `<Image>` off initial load, tuned
+`/images/suman.png` WebP alpha (`q=78, aq=80`, `209.7 → 84.3 KiB` at `720w`),
+lazy-loaded `driver.js` + `driver.css` in `SiteTour`, split `EasterEggs`
+(`motion → m` + `EasterEggsOverlays`) and `CommandPalette`
+(`CommandPaletteDialog`) into tiny listener shells, enabled Turbopack
+`experimental.cssChunking` (`graph` mode, cutting render-blocking CSS on `/`
+from `58.4 → 38.7 KiB` gzipped and removing 6 leaked route CSS modules),
+switched `proxy.ts` crawler reporting from blocking `await` to non-blocking
+`event.waitUntil()` (removing ~300–500 ms TTFB/LCP delay for PSI, Googlebot,
+and AI crawlers), and removed the redundant `G-52W6W0B4W6` GA4 config call
+after linking Google Ads (`916-509-9109`) directly to `G-9D3BDPZH49` (updating
+`/privacy` in the same commit). Mobile PSI jumped to **92 (Green)** with TBT
+`690 ms → 130 ms` and Speed Index `5.7 s → 4.3 s` even before the `proxy.ts`
+and GA4 commits landed. See §1.44 and `PAGE_OPTIMIZATION.md` §3.8.
+**Earlier session (28 Dec 2026)** — Upgraded the desktop navigation (`>= 768px`)
 to a lag-free **Apple Liquid Glass** floating pill and hover mega-menu (V7 in
 `d14f6c2`, hardened to V8 in `79558f4`) with `0.50` pill / `0.40` panel
 translucency, fast quarter-res (`0.5×`/`0.25×`) 1-PNG 3-node Snell optical
@@ -156,7 +174,7 @@ Recent history, newest first, gives an accurate picture of the trajectory:
 | **Skills declaration** | AEO, GEO, SEO and agentic readiness now land in all five surfaces that declare expertise — `knowsAbout` in the Person JSON-LD, `coreSkills` (which feeds /resume *and* the AI assistant), the capabilities FAQ, the homepage stack and `llms-full.txt`. **`AEO_PLAYBOOK.md` §3.6b is the list; read it before adding a skill anywhere.** — §1.14 |
 | **Homepage density** | Reworked 19 Aug. Three sections roughly halved in height, two closers restyled, three copy blocks refreshed — §2. |
 | **Homepage structure** | **Still weak.** Now *fourteen* sections, no spine — `SignatureStrip` was added 28 Aug (§1.19) between the Related block and the footer. The 19 Aug pass fixed density and copy, not order — §3. |
-| **Performance** | [PAGE_OPTIMIZATION.md](PAGE_OPTIMIZATION.md) holds the historical August homepage audit and the December notebook measurements. The Spotlight paint comparison passed. High live notebook blocking time remains associated with the shared WebGL startup (§1.40). |
+| **Performance** | [PAGE_OPTIMIZATION.md](PAGE_OPTIMIZATION.md) holds the full optimization record (§3.8 covers the 28 Dec 2026 mobile pass: PSI **92**, TBT `690 → 130 ms`, LCP hero portrait `209.7 → 84.3 KiB`, render-blocking CSS `58.4 → 38.7 KiB`, non-blocking `proxy.ts` `waitUntil`, single GA4 container). Also holds the August homepage audit and December notebook Spotlight measurements (§1.40, §1.44). |
 
 > **§1.1 and §1.2 below are the session narrative — what was decided, when, and
 > why.** The durable reference is **`PAGE_OPTIMIZATION.md`**: how to measure this
@@ -3306,6 +3324,36 @@ At Suman's explicit request ("keep em"), two untracked prototype directories
 remain in the repo root for reference:
 - `temp-desktop-menu-mockups/` — 26 files, `401.6 KB`
 - `temp-mobile-banner-mockups/` — 19 files, `2.36 MB`
+
+---
+
+### 1.44 Mobile PageSpeed optimization pass, non-blocking proxy, and GA4 consolidation (28 Dec 2026)
+
+Four commits pushed to `main` (`9bb91f5` → `c3bb078` → `335bcfa` → `8c004e1`),
+driven by mobile PageSpeed Insights screenshots (`TBT 690 ms`, `LCP 2.7 s`,
+`Speed Index 5.7 s`, `160.2 KiB` image savings, `44.4 KiB` unused CSS) under a
+strict **do not disturb desktop view** rule. Full technical table and
+before/after metrics live in `PAGE_OPTIMIZATION.md` §3.8 & §5.1.
+
+#### What shipped
+
+| Commit | Change |
+|---|---|
+| `9bb91f5` | Added `480` to `imageSizes` and `720` to `deviceSizes` + `WIDTH_TIERS` (`suman.png` `828w → 720w`, loader wordmark `828w → 480w`); tightened mobile hero portrait `sizes` to `410px` (`410 × 1.75 = 717.5 ≤ 720`, fixing a 1 px overshoot at `412px`); gated mobile Slide 02 and the closed ChatGPT proof drawer `<Image>` off initial load (`0` bytes on load vs `44.0 KiB`); dynamically imported `driver.js` + `driver.css` inside `SiteTour.runChapter()`; split `EasterEggs.tsx` (`motion → m` + lazy `EasterEggsOverlays.tsx`) and `CommandPalette.tsx` (lazy `CommandPaletteDialog.tsx`). |
+| `c3bb078` | Tuned `/images/suman.png` WebP encoding (`quality: 78, alphaQuality: 80` with its own hash salt `a6a080ae7c` so all other 373 images kept their cached URLs — `720w` `160.2 → 84.3 KiB`, desktop `1024w` `324.3 → 179.1 KiB` at `0.0 dB` PSNR delta); enabled Turbopack `experimental.cssChunking: { type: "graph", requestCost: 4000, weightDistribution: 0.5 }` in `next.config.ts`, stopping 6 unrelated route CSS modules (`outreach`, `finn`, `nanami`, `pocket-planet`, `achievements`, `ArcMascot`) + `Bricolage Grotesque` from bundling onto `/`. |
+| `335bcfa` | Found `proxy.ts` was calling `await reportCrawler(...)` synchronously whenever `lib/crawler.ts` matched `lighthouse` / `pagespeed` / `googlebot` / AI crawlers, adding `~610 ms` server latency to HTML TTFB/LCP on PSI. Switched to `proxy(request, event: NextFetchEvent)` with `event.waitUntil(reportCrawler(...))` so HTML returns immediately (`32 ms` locally for `Chrome-Lighthouse`) while background `/api/crawl` alerts still complete. |
+| `8c004e1` | Suman linked Google Ads (`916-509-9109`) directly to portfolio GA4 property `G-9D3BDPZH49` in GA4 Admin; verified via git history (`efb9979`) and full-repo grep that `G-52W6W0B4W6` (`www.houseofnamus.com`) had no other code callers; removed the duplicate `gtag('config','G-52W6W0B4W6')` call from `app/layout.tsx` (`−201 KiB` JS, `−463 ms` CPU) and updated `/privacy` + `PROJECT_BIBLE.md` §6.6 + `PAGE_OPTIMIZATION.md` §5.1 in the same commit. |
+
+#### Deliberately skipped
+
+- **Splitting `desktop-nav.css` (`#6B`):** Left 100% untouched to protect V8 Liquid Glass Frame-0 rendering and LightningCSS `backdrop-filter: url(#...)` ordering (`PAGE_OPTIMIZATION.md` §4.11–4.12); graph chunking already cut that chunk on `/` from `21.9 KiB → 3.9 KiB` gzipped.
+- **Logo WebP compression (`logo_v2_wordmark`, `logo_navbar_v2`), Tailwind `globals.css` inlining, `browserslist` legacy polyfills (`0` weight), and below-fold hydration splitting:** All skipped per `PAGE_OPTIMIZATION.md` §5.
+
+#### Verified
+
+- `tsc --noEmit`, targeted `eslint`, `node scripts/crawler-check.mjs` (`104/104`), `npm run build` (`106/106` static pages, `0` `/_next/image` URLs, `156` RAG pages / `28` chat checks).
+- Live headless Chrome QA against `next start` across mobile (`412×823 @ 1.75×`), desktop (`1366×640 @ 1×` incl. V8 Liquid Glass `panelBottom: 508px` & `1440×900 @ 2×`), all 6 split-CSS subpages (`/achievements`, `/agents/finn`, `/agents/nanami`, `/crms/outreachos`, `/creative-automation/pocket-planet`, `/crawlers/that-one-crawler`), and live `proxy.ts` tests (`/`, `Chrome-Lighthouse` UA, `/desk-4f7a` `307`).
+- Production PSI re-test after `c3bb078` (before `335bcfa` & `8c004e1` deployed): Performance **92 (Green)**, FCP `1.4 s`, TBT **`130 ms`** (down from `690 ms`), CLS `0.001`, Speed Index **`4.3 s`** (down from `5.7 s`), image warnings `160.2 → 16 KiB`, unused CSS `44.4 → 23.2 KiB`. Re-test median of 3 PSI runs after `8c004e1` to capture the final LCP + TBT numbers.
 
 ---
 

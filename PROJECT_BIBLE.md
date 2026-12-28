@@ -159,10 +159,10 @@ Beyond fonts and analytics, the root layout mounts a surprising amount:
 RobotChatProvider                 ← context for the mascot ↔ chat handoff
   └ SiteOnly                      ← renders children everywhere EXCEPT /desk-4f7a
       ├ RobotMascot               ← the 3D robot
-      ├ EasterEggs
+      ├ EasterEggs                ← lightweight listener shell; lazy-loads EasterEggsOverlays (m.*) on trigger
       ├ ChatTakeover              ← full-screen chat mode
-      ├ CommandPalette            ← ⌘K / Ctrl+K, site-wide
-      ├ SiteTour                  ← driver.js, crosses routes
+      ├ CommandPalette            ← lightweight listener shell; lazy-loads CommandPaletteDialog on ⌘K / menu search
+      ├ SiteTour                  ← crosses routes; dynamically imports driver.js + driver.css on tour start
       └ PrivacyNotice
   └ VisitorPing                   ← outside SiteOnly; tracks everywhere
 ```
@@ -921,6 +921,8 @@ has a chat takeover mode with recording (`useVoiceRecorder.ts`) and playback
 ### 6.5 Site tour (`components/ui/SiteTour.tsx` + `lib/tour-steps.ts`)
 
 driver.js, and it **crosses routes** — it has to survive navigation (`8adf5ee`).
+Both `driver.js` and `driver.js/dist/driver.css` are dynamically imported inside
+`runChapter()` (`9bb91f5`) so neither lands on the initial render-blocking path.
 
 ### 6.6 Analytics loaded in `layout.tsx`
 

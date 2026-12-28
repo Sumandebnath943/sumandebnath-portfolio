@@ -518,6 +518,28 @@ protecting mobile PSI and enforcing zero interactive lag:
 
 Font preload count remained unchanged (`5` on `/` and `/profile`; zero new fonts loaded).
 
+### 3.8 Mobile PageSpeed pass, graph CSS chunking, non-blocking proxy & single GA4 tag — 28 Dec 2026 (`9bb91f5` → `8c004e1`)
+
+Targeted mobile PSI regressions (`TBT 690 ms`, `LCP 2.7 s`, `Speed Index 5.7 s`,
+`160.2 KiB` image savings, `44.4 KiB` unused CSS) without altering desktop view
+or `desktop-nav.css`:
+
+| Change | Effect |
+|---|---|
+| Added `480` to `imageSizes` and `720` to `deviceSizes` + `WIDTH_TIERS`; tightened mobile portrait `sizes` in `Hero.tsx` to `410px` (`410 × 1.75 = 717.5 ≤ 720`); tuned `/images/suman.png` only to WebP `quality: 78, alphaQuality: 80` with its own hash salt (`a6a080ae7c`) | Hero portrait on `412×823 @ 1.75×` dropped **`209.7 → 84.3 KiB` (−60%, 0.2 dB PSNR delta)**; desktop Retina `1024w` dropped **`324.3 → 179.1 KiB`** (`0.0 dB` PSNR delta); loader wordmark dropped **`37.0 → 17.9 KiB`** (`828w → 480w`); zero cache churn on the other 373 images |
+| Gated mobile Slide 02 (`lg:hidden`, `sizes="272px"`) and closed ChatGPT proof drawer `<Image>` in `Hero.tsx` to mount only on slide show / open | **`0` requests (`−44.0 KiB`)** on initial mobile load; Chrome's 1250px+ lazy-load margin had been fetching both hidden images even at `opacity-0` / `translate-y-full`. Slide 02 loads `480w` (`20.7 KiB`) when opened |
+| Dynamically imported `driver.js` + `driver.js/dist/driver.css` inside `SiteTour.runChapter()`; split `EasterEggs.tsx` (`motion → m` + lazy `EasterEggsOverlays.tsx`) and `CommandPalette.tsx` (lazy `CommandPaletteDialog.tsx`) | Removed 1 render-blocking CSS request (`driver.css`) and **`−80.7 KB` raw initial JS** (zero full `framer-motion` `motion`, `driver.js`, or overlay UI on initial load) |
+| Enabled Turbopack `experimental.cssChunking: { type: "graph", requestCost: 4000, weightDistribution: 0.5 }` in `next.config.ts` | Stopped 6 unrelated route CSS modules (`outreach`, `finn`, `nanami`, `pocket-planet`, `achievements`, `ArcMascot`) + `Bricolage Grotesque` from leaking onto `/`; desktop-nav CSS chunk dropped **`21.9 → 3.9 KiB` gzipped** (`3` total CSS files, `38.7 KiB` gzipped; `desktop-nav.css` untouched; all 6 subpages QA'd live) |
+| Switched `proxy.ts` crawler reporting from `await reportCrawler(...)` to `event.waitUntil(reportCrawler(...))` (`335bcfa`) | Eliminated `~300–500 ms` blocking TTFB/LCP penalty (`observed 610 ms` in PSI) on `Chrome-Lighthouse`, `Googlebot`, and AI crawlers without dropping Telegram/Postgres crawler alerts (`104/104` `crawler-check.mjs`, live `next start` verified) |
+| Linked Google Ads (`916-509-9109`) directly to `G-9D3BDPZH49` in GA4 Admin and removed the redundant `gtag('config', 'G-52W6W0B4W6')` call (`8c004e1`) | Removed the entire second **`201 KiB` / `~463 ms` CPU** gtag container; `/privacy` updated in the same commit |
+
+Production PSI after `c3bb078` (before `335bcfa` and `8c004e1` landed): Mobile
+Performance **92 (Green)**, FCP `1.4 s`, TBT **`130 ms`** (was `690 ms`), CLS
+`0.001`, Speed Index **`4.3 s`** (was `5.7 s`), image warnings `160.2 → 16 KiB`,
+unused CSS `44.4 → 23.2 KiB`. Two traps recorded for future work:
+- **Exact `DPR × sizes` boundary:** `412 × 1.75 = 721` overshoots a `720w` tier by 1 px and forces Chromium to jump to `828w`; always verify the actual chosen `/_opt/*` URL in headless Chrome at `1.75×` DPR.
+- **`loading="lazy"` does not block off-screen fixed drawers:** A closed `translate-y-full` sheet sits inside Chromium's mobile lazy-load distance margin; conditionally mount heavy `<Image>` children inside closed overlays/slides instead of relying on `opacity-0` + `loading="lazy"`.
+
 ## 4. Standing rules this session established
 
 ### 4.0 The body background is also the colour of a dropped frame
