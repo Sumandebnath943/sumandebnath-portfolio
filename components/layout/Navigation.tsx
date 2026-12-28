@@ -1,11 +1,38 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import {
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+  type CSSProperties,
+  type MouseEvent,
+} from "react";
+import dynamic from "next/dynamic";
+import Link from "next/link";
 import { m, AnimatePresence } from "framer-motion";
 import { Menu } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import Image from "next/image";
 import MobileMenu from "@/components/layout/MobileMenu";
+import {
+  TOP_NAV_ITEMS,
+  isLightNavRoute,
+  type DesktopMenuKey,
+} from "@/components/layout/desktop-nav-data";
+import {
+  buildAppleLiquidMaps,
+  buildFilterMarkup,
+  supportsChromiumBackdropSvg,
+} from "@/components/layout/liquid-glass-engine";
+import "@/components/layout/desktop-nav.css";
+
+// Desktop mega-panel loads strictly on desktop interaction — 0 bytes on mobile,
+// 0 hydration/TBT work when the bar sits closed.
+const DesktopMegaPanel = dynamic(
+  () => import("@/components/layout/DesktopMegaPanel"),
+  { ssr: false }
+);
 
 type SubMenu = {
   label: string;
@@ -25,32 +52,19 @@ type NavLink = {
 /**
  * The whole site, in one structure.
  *
- * Both menus render from this — desktop dropdowns and the phone sheet — so a
- * page added here appears in both. Several routes used to exist only in the
- * footer or the ⌘K palette and were unreachable from the menu at all.
- *
- * The homepage anchors sit inside "Home" rather than loose in the bar: with
- * Résumé, FAQ and About Me added they would have pushed the bar to twelve
- * top-level items. Contact is deliberately absent — it is the "Let's Talk"
- * button on the right, which is the same destination.
- *
- * Privacy stays footer-only, where legal furniture belongs.
+ * MobileMenu.tsx ("the slab") renders directly from this structure untouched.
+ * Desktop navigation mirrors these exact routes with rich descriptions and
+ * jewel accents in `desktop-nav-data.ts`.
  */
 const navLinks: NavLink[] = [
   {
     label: "Home",
-    // Both a destination and a menu — clicking the label lands on /, hovering
-    // reveals the page's sections.
     href: "/",
     color: "#38BDF8",
     submenus: [
       { label: "Overview", href: "/", color: "#38BDF8" },
       { label: "Evolution", href: "#experience", color: "#38BDF8" },
-      // Never had a menu entry despite being a full homepage section.
       { label: "Now Building", href: "#now", color: "#F97316" },
-      // These two were previously labelled "Stack" -> #systems and "Systems"
-      // -> #projects, which read backwards. The names now match the section
-      // headings and the ⌘K palette.
       { label: "Systems Stack", href: "#systems", color: "#A78BFA" },
       { label: "Flagship Systems", href: "#projects", color: "#34D399" },
       { label: "AI Philosophy", href: "#philosophy", color: "#FB7185" },
@@ -89,8 +103,6 @@ const navLinks: NavLink[] = [
         ],
       },
       {
-        // Was "Mobile Apps", which had no room for AEGIS VAULT — a web app that
-        // until now was reachable only from ⌘K.
         label: "Apps",
         color: "#50C878",
         submenus: [
@@ -119,8 +131,6 @@ const navLinks: NavLink[] = [
         label: "Crawlers",
         color: "#D6FF3D",
         submenus: [
-          // V1 has no page here — the entry goes straight to its own domain, in a
-          // new tab. V2's page carries the comparison between the two.
           { label: "Crawl Daddy", href: "https://crawldaddy.houseofnamus.com", color: "#FFC83D" },
           { label: "That One Crawler", href: "/crawlers/that-one-crawler", color: "#D6FF3D" },
         ],
@@ -157,8 +167,6 @@ const navLinks: NavLink[] = [
       { label: "Profile", href: "/profile", color: "#F3B44A" },
       { label: "Achievements", href: "/achievements", color: "#D4AF37" },
       { label: "The Story", href: "/about", color: "#FB7185" },
-      // /journey was reachable only from /resume and /profile — it was in the
-      // sitemap and in no menu at all, which is how a page ends up orphaned.
       { label: "The Journey", href: "/journey", color: "#8B5CF6" },
       { label: "Philosophy", href: "/philosophy", color: "#F472B6" },
     ],
@@ -169,44 +177,194 @@ const navLinks: NavLink[] = [
   { label: "FAQ", href: "/faq", color: "#94A3B8" },
 ];
 
-// Per-item CSS vars so hover styles can reference each item's accent colour
-// (Tailwind can't generate dynamic colours, so we drive them via custom props).
-function hueVars(color?: string): React.CSSProperties | undefined {
-  if (!color) return undefined;
-  return {
-    ["--c" as string]: color,
-    ["--cb" as string]: `${color}24`, // soft fill (~14%)
-    ["--cr" as string]: `${color}55`, // ring
-  } as React.CSSProperties;
-}
-
-/* The phone menu lives in MobileMenu.tsx ("the slab") and renders from the
-   same navLinks, so it cannot fall behind the desktop bar. Its design
-   decisions — and the two earlier designs that were rejected — are written
-   at the top of that file. */
-
 const isExternal = (href?: string) => !!href && /^https?:\/\//.test(href);
-const nestedLeafClass = "text-left px-3 py-2 text-xs font-medium text-[#bdbdc2] transition-all hover:text-[var(--c)] hover:bg-[var(--cb)] hover:shadow-[inset_0_0_0_1px_var(--cr)] rounded-lg whitespace-nowrap";
-
-/** Marks an entry that leaves the site: a visible arrow, and words for a screen reader. */
-function ExternalMark() {
-  return (
-    <>
-      <span aria-hidden className="ml-1 opacity-60">↗</span>
-      <span className="sr-only"> (opens in a new tab)</span>
-    </>
-  );
-}
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const router = useRouter();
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const [activeMenu, setActiveMenu] = useState<DesktopMenuKey | null>(null);
 
-  // Closing by Close or Escape hands focus back to the button that opened it.
-  // (Following a link closes it through handleNavClick instead, where focus
-  // belongs to the new page.)
+  const router = useRouter();
+  const pathname = usePathname();
+  const isLight = isLightNavRoute(pathname);
+
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const closeTimerRef = useRef<number | null>(null);
+  const panelPrefetchedRef = useRef(false);
+
+  // Track last generated dimensions so SVG filter defs never rebuild needlessly
+  const filterDimsRef = useRef<{ bw: number; bh: number; pw: number; ph: number }>({
+    bw: 0,
+    bh: 0,
+    pw: 0,
+    ph: 0,
+  });
+
+  const syncOpticalFilters = useCallback(
+    (panelEl?: HTMLDivElement | null) => {
+      if (typeof window === "undefined") return;
+      if (!window.matchMedia("(min-width: 768px)").matches) return;
+      if (!supportsChromiumBackdropSvg()) return;
+      const svg = svgRef.current;
+      const bar = headerRef.current;
+      const wrap = wrapperRef.current;
+      if (!svg || !bar || !wrap) return;
+
+      const bw = Math.round(bar.offsetWidth);
+      const bh = Math.round(bar.offsetHeight);
+      if (bw <= 0 || bh <= 0) return;
+
+      const pw = panelEl ? Math.round(panelEl.offsetWidth) : filterDimsRef.current.pw;
+      const ph = panelEl ? Math.round(panelEl.offsetHeight) : filterDimsRef.current.ph;
+
+      const prev = filterDimsRef.current;
+      if (bw === prev.bw && bh === prev.bh && pw === prev.pw && ph === prev.ph) {
+        return;
+      }
+
+      const pillMap = buildAppleLiquidMaps(bw, bh, bh / 2, 18, 18, 8);
+      if (!pillMap) return;
+
+      let defsHtml =
+        buildFilterMarkup("sd-lg-pill-dark", pillMap, 3.2, 3.0, 0.28) +
+        buildFilterMarkup("sd-lg-pill-light", pillMap, 3.2, 2.6, 0.72);
+
+      let panelReady = false;
+      if (pw > 0 && ph > 0) {
+        const panelMap = buildAppleLiquidMaps(pw, ph, 28, 38, 28, 12);
+        if (panelMap) {
+          defsHtml +=
+            buildFilterMarkup("sd-lg-panel-dark", panelMap, 7.5, 3.4, 0.26) +
+            buildFilterMarkup("sd-lg-panel-light", panelMap, 7.5, 3.0, 0.74);
+          panelReady = true;
+        }
+      }
+
+      filterDimsRef.current = { bw, bh, pw, ph };
+      svg.innerHTML = `<defs>${defsHtml}</defs>`;
+      wrap.dataset.lgPillSvg = "ready";
+      if (panelReady) {
+        wrap.dataset.lgPanelSvg = "ready";
+      }
+    },
+    []
+  );
+
+  // Build resting pill Snell filter off the critical path (desktop Chromium only)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!window.matchMedia("(min-width: 768px)").matches) return;
+    if (!supportsChromiumBackdropSvg()) return;
+
+    const run = () => syncOpticalFilters();
+    let idleId: number | null = null;
+    let timeoutId: number | null = null;
+
+    const win = window;
+    if (typeof win.requestIdleCallback === "function") {
+      idleId = win.requestIdleCallback(run, { timeout: 600 });
+    } else {
+      timeoutId = win.setTimeout(run, 120);
+    }
+
+    const bar = headerRef.current;
+    let ro: ResizeObserver | null = null;
+    let resizeTimer: number | null = null;
+
+    if (bar && typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(() => {
+        if (resizeTimer) window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => syncOpticalFilters(), 100);
+      });
+      ro.observe(bar);
+    }
+
+    return () => {
+      if (idleId !== null && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== null) window.clearTimeout(timeoutId);
+      if (resizeTimer !== null) window.clearTimeout(resizeTimer);
+      ro?.disconnect();
+    };
+  }, [syncOpticalFilters]);
+
+  const cancelCloseTimer = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
+
+  const closeDesktopMenu = useCallback(() => {
+    cancelCloseTimer();
+    setActiveMenu(null);
+  }, [cancelCloseTimer]);
+
+  const scheduleDesktopClose = useCallback(() => {
+    cancelCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      setActiveMenu(null);
+    }, 170);
+  }, [cancelCloseTimer]);
+
+  const openDesktopMenu = useCallback(
+    (key: DesktopMenuKey) => {
+      cancelCloseTimer();
+      setActiveMenu(key);
+    },
+    [cancelCloseTimer]
+  );
+
+  const prefetchDesktopPanel = useCallback(() => {
+    if (panelPrefetchedRef.current) return;
+    panelPrefetchedRef.current = true;
+    void import("@/components/layout/DesktopMegaPanel");
+  }, []);
+
+  const handlePanelResize = useCallback(
+    (el: HTMLDivElement | null) => {
+      if (!el) return;
+      syncOpticalFilters(el);
+    },
+    [syncOpticalFilters]
+  );
+
+  // Close desktop menu on Escape, outside click, or shrink below md breakpoint
+  useEffect(() => {
+    if (!activeMenu) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeDesktopMenu();
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
+        closeDesktopMenu();
+      }
+    };
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onMediaChange = (ev: MediaQueryListEvent) => {
+      if (!ev.matches) closeDesktopMenu();
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    mq.addEventListener("change", onMediaChange);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+      mq.removeEventListener("change", onMediaChange);
+    };
+  }, [activeMenu, closeDesktopMenu]);
+
+  useEffect(() => {
+    return () => cancelCloseTimer();
+  }, [cancelCloseTimer]);
+
+  // Closing by Close or Escape hands focus back to the mobile button that opened it.
   const closeMobile = useCallback(() => {
     setMobileOpen(false);
     menuButtonRef.current?.focus();
@@ -218,216 +376,200 @@ export default function Navigation() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleNavClick = (href: string) => {
-    setMobileOpen(false);
-    if (isExternal(href)) {
-      // A product living on its own domain (Crawl Daddy). New tab, so the
-      // portfolio stays where the visitor left it.
-      window.open(href, "_blank", "noopener,noreferrer");
-      return;
-    }
-    if (href.startsWith("#")) {
-      if (typeof window !== "undefined" && window.location.pathname !== "/") {
-        // Coming from a sub-page (/about, /projects, /faq, etc.): force a
-        // real navigation so the browser resolves the hash and scrolls.
-        // router.push("/#section") doesn't trigger native hash scroll
-        // under App Router SPA navigation.
-        // The rule below reads this as mutating an out-of-scope variable, but
-        // this is a browser navigation from an event handler, not render state.
-        // eslint-disable-next-line react-hooks/immutability
-        window.location.href = "/" + href;
+  const handleNavClick = useCallback(
+    (href: string) => {
+      setMobileOpen(false);
+      closeDesktopMenu();
+
+      if (isExternal(href)) {
+        window.open(href, "_blank", "noopener,noreferrer");
         return;
       }
-      const el = document.querySelector(href);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    } else {
-      // Cross-route link (e.g. /projects)
-      router.push(href);
-    }
-  };
+      if (href.startsWith("#")) {
+        if (typeof window !== "undefined" && window.location.pathname !== "/") {
+          window.location.href = "/" + href;
+          return;
+        }
+        const el = document.querySelector(href);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      } else if (href === "/" && typeof window !== "undefined" && window.location.pathname === "/") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        router.push(href);
+      }
+    },
+    [closeDesktopMenu, router]
+  );
 
-  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleLogoClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    closeDesktopMenu();
     if (typeof window !== "undefined" && window.location.pathname === "/") {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    // On any sub-page, let the browser follow href="/" naturally.
   };
 
   return (
     // Above the floating chat launcher (1000) and the robot mascot (9999),
-    // both of which were landing on top of the open phone menu's lower rows
-    // and swallowing their taps. Still below the tour overlay (999998).
-    <div className="fixed top-0 left-0 right-0 z-[10000] flex justify-center px-4 pt-4 sm:pt-6 pointer-events-none">
-      {/* ── Floating Dark Pill ── */}
+    // below the tour overlay (999998) and loader (99999).
+    <div
+      ref={wrapperRef}
+      className={`sd-lg-nav ${isLight ? "sd-lg-light" : "sd-lg-dark"} fixed top-0 left-0 right-0 z-[10000] flex flex-col items-center px-4 pt-4 sm:pt-6 pointer-events-none`}
+    >
+      {/* Hidden SVG filter graph — populated lazily on desktop Chromium only */}
+      <svg
+        ref={svgRef}
+        className="sd-lg-svg-defs"
+        aria-hidden="true"
+        focusable="false"
+      />
+
+      {/* ── Top Floating Pill (Mobile: original dark slab; Desktop >= md: Apple Regular Liquid Glass) ── */}
       <m.header
+        ref={headerRef}
         id="tour-nav"
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        // relative z-50 keeps the pill (and its close button) above the mobile
-        // scrim, which sits at z-30.
-        className={`pointer-events-auto relative z-50 w-full max-w-[60rem] transition-all duration-500 rounded-[2rem] bg-[#0A0A0C]/75 backdrop-blur-2xl backdrop-saturate-[180%] border border-white/15 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),inset_0_-1px_1px_0_rgba(255,255,255,0.04),0_8px_32px_-4px_rgba(0,0,0,0.55)] ${
+        onPointerEnter={prefetchDesktopPanel}
+        onMouseEnter={cancelCloseTimer}
+        onMouseLeave={scheduleDesktopClose}
+        className={`sd-lg-bar pointer-events-auto relative z-50 w-full max-w-[60rem] transition-all duration-500 rounded-[2rem] bg-[#0A0A0C]/75 backdrop-blur-2xl backdrop-saturate-[180%] border border-white/15 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),inset_0_-1px_1px_0_rgba(255,255,255,0.04),0_8px_32px_-4px_rgba(0,0,0,0.55)] ${
           scrolled ? "py-1.5 px-3" : "py-2 px-4"
         }`}
       >
-        <nav className="flex items-center justify-between">
+        {/* Desktop-only optical refraction + wet dome layers */}
+        <div className="hidden md:block sd-lg-optic-bg" aria-hidden="true" />
+        <div className="hidden md:block sd-lg-wet-dome" aria-hidden="true" />
+
+        <nav className="sd-lg-bar-inner flex items-center justify-between" aria-label="Primary navigation">
           {/* Logo */}
           <m.a
             href="/"
             onClick={handleLogoClick}
             aria-label="Suman Debnath — home"
-            className="flex items-center gap-3 group px-2"
+            className="flex items-center gap-3 group px-2 md:px-0"
             whileHover={{ scale: 1.02 }}
           >
-            {/* Branding Logo */}
-            {/* Held at w-28 until lg. The centre group is absolutely centred, so
-                the logo and it are on a collision course at the md breakpoint —
-                six dropdowns need every pixel between 768px and 1024px. */}
             <div className="relative h-8 w-28 lg:w-36 flex items-center justify-start">
-              {/* The source is 1520x348 and this box is at most 144x32, so a
-                  plain <img> shipped ~100 KB to draw a thumbnail. next/image
-                  resizes and serves AVIF/WebP instead.
-                  `loading="eager"` rather than `priority` on purpose: priority
-                  injects a preload <link> that would compete with the hero
-                  portrait, which is this page's LCP element. */}
               <Image
                 src="/branding/logo_navbar_v2.png"
                 alt="Suman Debnath Logo"
                 fill
                 sizes="144px"
                 loading="eager"
-                className="object-contain object-left"
+                className="object-contain object-left sd-lg-logo-img"
               />
             </div>
           </m.a>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
-            {navLinks.map((link, i) => {
-              if (link.submenus) {
+          {/* Desktop Dotless Liquid Glass Nav Links */}
+          <div className="hidden md:flex sd-lg-links">
+            {TOP_NAV_ITEMS.map((item) => {
+              const isOpen = !!item.menuKey && activeMenu === item.menuKey;
+              const toneStyle = {
+                ["--accent" as string]: item.color,
+                ["--accent2" as string]: item.color2,
+                ["--accent3" as string]: item.color3,
+                ["--accent-ink" as string]: item.ink,
+              } as CSSProperties;
+
+              if (item.menuKey) {
+                const menuKey = item.menuKey;
                 return (
-                  <div key={link.label} className="relative group">
-                    {/* A group with its own `href` is both a destination and a
-                        menu: hovering opens the dropdown, clicking goes to the
-                        page. "Home" was previously a dead button — the only way
-                        back to / was the logo. */}
-                    <m.button
-                      initial={{ opacity: 0, y: -10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.1 + i * 0.05, duration: 0.4 }}
-                      onClick={link.href ? () => handleNavClick(link.href!) : undefined}
-                      aria-label={link.href ? `${link.label} — open page, or hover for its sections` : undefined}
-                      style={hueVars(link.color)}
-                      className={`px-2 lg:px-3 py-2 text-[12px] lg:text-[13px] font-medium text-[#bdbdc2] transition-all duration-200 rounded-full group-hover:text-[var(--c)] group-hover:bg-[var(--cb)] group-hover:shadow-[inset_0_0_0_1px_var(--cr),0_5px_18px_-8px_var(--c)] flex items-center gap-1 lg:gap-1.5 whitespace-nowrap ${
-                        link.href ? "cursor-pointer" : "cursor-default"
-                      }`}
+                  <button
+                    key={item.id}
+                    type="button"
+                    style={toneStyle}
+                    aria-expanded={isOpen}
+                    aria-haspopup="true"
+                    aria-label={
+                      item.href
+                        ? `${item.label} — open page, or hover for its sections`
+                        : `${item.label} menu`
+                    }
+                    className={`sd-lg-nav-btn ${isOpen ? "is-active" : ""}`}
+                    onMouseEnter={() => openDesktopMenu(menuKey)}
+                    onFocus={() => openDesktopMenu(menuKey)}
+                    onClick={() => {
+                      if (item.href) {
+                        handleNavClick(item.href);
+                      } else {
+                        setActiveMenu((prev) => (prev === menuKey ? null : menuKey));
+                      }
+                    }}
+                  >
+                    <span>{item.label}</span>
+                    <svg
+                      className="sd-lg-chev"
+                      width="11"
+                      height="11"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
                     >
-                      {link.label}
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-50"><path d="m6 9 6 6 6-6"/></svg>
-                    </m.button>
-                    {/* Dropdown */}
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50">
-                      <div className="flex flex-col min-w-[150px] bg-[#0A0A0C]/95 backdrop-blur-xl border border-white/[0.08] rounded-xl p-1.5 shadow-2xl">
-                        {link.submenus.map((sub) => {
-                          // Nested level (e.g. Agents → PACT Agent): a side flyout.
-                          if (sub.submenus) {
-                            return (
-                              <div key={sub.label} className="relative group/sub">
-                                <div style={hueVars(sub.color)} className="flex items-center justify-between gap-2 px-3 py-2 text-xs font-medium text-[#bdbdc2] transition-all group-hover/sub:text-[var(--c)] group-hover/sub:bg-[var(--cb)] group-hover/sub:shadow-[inset_0_0_0_1px_var(--cr)] rounded-lg cursor-default">
-                                  {sub.label}
-                                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="opacity-50"><path d="m9 18 6-6-6-6" /></svg>
-                                </div>
-                                {/* Side flyout */}
-                                <div className="absolute top-0 left-full pl-2 opacity-0 translate-x-1 pointer-events-none group-hover/sub:opacity-100 group-hover/sub:translate-x-0 group-hover/sub:pointer-events-auto transition-all duration-200 z-50">
-                                  <div className="flex flex-col min-w-[150px] bg-[#0A0A0C]/95 backdrop-blur-xl border border-white/[0.08] rounded-xl p-1.5 shadow-2xl">
-                                    {sub.submenus.map((leaf) => leaf.nativeLink ? (
-                                      <a key={leaf.href} href={leaf.href} style={hueVars(leaf.color)} className={nestedLeafClass}>
-                                        {leaf.label}
-                                      </a>
-                                    ) : (
-                                      <button
-                                        key={leaf.href}
-                                        onClick={() => handleNavClick(leaf.href!)}
-                                        style={hueVars(leaf.color)}
-                                        className={nestedLeafClass}
-                                      >
-                                        {leaf.label}
-                                        {isExternal(leaf.href) && <ExternalMark />}
-                                      </button>
-                                    ))}
-                                  </div>
-                                </div>
-                              </div>
-                            );
-                          }
-                          return (
-                            <button
-                              key={sub.href}
-                              onClick={() => handleNavClick(sub.href!)}
-                              style={hueVars(sub.color)}
-                              className="text-left px-3 py-2 text-xs font-medium text-[#bdbdc2] transition-all hover:text-[var(--c)] hover:bg-[var(--cb)] hover:shadow-[inset_0_0_0_1px_var(--cr)] rounded-lg"
-                            >
-                              {sub.label}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
                 );
               }
 
               return (
-                <m.button
-                  key={link.href}
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + i * 0.05, duration: 0.4 }}
-                  onClick={() => handleNavClick(link.href!)}
-                  style={hueVars(link.color)}
-                  className="px-2 lg:px-3 py-2 text-[12px] lg:text-[13px] font-medium text-[#bdbdc2] transition-all duration-200 rounded-full whitespace-nowrap hover:text-[var(--c)] hover:bg-[var(--cb)] hover:shadow-[inset_0_0_0_1px_var(--cr),0_5px_18px_-8px_var(--c)]"
+                <a
+                  key={item.id}
+                  href={item.href}
+                  style={toneStyle}
+                  className="sd-lg-nav-btn"
+                  onMouseEnter={closeDesktopMenu}
+                  onClick={(e) => {
+                    if (
+                      e.metaKey ||
+                      e.ctrlKey ||
+                      e.shiftKey ||
+                      e.altKey ||
+                      e.button !== 0
+                    ) {
+                      closeDesktopMenu();
+                      return;
+                    }
+                    e.preventDefault();
+                    if (item.href) handleNavClick(item.href);
+                  }}
                 >
-                  {link.label}
-                </m.button>
+                  <span>{item.label}</span>
+                </a>
               );
             })}
           </div>
 
-          {/* Right Actions */}
-          <div className="hidden md:flex items-center gap-3">
-            {/* Cmd+K button styled like a sleek badge */}
-            <m.button
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
-              onClick={() =>
-                window.dispatchEvent(new CustomEvent("open-command-palette"))
-              }
-              // lg, not md: a ⌘K badge is useless on a tablet with no keyboard,
-              // and dropping it below 1024px buys the six-item bar the room it
-              // needs. The phone menu's black bar still carries "Search ⌘K".
-              className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/[0.08] text-[#bdbdc2] hover:text-[#f5f5f7] hover:border-white/[0.15] bg-white/[0.02] transition-all duration-200 text-xs font-mono"
-            >
-              <span>⌘K</span>
-            </m.button>
-            {/* This is the menu's Contact entry — it goes to the real /contact
-                page now rather than scrolling to the homepage's closing strip,
-                which had no form and no way to actually send anything. */}
+          {/* Desktop Right Actions */}
+          <div className="hidden md:flex sd-lg-right">
             <button
-              onClick={() => handleNavClick("/contact")}
-              className="px-4 py-1.5 rounded-full bg-[#f5f5f7] text-black text-[13px] font-medium hover:bg-white transition-colors"
+              type="button"
+              onClick={() => {
+                closeDesktopMenu();
+                window.dispatchEvent(new CustomEvent("open-command-palette"));
+              }}
+              aria-label="Open command palette"
+              className="sd-lg-cmd"
+            >
+              ⌘K
+            </button>
+            <Link
+              href="/contact"
+              prefetch={false}
+              onClick={closeDesktopMenu}
+              className="sd-lg-cta"
             >
               Let&apos;s Talk
-            </button>
+            </Link>
           </div>
 
-          {/* Mobile Toggle — labelled, not a bare icon: NN/g found the
-              hamburger glyph alone is not universally read as "menu". Orange,
-              because pressing it turns the whole screen that colour. The
-              ::after widens the hit area to 44px+ without growing the pill.
-              Only "Menu", never "Close": the open sheet covers this bar and
-              carries its own Close. */}
+          {/* Mobile Toggle — UNTOUCHED */}
           <button
             ref={menuButtonRef}
             className="md:hidden relative flex items-center gap-1.5 rounded-full bg-[#FF5500] px-3.5 py-2 font-dmmono text-[11px] uppercase tracking-[0.12em] text-[#0A0A0C] touch-manipulation after:absolute after:-inset-[6px] after:content-[''] active:bg-[#FF6B1A]"
@@ -442,7 +584,21 @@ export default function Navigation() {
         </nav>
       </m.header>
 
-      {/* The phone menu — a full-screen orange sheet. See MobileMenu.tsx. */}
+      {/* Desktop Mega-Panel — mounted ONLY on desktop while a menu is open */}
+      {activeMenu && (
+        <div className="hidden md:flex w-full justify-center pointer-events-none">
+          <DesktopMegaPanel
+            activeMenu={activeMenu}
+            onNavigate={handleNavClick}
+            onClose={closeDesktopMenu}
+            onMouseEnter={cancelCloseTimer}
+            onMouseLeave={scheduleDesktopClose}
+            onPanelResize={handlePanelResize}
+          />
+        </div>
+      )}
+
+      {/* The phone menu — UNTOUCHED (MobileMenu.tsx) */}
       <AnimatePresence>
         {mobileOpen && (
           <MobileMenu
