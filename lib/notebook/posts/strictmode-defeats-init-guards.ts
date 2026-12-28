@@ -11,7 +11,6 @@ const post: Post = {
   keywords: ["React StrictMode double mount", "useEffect runs twice", "init guard StrictMode", "StrictMode breaks my code"],
   published: "2026-08-24",
   category: "React",
-  pick: true,
   // Every React codebase with a module-level guard meets this eventually, and the dev-only asymmetry makes it maddening. Less searched than the CSS one only because people misattribute it.
   popularity: {
     searchDemand: 15,

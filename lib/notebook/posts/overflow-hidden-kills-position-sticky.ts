@@ -12,7 +12,6 @@ const post: Post = {
   published: "2026-08-24",
   category: "CSS & Layout",
   featured: true,
-  pick: true,
   // "position sticky not working" is among the most-searched CSS questions there
   // is, the behaviour is specified and will not change, and the failure is
   // completely silent — the three things that make an article travel.

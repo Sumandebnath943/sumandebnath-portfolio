@@ -15,6 +15,7 @@ const post: Post = {
   ],
   published: "2026-11-25",
   category: "Method",
+  pick: true,
   tags: [
     "AI-Native",
     "Documentation",

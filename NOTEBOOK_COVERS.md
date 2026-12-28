@@ -113,35 +113,52 @@ applies.
 
 ## 2. The style block — paste this first
 
-**Current house style, settled 11 Sep 2026.** Cinematic scene photography, not
-flat illustration. Paste this once at the top of a fresh image conversation and
-keep all of a batch in that one conversation.
+**Current house style, updated 28 Dec 2026.** Distinct, self-explanatory
+cinematic scene photography — **never a repeated desk-and-lamp template.**
 
-> House style for my blog hero images. Cinematic, photorealistic 3D render of a
-> real physical scene — dark, warm and shallow-focus, lit by one practical
-> source: a window at golden hour, a desk lamp, city lights through glass. Not
-> flat illustration, not vector, not minimalist.
+> **Standing rule (28 Dec 2026): No repeating desk setups.** Earlier dark covers
+> converged on the exact same walnut desk + brass architect's lamp + notebook
+> template, which makes adjacent cards on `/notebook` look stamped out of one
+> mould. **Every new blog cover must use a distinct, unique physical setting,
+> camera angle, lighting source, and visual metaphor that belongs specifically
+> to that article's topic.** A reader looking at the hero image alone must
+> immediately understand the core message of the post without reading the body.
+> Family resemblance across the notebook comes from the **layout, display serif,
+> 3:2 ratio, dark readable left third, and composited bottom-left wordmark** —
+> never from reusing the same desk.
+
+> House style for my blog hero images. Cinematic, photorealistic photography or
+> 3D render of a **unique, topic-specific real physical scene** — dark, moody,
+> tactile, and shallow-focus, lit by a practical light source that belongs to
+> that world (e.g. a backlit broadcast indicator panel, overhead studio light,
+> industrial control wall, street/transit signage at dusk, laboratory optical
+> bench, printing press, architectural atrium, glass archive). **Do NOT default
+> to a desk, desk lamp, coffee mug, or open notebook** unless the article is
+> literally about desk work and no recent cover uses one. Not flat illustration,
+> not vector, not generic neon cyberpunk.
 >
 > **Layout: the left third is type, the right two-thirds is the scene.** The
 > headline sits in a large high-contrast display serif, white, with the final
 > clause in one accent colour I will name each time. Optionally one small grey
 > sans-serif strapline beneath it. Generous dark negative space behind the type
-> so every word stays legible.
+> so every word stays legible. Leave the bottom-left corner completely dark and
+> empty for the composited wordmark (§7.1).
 >
-> **Format: 3:2, 1536 × 1024.** Nothing is cropped, but keep the outer few per
-> cent clear of anything that matters.
+> **Format: 3:2, 1536 × 1024 (or 1248 × 832).** Nothing is cropped, but keep the
+> outer few per cent clear of anything that matters.
 >
-> Props in the scene must carry the article's argument, not decorate it: books
-> whose spines you can read, a mug with a line on it, a handwritten notebook, a
-> framed print on the wall. Show the failed or unfinished thing as well as the
-> successful one.
+> **Self-explanatory visual metaphor:** The scene in the right two-thirds must
+> tell the article's exact thesis at a glance — show the contrast, tension, or
+> mechanism (what worked vs. what failed, 1 vs. 3, before vs. after, broken vs.
+> fixed) using tactile real-world objects specific to the topic. Never invent
+> fake stats, IP addresses, or gibberish charts.
 >
 > Render every word of text exactly as given and spell it correctly. No people's
-> faces. No brand logos other than the one I attach.
+> faces. No brand logos other than the one I composite.
 
-Then, per image: the article's full title, the on-image text (the title, trimmed
-if it is long), the accent colour, the scene, and the logo instruction —
-*featured only, small, in a bottom corner, not the main highlight.*
+Then, per image: the article's full title, the on-image text (clear, punchy,
+self-explanatory), the accent colour, the **unique non-desk physical scene**,
+and the empty bottom-left instruction for §7.1 compositing.
 
 > **The signature is why §1.1 exists.** It sits at a frame edge on purpose, so
 > no slot may crop. Do not move it to the centre to make a crop safe; fix the
@@ -520,17 +537,21 @@ generate all twenty-six before shipping any.
 
 ## 7. Adding a cover for a new post
 
-Paste `§2`, pick an accent from `§3a` that no recent post is using, then send one
-message carrying five things:
+Paste `§2`, pick an accent from `§3a` that no recent post is using, and **choose
+a physical world and visual metaphor that does NOT repeat any recent cover
+(especially no walnut desk + brass desk lamp defaults).** Then send one message
+carrying five things:
 
 1. **The article's full title**, so the model knows what it is illustrating.
-2. **The on-image text** — the title, trimmed if long, split across two or three
-   lines with the closing clause marked as the accent-coloured one.
-3. **The accent colour**, as a hex value.
-4. **The scene**, in two or three sentences. Name the props and what is written
-   on them.
-5. **The logo instruction** — *featured only, small, in a bottom corner, not the
-   main highlight.*
+2. **The on-image text** — clear, self-explanatory headline split across two or
+   three lines with the closing clause marked as the accent-coloured one, plus
+   an optional one-line strapline that sharpens the takeaway.
+3. **The accent colour**, as a hex value (distinct from neighbouring covers).
+4. **A unique, topic-specific, self-explanatory physical scene**, in two or
+   three sentences. Name the setting, the practical light source, and the exact
+   contrast/metaphor shown so someone understands the post from the image alone.
+5. **Blank bottom-left corner** so `public/branding/logo_v2_wordmark.png` can be
+   composited cleanly via §7.1.
 
 Then paste a short **more context** paragraph: the article's real numbers and
 its finding. It is what stops the model inventing a generic tech scene.
@@ -543,9 +564,12 @@ its finding. It is what stops the model inventing a generic tech scene.
 > data is a claim**, and the article underneath it is being read by people who
 > check.
 
-The test for the scene is whether somebody who has not read the post can guess
-what it is about. "A robot at a laptop" fails that test for every article here.
-Five headstones named after the five bugs does not.
+The test for the scene is twofold: **(a) is it self-explanatory** — can someone
+who has not read the post immediately tell what the article argues from the
+image alone? And **(b) is it distinct** — if you line it up next to the last
+five covers, does it inhabit its own physical world rather than repeating the
+same desk, lamp, and notebook? "A robot at a laptop" fails test (a); another
+walnut desk with a brass lamp fails test (b).
 
 ### 7.1 Always composite the real logo asset — never let the model draw your signature
 

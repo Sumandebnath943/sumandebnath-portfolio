@@ -11,7 +11,6 @@ const post: Post = {
   keywords: ["JSON-LD not showing Next.js", "next/script beforeInteractive", "structured data not in HTML", "Next.js structured data missing"],
   published: "2026-08-26",
   category: "Next.js",
-  pick: true,
   // Silent, affects a common pattern, and the diagnostic everyone reaches for
   // first — DevTools — is the one that hides it. Low coverage: the next/script
   // docs describe what beforeInteractive does for scripts, not what it means

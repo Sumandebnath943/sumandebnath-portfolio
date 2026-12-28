@@ -11,7 +11,6 @@ const post: Post = {
   keywords: ["how to write better prompts", "context engineering", "prompt research process", "AI prompting workflow"],
   published: "2026-08-26",
   category: "Method",
-  pick: true,
   // Enormous search demand around prompting, almost all of it answered with
   // template lists. The proportions argument — generation is the cheapest phase,
   // so speed is not the constraint — is the part nobody writes.

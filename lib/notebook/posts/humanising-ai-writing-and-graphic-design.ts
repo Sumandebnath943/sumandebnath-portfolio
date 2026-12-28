@@ -23,6 +23,7 @@ const post: Post = {
   published: "2026-12-13",
   category: "Marketing & AI",
   featured: true,
+  pick: true,
   // High demand and pain across marketing and design teams; evergreen because
   // distributional convergence is structural to probabilistic generation rather
   // than tied to one model release. Gap is solid because existing coverage

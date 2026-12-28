@@ -11,7 +11,6 @@ const post: Post = {
   keywords: ["Next.js 16 middleware", "proxy.ts Next.js", "middleware.ts removed", "Next.js 16 migration"],
   published: "2026-08-24",
   category: "Next.js",
-  pick: true,
   // High demand during the migration window and very little written about it yet — but it decays as Next 16 stops being new, which is what caps it.
   popularity: {
     searchDemand: 17,

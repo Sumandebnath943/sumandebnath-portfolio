@@ -30,7 +30,8 @@ const post: Post = {
   readingMinutes: 8,
   cover: "/notebook/cited-by-chatgpt-what-i-changed.webp",
   coverAlt:
-    "An illustrated desk scene: a laptop showing ChatGPT answering \"who is Suman Debnath\" and citing sumandebnath.houseofnamus.com, beside an open notebook ticking off llms.txt, structured data, answer blocks and entity disambiguation — with keyword stuffing left unticked and marked as not having worked.",
+    "A dark concrete and brushed-steel broadcast control wall holding four glass indicator lightboxes in a 2-by-2 grid: one glowing bright mint and reading 'CITED' while the other three stay dark and unlit reading 'SILENT'. Below them on a steel rail, a braided cable tagged 'AEO STRUCTURE' is plugged into an active mint-lit port beside a coiled, unplugged cable carrying a red tag reading 'KEYWORD STUFFING'.",
+  shareCover: true,
   facts: [
     { label: "First observed", value: "24 August 2026" },
     { label: "Queries", value: "\"who is suman debnath\", \"suman debnath portfolio\"" },
@@ -98,6 +99,15 @@ const post: Post = {
         "**Structured data that a non-JavaScript crawler can actually see** — which turned out to be its own separate problem, and its own article.",
         "**Crawl access stated explicitly** for around thirty named agents, including the retrieval fetchers that honour different rules from the training crawlers.",
       ],
+    },
+    {
+      kind: "figure",
+      src: "/notebook/cited-by-chatgpt-what-i-changed-quoted.webp",
+      alt: "A screen-print illustration of a printed page with a single paragraph lifted cleanly upward between two large quotation marks, alongside bold uppercase lettering reading 'QUOTED, NOT RANKED'.",
+      width: 1280,
+      height: 853,
+      caption:
+        "Answer engines do not rank ten blue links — they lift a self-contained passage out of the page. Everything in the list above exists to make that lift possible.",
     },
     {
       kind: "p",

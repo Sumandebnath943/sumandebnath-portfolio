@@ -1822,14 +1822,24 @@ export const STATIC_IMAGE_MANIFEST: Record<string, StaticImageEntry> = {
       1280
     ]
   },
-  "/notebook/cited-by-chatgpt-what-i-changed.webp": {
-    "id": "b0e7d0bd52",
+  "/notebook/cited-by-chatgpt-what-i-changed-quoted.webp": {
+    "id": "1d9f3adbd8",
     "w": [
       256,
       480,
       828,
       1200,
       1280
+    ]
+  },
+  "/notebook/cited-by-chatgpt-what-i-changed.webp": {
+    "id": "88c2a011b5",
+    "w": [
+      256,
+      480,
+      828,
+      1200,
+      1248
     ]
   },
   "/notebook/crosspost/bugs-that-never-produce-an-error.jpg": {
