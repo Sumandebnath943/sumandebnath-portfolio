@@ -131,11 +131,12 @@ export default function Hero() {
           hands-on AI product engineering.
         </h1>
 
-        {/* ── SLIDE 01 VISUAL: Portrait (Desktop right 44% untouched; Mobile
-              framed cleanly in the open middle band so zero text covers face) ─ */}
+        {/* ── SLIDE 01 VISUAL: Portrait (Desktop lg+ untouched; Mobile starts at
+              top-[44px] with object-top and zero top alpha mask so hair/head at
+              14.1% from top is NEVER clipped on any phone height) ─────────── */}
         <div
           aria-hidden={slide !== 0}
-          className={`pointer-events-none select-none transition-all duration-500 ease-out motion-reduce:transition-none absolute inset-x-0 top-[148px] bottom-[155px] lg:inset-x-auto lg:top-0 lg:right-0 lg:bottom-0 lg:w-[44%] ${
+          className={`pointer-events-none select-none transition-all duration-500 ease-out motion-reduce:transition-none absolute inset-x-0 top-[44px] bottom-[130px] lg:inset-x-auto lg:top-0 lg:right-0 lg:bottom-0 lg:w-[44%] ${
             slide === 0 ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
           }`}
         >
@@ -146,27 +147,11 @@ export default function Hero() {
               fill
               priority
               fetchPriority="high"
-              sizes="(min-width: 1024px) 44vw, 90vw"
-              className="object-cover object-[54%_18%] lg:object-[center_22%] grayscale brightness-[0.86] lg:brightness-[0.82] contrast-[1.06]"
-              style={{
-                maskImage:
-                  "linear-gradient(to right, transparent 0%, black 22%, black 88%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 15%, black 76%, transparent 100%)",
-                maskComposite: "intersect",
-                WebkitMaskImage:
-                  "linear-gradient(to right, transparent 0%, black 22%, black 88%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 15%, black 76%, transparent 100%)",
-                WebkitMaskComposite: "source-in",
-              }}
+              sizes="(min-width: 1024px) 44vw, 100vw"
+              className="sd-portrait-mask object-cover object-top lg:object-[center_22%] grayscale brightness-[0.88] lg:brightness-[0.82] contrast-[1.06]"
             />
             {/* Warm electric-orange tint over the B&W portrait */}
-            <div
-              className="absolute inset-0 bg-[#FF5500] mix-blend-color opacity-[0.42]"
-              style={{
-                maskImage:
-                  "linear-gradient(to right, transparent 0%, black 32%, black 84%, transparent 100%)",
-                WebkitMaskImage:
-                  "linear-gradient(to right, transparent 0%, black 32%, black 84%, transparent 100%)",
-              }}
-            />
+            <div className="sd-portrait-tint-mask absolute inset-0 bg-[#FF5500] mix-blend-color opacity-[0.42]" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_55%_40%,rgba(255,100,0,0.35)_0%,transparent_70%)] mix-blend-screen opacity-70" />
             <div
               className="absolute inset-0 hero-radar-dots opacity-[0.45]"
@@ -177,7 +162,7 @@ export default function Hero() {
                   "radial-gradient(ellipse 52% 50% at 55% 42%, black 0%, transparent 75%)",
               }}
             />
-            <div className="absolute left-[62%] top-[38%] lg:left-[56%] lg:top-[40%] -translate-x-1/2 -translate-y-1/2">
+            <div className="absolute left-[58%] top-[36%] lg:left-[56%] lg:top-[40%] -translate-x-1/2 -translate-y-1/2">
               <span className="block w-2 h-2 rounded-full bg-[#FF5500] shadow-[0_0_12px_4px_rgba(255,85,0,0.8)] animate-pulse-glow" />
               <span
                 className="absolute inset-0 w-2 h-2 rounded-full border border-[#FF8000]"
@@ -255,7 +240,7 @@ export default function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-[44%] z-[5] pointer-events-none bg-gradient-to-t from-[#0A0A0C] via-[#0A0A0C]/90 to-transparent lg:h-[46%] lg:via-[#0A0A0C]/35" />
 
         {/* ── Shared Fixed Top Status Bar ───────────────────────────────── */}
-        <div className="relative z-20 flex items-center justify-between px-5 sm:px-6 md:px-12 lg:px-16 pt-20 lg:pt-24 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] text-[#9a8f86]">
+        <div className="relative z-20 flex items-center justify-between px-5 sm:px-6 md:px-12 lg:px-16 pt-[68px] lg:pt-24 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] text-[#9a8f86]">
           <div className="flex items-center gap-4 sm:gap-8">
             <span className="tabular-nums">
               LOCAL HOUR:{" "}
@@ -279,11 +264,11 @@ export default function Hero() {
           </a>
         </div>
 
-        {/* ── Shared Fixed Meta Grid ([001.1] & [001.2] NEVER CHANGE!) ──── */}
-        <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-6 px-5 sm:px-6 md:px-12 lg:px-16 mt-3 lg:mt-5">
+        {/* ── Shared Fixed Meta Grid ([001.1] & [001.2] NEVER CHANGE on desktop!) ── */}
+        <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-6 px-5 sm:px-6 md:px-12 lg:px-16 mt-2.5 lg:mt-5">
           {/* [001.1] role + Option 1 inline zero-footprint slide controls */}
           <div className="lg:col-span-4">
-            <div className="flex items-center gap-3.5 mb-1.5 lg:mb-2">
+            <div className="flex items-center gap-3.5 mb-1 lg:mb-2">
               <span className="font-mono text-[10px] lg:text-[11px] tracking-[0.2em] text-[#FF8000]">
                 [001.1]
               </span>
@@ -328,7 +313,7 @@ export default function Hero() {
               </div>
             </div>
 
-            <h2 className="font-anton text-[18px] sm:text-lg lg:text-[23px] leading-[1.06] tracking-wide uppercase text-[#F5F0E6]">
+            <h2 className="font-anton text-[16px] sm:text-lg lg:text-[23px] leading-[1.06] tracking-wide uppercase text-[#F5F0E6]">
               Brand Marketing Leader
               <span className="lg:hidden"> &amp; AI Product Builder</span>
               <span className="hidden lg:inline">
@@ -338,13 +323,14 @@ export default function Hero() {
             </h2>
           </div>
 
-          {/* [001.2] tagline — shifted to col-start-5 max-w-[300px] on desktop
-              so Slide 02's right-hand bezel has generous clean space. */}
-          <div className="lg:col-span-4 lg:col-start-5 lg:max-w-[300px]">
+          {/* [001.2] tagline — hidden on small phones (< md) so the mobile hero
+              breathes as a true full-bleed poster banner without text crowding
+              the portrait or ChatGPT showcase; desktop/tablet untouched. */}
+          <div className="hidden md:block lg:col-span-4 lg:col-start-5 lg:max-w-[300px]">
             <span className="hidden lg:block font-mono text-[11px] tracking-[0.2em] text-[#9a8f86] mb-2">
               [001.2]
             </span>
-            <p className="font-mono text-[9.5px] sm:text-[11px] leading-[1.5] lg:leading-[1.65] uppercase tracking-wide text-[#b8ada3]">
+            <p className="font-mono text-[11px] leading-[1.65] uppercase tracking-wide text-[#b8ada3]">
               Senior Brand Marketing Manager who builds AI-native products —
               bridging brand strategy and hands-on AI product engineering.
             </p>
@@ -352,42 +338,68 @@ export default function Hero() {
         </div>
 
         {/* ── MOBILE MIDDLE FLEX VISUAL STAGE (< lg) ──────────────────────
-            On Slide 01: open breathing window so the portrait face sits clear.
-            On Slide 02: renders the full, 100% UNCROPPED 1335x1178 ChatGPT PNG
-            inside a smoked glass bezel — zero vertical slicing or overlap! */}
-        <div className="relative z-20 flex-1 flex items-center justify-center px-5 py-2.5 min-h-0 lg:hidden">
-          <button
-            type="button"
-            tabIndex={slide === 1 ? 0 : -1}
+            On Slide 01: open poster window so the unclipped full-bleed portrait
+            glows cleanly behind the headline.
+            On Slide 02: bold studio-lit ChatGPT showcase banner with warm
+            orange backlight and 100% uncropped 1335×1178 proportions scaled to
+            viewport height so it fits any phone cleanly. */}
+        <div className="relative z-20 flex-1 flex items-center justify-center px-4 sm:px-6 py-2 min-h-0 lg:hidden">
+          <div
             aria-hidden={slide !== 1}
-            onClick={() => setDrawerOpen(true)}
-            onContextMenu={blockSave}
-            onDragStart={blockSave}
-            style={NO_SAVE_STYLE}
-            aria-label="Inspect logged-out ChatGPT screenshot citing Suman Debnath"
-            className={`relative w-full max-w-[306px] sm:max-w-[340px] rounded-[15px] p-[6px] bg-gradient-to-b from-white/[0.16] via-white/[0.05] to-white/[0.02] border border-white/[0.16] shadow-[0_24px_60px_-14px_rgba(0,0,0,0.92),0_0_38px_-14px_rgba(255,85,0,0.28)] select-none transition-all duration-500 ease-out motion-reduce:transition-none ${
+            className={`relative flex items-center justify-center w-full h-full transition-all duration-500 ease-out motion-reduce:transition-none ${
               slide === 1
                 ? "opacity-100 translate-y-0 pointer-events-auto"
                 : "opacity-0 translate-y-2 pointer-events-none"
             }`}
           >
+            {/* Matching studio orange rim light + radar dot halo for Mobile Slide 02 */}
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"
+              className="pointer-events-none absolute inset-0 hero-radar-dots opacity-35"
+              style={{
+                maskImage:
+                  "radial-gradient(ellipse 68% 68% at 50% 50%, black 0%, transparent 75%)",
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 68% 68% at 50% 50%, black 0%, transparent 75%)",
+              }}
             />
-            <div className="relative rounded-[10px] overflow-hidden bg-white">
-              <div aria-hidden className="absolute inset-0 z-10" />
-              <Image
-                src="/images/chatgpt-citation.png"
-                alt="Logged-out ChatGPT response citing Suman Debnath"
-                width={1335}
-                height={1178}
-                sizes="340px"
-                draggable={false}
-                className="block w-full h-auto pointer-events-none select-none"
+            <div
+              aria-hidden
+              className="pointer-events-none absolute w-[300px] h-[260px] rounded-full bg-[#FF5500] opacity-25 blur-[70px]"
+            />
+
+            <button
+              type="button"
+              tabIndex={slide === 1 ? 0 : -1}
+              onClick={() => setDrawerOpen(true)}
+              onContextMenu={blockSave}
+              onDragStart={blockSave}
+              style={NO_SAVE_STYLE}
+              aria-label="Inspect logged-out ChatGPT screenshot citing Suman Debnath"
+              className="relative max-w-[348px] max-h-full h-[min(42svh,308px)] aspect-[1335/1178] rounded-[16px] p-[7px] bg-gradient-to-b from-white/[0.18] via-white/[0.06] to-white/[0.02] border border-white/[0.18] shadow-[0_28px_68px_-14px_rgba(0,0,0,0.95),0_0_44px_-12px_rgba(255,85,0,0.32)] backdrop-blur-xl select-none"
+            >
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent"
               />
-            </div>
-          </button>
+              <div className="relative w-full h-full rounded-[10px] overflow-hidden bg-white ring-1 ring-black/25">
+                <div aria-hidden className="absolute inset-0 z-10" />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(128deg,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0.03)_26%,transparent_48%)]"
+                />
+                <Image
+                  src="/images/chatgpt-citation.png"
+                  alt="Logged-out ChatGPT response citing Suman Debnath"
+                  width={1335}
+                  height={1178}
+                  sizes="360px"
+                  draggable={false}
+                  className="block w-full h-full object-contain pointer-events-none select-none"
+                />
+              </div>
+            </button>
+          </div>
         </div>
 
         {/* ── GIANT HOOK SLOT (ONLY THE HOOK CROSS-FADES!) ──────────────── */}
@@ -404,7 +416,7 @@ export default function Hero() {
             >
               <h2
                 aria-hidden="true"
-                className="font-anton uppercase text-[#F5F0E6] leading-[0.98] lg:leading-[0.93] tracking-[-0.01em] text-[31px] sm:text-[42px] md:text-[58px] lg:text-[78px] xl:text-[90px] [text-shadow:0_6px_32px_rgba(0,0,0,0.75)]"
+                className="font-anton uppercase text-[#F5F0E6] leading-[0.95] lg:leading-[0.93] tracking-[-0.01em] text-[9.2vw] sm:text-[42px] md:text-[58px] lg:text-[78px] xl:text-[90px] [text-shadow:0_6px_32px_rgba(0,0,0,0.8)]"
               >
                 <span className="block">9 Years Scaling Brands.</span>
                 <span className="block">2 Years Building</span>
@@ -412,7 +424,7 @@ export default function Hero() {
               <div className="flex items-end flex-wrap">
                 <span
                   aria-hidden="true"
-                  className="inline-block font-anton uppercase leading-[0.98] lg:leading-[0.93] tracking-[-0.01em] text-[31px] sm:text-[42px] md:text-[58px] lg:text-[78px] xl:text-[90px] text-transparent bg-clip-text bg-[linear-gradient(90deg,#FF5500_0%,#FF6B1A_26%,#FF9A4D_50%,#FF6B1A_74%,#FF5500_100%)] [text-shadow:none]"
+                  className="inline-block font-anton uppercase leading-[0.95] lg:leading-[0.93] tracking-[-0.01em] text-[9.2vw] sm:text-[42px] md:text-[58px] lg:text-[78px] xl:text-[90px] text-transparent bg-clip-text bg-[linear-gradient(90deg,#FF5500_0%,#FF6B1A_26%,#FF9A4D_50%,#FF6B1A_74%,#FF5500_100%)] [text-shadow:none]"
                 >
                   AI Systems.
                 </span>
@@ -448,7 +460,7 @@ export default function Hero() {
             >
               <h2
                 aria-hidden="true"
-                className="font-anton uppercase text-[#F5F0E6] leading-[0.98] lg:leading-[0.93] tracking-[-0.01em] text-[31px] sm:text-[42px] md:text-[58px] lg:text-[78px] xl:text-[90px] [text-shadow:0_6px_32px_rgba(0,0,0,0.75)]"
+                className="font-anton uppercase text-[#F5F0E6] leading-[0.95] lg:leading-[0.93] tracking-[-0.01em] text-[9.2vw] sm:text-[42px] md:text-[58px] lg:text-[78px] xl:text-[90px] [text-shadow:0_6px_32px_rgba(0,0,0,0.8)]"
               >
                 <span className="block">Don’t Take My Word.</span>
                 <span className="block">Ask ChatGPT</span>
@@ -456,7 +468,7 @@ export default function Hero() {
               <div className="flex items-end flex-wrap">
                 <span
                   aria-hidden="true"
-                  className="inline-block font-anton uppercase leading-[0.98] lg:leading-[0.93] tracking-[-0.01em] text-[31px] sm:text-[42px] md:text-[58px] lg:text-[78px] xl:text-[90px] text-transparent bg-clip-text bg-[linear-gradient(90deg,#FF5500_0%,#FF6B1A_26%,#FF9A4D_50%,#FF6B1A_74%,#FF5500_100%)] [text-shadow:none]"
+                  className="inline-block font-anton uppercase leading-[0.95] lg:leading-[0.93] tracking-[-0.01em] text-[9.2vw] sm:text-[42px] md:text-[58px] lg:text-[78px] xl:text-[90px] text-transparent bg-clip-text bg-[linear-gradient(90deg,#FF5500_0%,#FF6B1A_26%,#FF9A4D_50%,#FF6B1A_74%,#FF5500_100%)] [text-shadow:none]"
                 >
                   Who I Am.
                 </span>
