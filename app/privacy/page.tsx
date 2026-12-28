@@ -184,7 +184,7 @@ export default function PrivacyPage() {
             <Bullet>
               <span className="text-white/85">Google Analytics 4</span> — measures
               traffic and on-page behaviour. It sets cookies and shares data with
-              Google. One of the two properties on this site is linked to Google Ads,
+              Google. This property is linked to Google Ads,
               which means the data may also be used for advertising measurement and
               remarketing audiences.
             </Bullet>

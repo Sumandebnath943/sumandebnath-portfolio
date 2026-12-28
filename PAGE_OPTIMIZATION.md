@@ -742,29 +742,25 @@ completely un-animated and render `#tour-nav` as a plain `<header>` (retaining
 |---|---|---|
 | Freeze the idle robot so the page reaches main-thread quiet | **Declined** | Would move TBT more than everything else combined. Refused anyway: a mascot that holds still is a different mascot. |
 | Skip the mascot on phones | **Declined** | It is the site's one living thing. A portfolio that is fun on desktop and inert on mobile is the worse trade. |
-| Google Analytics — two properties, ~358 KB, ~470 ms CPU | **Dropped until further notice** | See §5.1 before touching it. |
+| Google Analytics — duplicate `G-52W6W0B4W6` container (~201 KiB, ~463 ms CPU) | **Resolved (28 Dec 2026)** | Linked Google Ads directly to `G-9D3BDPZH49` in GA4 Admin and removed the redundant second `gtag('config', 'G-52W6W0B4W6')` call from `app/layout.tsx` (zero data loss, single container). See §5.1. |
 | Inline critical CSS / defer the rest | **Not done — high risk** | Biggest single opportunity (850 ms mobile) *and* the likeliest to break the design silently. Critical-CSS extraction guesses which rules matter; a wrong guess is a flash of unstyled content or one subtly wrong section. |
 | `browserslist` to drop legacy polyfills | **Left open — trivial** | 13.7 KiB, Lighthouse **weight 0**. Four lines. Drops pre-2021 browsers. |
 | Lazy-load below-fold client components | **Not attempted** | Would address desktop's TBT. Medium risk: hydration, scroll animations, the site tour. |
 | Shorten the loader | **Design decision, settled** | The ~4.1 s black screen *is* mobile's Speed Index. |
 | Magnetic / sticky mega-menu card physics (`rAF` spring field) | **Declined — removed on purpose** | Prototyped in `temp-desktop-menu-mockups/` on 28 Dec 2026; Suman explicitly asked to remove all mega-menu animations in favor of instant, zero-lag interaction. |
 
-### 5.1 If GA is ever revisited
+### 5.1 GA4 single-container consolidation (28 Dec 2026)
 
 | | Transfer | CPU (mobile) |
 |---|---|---|
-| `G-52W6W0B4W6` (Ads-linked) | 188.0 KiB | 309 ms |
-| `G-9D3BDPZH49` (portfolio) | 161.5 KiB | 184 ms |
+| `G-52W6W0B4W6` (`houseofnamus.com`, removed from portfolio) | ~201 KiB | ~463 ms |
+| `G-9D3BDPZH49` (portfolio, linked directly to Google Ads) | ~181 KiB | ~291 ms |
 
-The site loads gtag once; the **second `gtag('config', …)` call** in
-`app/layout.tsx` is what makes it fetch the second container. So deferring means
-splitting that one config call into a `lazyOnload` script — not changing a
-`<Script strategy>`.
-
-**Try the GA4 admin first.** If the Ads property can be attached as a connected
-site tag, the 188 KiB and 309 ms disappear entirely with **no data loss** —
-strictly better than deferring, which only moves the cost and loses visitors who
-bounce before idle.
+On 28 Dec 2026, Google Ads (`916-509-9109`) was linked directly to
+`G-9D3BDPZH49` in GA4 Admin, eliminating the need for the duplicate
+`gtag('config', 'G-52W6W0B4W6')` call in `app/layout.tsx` (`www.houseofnamus.com`
+retains `G-52W6W0B4W6` on its own site). Keep `G-9D3BDPZH49` on
+`afterInteractive` so early visits are not missed.
 
 ---
 

@@ -924,8 +924,9 @@ driver.js, and it **crosses routes** — it has to survive navigation (`8adf5ee`
 
 ### 6.6 Analytics loaded in `layout.tsx`
 
-Vercel Analytics, Vercel Speed Insights, and **two** GA4 properties
-(`G-9D3BDPZH49`, `G-52W6W0B4W6`).
+Vercel Analytics, Vercel Speed Insights, and **one** GA4 property
+(`G-9D3BDPZH49`, linked directly to Google Ads; the redundant second
+`G-52W6W0B4W6` config call was removed 28 Dec 2026).
 
 > **Trap:** `/privacy` and the footer disclosure must keep matching what
 > `layout.tsx` actually loads. If you add or remove a tracker, update the
