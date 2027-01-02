@@ -6,6 +6,13 @@ import Link from "next/link";
 import MotionProvider from "@/components/providers/MotionProvider";
 import Navigation from "@/components/layout/Navigation";
 import Contact from "@/components/sections/Contact";
+import RelatedPages from "@/components/ui/RelatedPages";
+import CareerModeButton from "@/components/ui/CareerModeButton";
+import {
+  ResumeSectionNav,
+  SoloAiPillarsGrid,
+} from "@/components/resume/ResumeInteractive";
+import { achievements } from "@/app/achievements/achievements";
 import { SITE_URL } from "@/lib/projects";
 import {
   personRef,
@@ -13,8 +20,6 @@ import {
   qaAuthorship,
   schemaDateTime,
 } from "@/lib/schema";
-import RelatedPages from "@/components/ui/RelatedPages";
-import CareerModeButton from "@/components/ui/CareerModeButton";
 import "./resume.css";
 import {
   additionalProjects,
@@ -27,40 +32,33 @@ import {
   flagshipProjects,
   identity,
   projectsPreamble,
+  researchRecord,
   RESUME_PDF,
   RESUME_UPDATED,
   RESUME_UPDATED_LABEL,
+  soloAiPillars,
   summary,
   targetRoles,
   type ResumeProject,
 } from "@/lib/resume";
 
 /* ── The question this page owns ──────────────────────────────────────────────
-   "What is Suman Debnath's experience?" — see AEO_PLAYBOOK §3.1b for the map of
-   which page owns which entity query, and the rule that no two may share one.
-
-   **The word "Résumé" stays in the title.** This page was already the strongest
-   match on the site for "Suman Debnath resume", which is a real query with real
-   intent, and trading a working keyword for a new one would be a straight
-   downgrade. The question is front-loaded because Google truncates around sixty
-   characters and an answer engine matches on the words it can see; the résumé
-   keyword follows it rather than replacing it.
-
-   **The h1 is NOT changed to the question.** It is the person's name, which is
-   the correct heading for a résumé document and already a strong entity signal.
-   /about and /profile carry their questions in the h1 because those pages have
-   no such convention to respect. Consistency of *system* matters here; identical
-   treatment does not.                                                        */
+   "What is Suman Debnath's experience?" — AEO_PLAYBOOK §3.1b.
+   • "Résumé" stays in TITLE because this URL ranks for "Suman Debnath resume".
+   • The h1 stays "Suman Debnath" (entity signal + proper résumé document head).
+   • ANSWER sits visibly in the masthead and verbatim in QAPage JSON-LD.      */
 
 const TITLE = "What is Suman Debnath's experience? — Résumé & career history";
 
 const ANSWER =
-  "Suman Debnath has nine years of experience in brand and digital marketing — institutional brand strategy, paid acquisition, SEO and campaign systems, leading a 21-person team — followed by two years building AI-native products alone. He is currently Senior Brand Marketing Manager at Pune Institute of Business Management.";
+  "Suman Debnath has nine years of experience in brand and digital marketing — institutional brand strategy, paid acquisition, SEO and campaign systems, leading a 21-person team — followed by three years building AI-native products, 60–70 agents and internal enterprise AI tools. He is Senior Brand Marketing Manager at Pune Institute of Business Management.";
+
+const TOTAL_PRODUCTS = flagshipProjects.length + additionalProjects.length;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description:
-    "Suman Debnath's experience: 9+ years in brand and product marketing, 2+ years shipping AI-native products — a 46-agent autonomous fleet, a 47M-parameter language model trained from scratch, and 21 live systems.",
+    "Suman Debnath's experience: 9+ years in brand and product marketing, 3+ years shipping AI-native products — 60–70 autonomous agents & workflows, a 47M-parameter SLM with a Zenodo DOI, internal enterprise AI systems at PIBM, and 30+ live builds.",
   alternates: { canonical: "/resume" },
   keywords: [
     "what is Suman Debnath's experience",
@@ -84,8 +82,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: ANSWER },
 };
 
-/* The literal query, marked up as a question with an answer. Distinct from the
-   ones on /about ("who is") and /profile ("known for") — one question, one URL. */
+/* ── Structured data (plain <script type="application/ld+json">, never next/script) ── */
+
 const experienceJsonLd = {
   "@context": "https://schema.org",
   "@type": "QAPage",
@@ -106,33 +104,17 @@ const experienceJsonLd = {
   },
 };
 
-/* ── Structured data ──────────────────────────────────────────────────────
-   The root layout already publishes a rich Person node at ${SITE_URL}/#person.
-   Rather than compete with it, the Person block below reuses that same @id so
-   a consumer merges the two into one entity — this page contributes only the
-   employment history the global node was missing. Compensation is deliberately
-   absent here as everywhere else.                                          */
-
 const profilePageJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   "@id": `${SITE_URL}/resume#profilepage`,
   url: `${SITE_URL}/resume`,
   name: `${identity.name} — Résumé`,
-  /* A datetime, not a date. Search Console reported "2026-08-13" as an invalid
-     datetime value for this field on 27 Aug 2026. RESUME_UPDATED stays a plain
-     date — it also drives the visible footer label — and is widened here only
-     for the structured data. lib/schema.ts. */
   dateModified: schemaDateTime(RESUME_UPDATED),
   isPartOf: { "@id": `${SITE_URL}/#website` },
-  /* Typed and named inline, carrying the same @id, so a reader that will not
-     follow the reference still gets a Person. This URL was not among the two
-     Google flagged — it resolved here, most likely because the page emits its
-     own Person node below — but the pattern was identical and depending on that
-     is what broke on /about and /profile. */
   mainEntity: personRef,
   about: { "@id": `${SITE_URL}/#person` },
-  significantLink: [`${SITE_URL}/projects`, `${SITE_URL}/contact`],
+  significantLink: [`${SITE_URL}/projects`, `${SITE_URL}/contact`, `${SITE_URL}/achievements`],
 };
 
 const personSupplementJsonLd = {
@@ -147,7 +129,12 @@ const personSupplementJsonLd = {
     "@type": "Occupation",
     name: role.title,
     occupationLocation: { "@type": "City", name: role.location },
-    description: role.bullets.map((b) => b.text).join(" "),
+    description: [
+      ...role.bullets.map((b) => b.text),
+      ...(role.enterpriseBuilds?.map(
+        (eb) => `${eb.name}: ${eb.solution} ${eb.timeSaved}`,
+      ) ?? []),
+    ].join(" "),
   })),
   worksFor: experience
     .filter((r) => r.current)
@@ -159,7 +146,7 @@ const creativeWorkJsonLd = {
   "@type": "ItemList",
   name: "AI products built by Suman Debnath",
   itemListOrder: "https://schema.org/ItemListOrderDescending",
-  numberOfItems: flagshipProjects.length + additionalProjects.length,
+  numberOfItems: TOTAL_PRODUCTS,
   itemListElement: [...flagshipProjects, ...additionalProjects].map(
     (project, i) => ({
       "@type": "ListItem",
@@ -177,32 +164,15 @@ const creativeWorkJsonLd = {
   ),
 };
 
-/* BreadcrumbList JSON-LD is NOT declared here. <Breadcrumbs> emits it together
-   with the visible trail — see components/ui/Breadcrumbs.tsx. Two BreadcrumbList
-   nodes on one URL is a conflict, and the one matching what the reader can see
-   is the one that should win. */
-
-/* ── Masthead figures ─────────────────────────────────────────────────────
-   Every one of these is stated in the résumé. They are set in the dark
-   register's monospace while still on paper — the first hint that the
-   document has a second half. Two from each side, deliberately.           */
-const TICKER = [
-  { n: "9+", l: "Years leading brand & product marketing" },
-  { n: "40–50%", l: "Website traffic growth delivered" },
-  {
-    n: String(flagshipProjects.length + additionalProjects.length),
-    l: "AI products built independently",
-  },
-  { n: "44", l: "Autonomous agents in one fleet" },
+const KPIS = [
+  { n: "9+ yrs", l: "Brand & Digital Marketing" },
+  { n: "3+ yrs", l: "AI Product Building" },
+  { n: "60–70", l: "Agents & Workflows" },
+  { n: `${TOTAL_PRODUCTS}+`, l: "AI Products Built" },
+  { n: "21", l: "Team Led at PIBM" },
+  { n: "100/100", l: "Agentic Readiness" },
 ];
 
-/* ── Bits ─────────────────────────────────────────────────────────────── */
-
-/**
- * A project name that links to its page on this site where one exists, and to
- * the live product where it doesn't. Half the point of publishing the résumé as
- * a page rather than a PDF is that every product becomes a real internal link.
- */
 function ProjectName({ project }: { project: ResumeProject }) {
   if (project.href) return <Link href={project.href}>{project.name}</Link>;
   if (project.external) {
@@ -215,18 +185,11 @@ function ProjectName({ project }: { project: ResumeProject }) {
   return <>{project.name}</>;
 }
 
-function Eyebrow({ index, children }: { index: string; children: React.ReactNode }) {
-  return (
-    <p className="rz-eyebrow">
-      {index} / {children}
-    </p>
-  );
-}
-
-/** The three skill columns shift register left to right, warm to cool. */
-const SKILL_TONE = ["rz-skill--warm", "rz-skill--mid", "rz-skill--cool"];
-
 export default function ResumePage() {
+  const oxford = education[0];
+  const otherDegrees = education.slice(1);
+  const buildathon = achievements[0];
+
   return (
     <MotionProvider>
       {[
@@ -245,122 +208,123 @@ export default function ResumePage() {
       <Navigation />
 
       <main className="rz">
-        {/* ── Masthead ──────────────────────────────────────────────────── */}
+        {/* ── Masthead (Full-Width Centered Editorial — Zero Dead Gutter) ── */}
         <header id="tour-resume-top" className="rz-mast sd-banner-host">
           <BannerArt seed="/resume" accent="#b4472a" variant="paper" />
           <div className="rz-shell">
-            {/* Above the eyebrow, not between it and the name. A breadcrumb is
-                the first thing in a document — dropping it after the kicker put
-                it in the middle of the masthead, reading as a stray line rather
-                than as navigation. */}
             <Breadcrumbs
               trail={[{ label: "Résumé", href: "/resume" }]}
               variant="paper"
-              className="mb-7"
+              className="mb-6"
             />
 
-            <p className="rz-eyebrow" style={{ color: "var(--clay)" }}>
-              Résumé — {identity.targeting}
-            </p>
+            <div className="rz-mast-grid">
+              <div className="rz-mast-identity">
+                <p className="rz-eyebrow rz-eyebrow--clay">
+                  Résumé · Updated {RESUME_UPDATED_LABEL} · {identity.targeting}
+                </p>
 
-            <h1 className="rz-name">
-              Suman
-              <br />
-              Debnath
-            </h1>
+                <h1 className="rz-name">Suman Debnath</h1>
 
-            <p className="rz-role">
-              Senior Brand Marketing <em>&</em> AI Product Marketing Leader
-            </p>
+                <p className="rz-role">
+                  Senior Brand Marketing <em>&amp;</em> AI Product Marketing Leader
+                </p>
 
-            {/* The extractable answer to "what is Suman Debnath's experience?".
-                A résumé is a document a machine finds hard to summarise — dates,
-                bullets and org names with no sentence tying them together — so
-                this states the shape of it once, in prose, before the record
-                itself begins. It is the same 40–60 word device as /about and
-                /profile; see AEO_PLAYBOOK §3.1b. */}
-            <p className="rz-answer">{ANSWER}</p>
+                <div className="rz-contact">
+                  <a href={`mailto:${identity.email}`}>{identity.email}</a>
+                  <span className="sep" aria-hidden>·</span>
+                  <span>{identity.location}</span>
+                  <span className="sep" aria-hidden>·</span>
+                  <span>{identity.availability}</span>
+                  <span className="sep" aria-hidden>·</span>
+                  <span>{identity.noticePeriod} notice</span>
+                </div>
 
-            <div className="rz-contact">
-              <span className="sep">·</span>
-              <a href={`mailto:${identity.email}`}>{identity.email}</a>
-              <span className="sep">·</span>
-              <span>{identity.location}</span>
-              <span className="sep">·</span>
-              <span>{identity.availability}</span>
-              <span className="sep">·</span>
-              <span>{identity.noticePeriod} notice</span>
+                <div className="rz-actions">
+                  <a href={RESUME_PDF} download className="rz-btn rz-btn-solid">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden
+                    >
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Download PDF
+                  </a>
+                  <CareerModeButton variant="paper" />
+                  <Link href="/ar/video-resume" className="rz-btn rz-btn-ghost">
+                    AR Video Résumé ↗
+                  </Link>
+                  <Link href="/contact" className="rz-btn rz-btn-ghost">
+                    Get in touch
+                  </Link>
+                </div>
+              </div>
+
+              {/* Extractable AEO answer card (identical to QAPage acceptedAnswer.text) */}
+              <div className="rz-snapshot-card">
+                <p className="rz-eyebrow rz-eyebrow--clay">Executive Snapshot</p>
+                <p className="rz-answer">{ANSWER}</p>
+                <div className="rz-snapshot-foot">
+                  <Link href="/experience" className="rz-inline-link">
+                    Marketing scale in numbers →
+                  </Link>
+                  <Link href="/projects" className="rz-inline-link">
+                    Explore {TOTAL_PRODUCTS}+ systems →
+                  </Link>
+                </div>
+              </div>
             </div>
 
-            <div className="rz-actions">
-              <a href={RESUME_PDF} download className="rz-btn rz-btn-solid">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                Download PDF
-              </a>
-              {/* The same résumé, as a one-page game on its own domain. */}
-              <CareerModeButton variant="paper" />
-              <Link href="/contact" className="rz-btn rz-btn-ghost">
-                Get in touch
-              </Link>
-              <Link href="/projects" className="rz-btn rz-btn-ghost">
-                See the systems
-              </Link>
-            </div>
-
-            <div className="rz-ticker">
-              {TICKER.map((t) => (
-                <div key={t.l} className="rz-tick">
-                  <p className="rz-tick-n">{t.n}</p>
-                  <p className="rz-tick-l">{t.l}</p>
+            {/* 6-KPI Executive Strip */}
+            <div className="rz-kpis" aria-label="Career scale highlights">
+              {KPIS.map((k) => (
+                <div key={k.l} className="rz-kpi">
+                  <p className="rz-kpi-n">{k.n}</p>
+                  <p className="rz-kpi-l">{k.l}</p>
                 </div>
               ))}
             </div>
-
-            <p className="rz-updated">Last updated: {RESUME_UPDATED_LABEL}</p>
           </div>
         </header>
 
-        {/* ── 01 · Who I am ─────────────────────────────────────────────── */}
-        <section className="rz-warm">
-          <div className="rz-shell">
-            <Eyebrow index="01">Positioning</Eyebrow>
-            <h2 className="rz-h2">Who I am &amp; the value I bring</h2>
-            <p className="rz-lede">{summary}</p>
+        {/* ── Sticky Editorial Underline Navigation (Zero Scrollbar) ────── */}
+        <ResumeSectionNav orcid={identity.orcid} orcidHref={identity.orcidHref} />
 
-            <p className="rz-eyebrow" style={{ color: "var(--clay)", marginTop: "3rem" }}>
-              Targeting
-            </p>
-            <ul
-              className="rz-skill rz-skill--warm"
-              style={{ padding: 0, background: "transparent", marginTop: "1.25rem", display: "flex", flexWrap: "wrap", gap: "0.4rem", listStyle: "none" }}
-            >
-              {targetRoles.map((role) => (
-                <li key={role} style={{ fontFamily: "var(--font-manrope), sans-serif", fontSize: "12.5px", padding: "0.32rem 0.7rem", borderRadius: "999px", border: "1px solid var(--rule-warm)", background: "rgba(255,255,255,0.45)", color: "var(--ink-soft)" }}>
-                  {role}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* ── 02 · Core skills ──────────────────────────────────────────── */}
-        <section className="rz-warm">
+        {/* ── Positioning, Thesis & Core Capability Matrix ──────────────── */}
+        <section className="rz-band rz-band--soft">
           <div className="rz-shell">
-            <Eyebrow index="02">Capability</Eyebrow>
-            <h2 className="rz-h2">Core skills</h2>
-          </div>
-          {/* Full-bleed, because the third column is already the other register
-              and a contained card would read as decoration rather than a shift. */}
-          <div className="rz-shell" style={{ marginTop: 0 }}>
-            <div className="rz-skills">
-              {coreSkills.map((group, i) => (
-                <div key={group.group} className={`rz-skill ${SKILL_TONE[i] ?? SKILL_TONE[0]}`}>
+            <div className="rz-pos-grid">
+              <div>
+                <p className="rz-eyebrow rz-eyebrow--clay">Positioning</p>
+                <h2 className="rz-h2">Who I am &amp; the value I bring</h2>
+                <p className="rz-lede">{summary}</p>
+              </div>
+              <div className="rz-target-box">
+                <p className="rz-eyebrow rz-eyebrow--clay">Targeting Roles</p>
+                <ul className="rz-pill-list">
+                  {targetRoles.map((role) => (
+                    <li key={role} className="rz-pill">
+                      {role}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="rz-skills-grid">
+              {coreSkills.map((group) => (
+                <div key={group.group} className="rz-skill-card">
                   <h3>{group.group}</h3>
-                  <ul>
+                  <ul className="rz-skill-tags">
                     {group.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -371,83 +335,321 @@ export default function ResumePage() {
           </div>
         </section>
 
-        {/* ── 03 · Experience ───────────────────────────────────────────── */}
-        <section className="rz-warm">
+        {/* ── 01 · Built Solo: Agentic AI, Digital Marketing & Search ───── */}
+        <section id="solo-ai" className="rz-band">
           <div className="rz-shell">
-            <Eyebrow index="03">Track record</Eyebrow>
-            <h2 className="rz-h2">Professional experience</h2>
+            <div className="rz-sec-head">
+              <div>
+                <p className="rz-eyebrow rz-eyebrow--forest">01 / Built Solo (2024–2027)</p>
+                <h2 className="rz-h2">Agentic AI, Digital Marketing &amp; Search Systems</h2>
+              </div>
+              <p className="rz-sec-note">{projectsPreamble}</p>
+            </div>
 
-            {experience.map((role) => (
-              <article key={`${role.title}-${role.org}`} className="rz-role-block">
-                <div className="rz-role-head">
-                  <h3 className="rz-role-title">{role.title}</h3>
-                  <p className="rz-role-when">{role.period}</p>
-                </div>
-                <p className="rz-role-org">
-                  {role.org} · {role.location}
-                </p>
-                <ul className="rz-bullets">
-                  {role.bullets.map((b) => (
-                    <li key={b.text} className="rz-bullet">
-                      {b.label && <b>{b.label}</b>}
-                      <p>{b.text}</p>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+            <SoloAiPillarsGrid pillars={soloAiPillars} />
+          </div>
+        </section>
+
+        {/* ── 02 · Professional Experience & PIBM Enterprise AI Builds ──── */}
+        <section id="experience" className="rz-band rz-band--soft">
+          <div className="rz-shell">
+            <div className="rz-sec-head">
+              <div>
+                <p className="rz-eyebrow rz-eyebrow--clay">02 / Track Record</p>
+                <h2 className="rz-h2">Professional Experience &amp; Institutional AI Impact</h2>
+              </div>
+              <Link href="/experience" className="rz-btn rz-btn-ghost">
+                Full operational scale →
+              </Link>
+            </div>
+
+            <div className="rz-roles">
+              {experience.map((role) => (
+                <article key={`${role.title}-${role.org}`} className="rz-role-card">
+                  <div className="rz-role-top">
+                    <div>
+                      <div className="rz-role-badges">
+                        {role.current && <span className="rz-badge rz-badge--live">Current Role</span>}
+                        <span className="rz-role-when">{role.period}</span>
+                      </div>
+                      <h3 className="rz-role-title">{role.title}</h3>
+                      <p className="rz-role-org">
+                        {role.org} · {role.location}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Highlighted Internal Enterprise AI Systems Built at PIBM */}
+                  {role.enterpriseBuilds && role.enterpriseBuilds.length > 0 && (
+                    <div className="rz-enterprise-block">
+                      <div className="rz-enterprise-head">
+                        <div>
+                          <p className="rz-eyebrow rz-eyebrow--clay">
+                            Highlighted AI Works Built &amp; Shipped at PIBM
+                          </p>
+                          <h4 className="rz-enterprise-h">
+                            Two internal AI systems built from scratch — used every day by PIBM teams
+                          </h4>
+                        </div>
+                        <span className="rz-badge rz-badge--forest">Daily Production Use</span>
+                      </div>
+
+                      <div className="rz-enterprise-grid">
+                        {role.enterpriseBuilds.map((eb) => (
+                          <div key={eb.name} className="rz-enterprise-card">
+                            <div className="rz-enterprise-card-top">
+                              <span className="rz-enterprise-tag">{eb.tag}</span>
+                              <span className="rz-enterprise-use">{eb.usageBadge}</span>
+                            </div>
+
+                            <h5 className="rz-enterprise-name">{eb.name}</h5>
+
+                            <dl className="rz-enterprise-dl">
+                              <div>
+                                <dt>Problem Solved</dt>
+                                <dd>{eb.problem}</dd>
+                              </div>
+                              <div>
+                                <dt>What It Delivers</dt>
+                                <dd>{eb.solution}</dd>
+                              </div>
+                              <div className="rz-enterprise-time">
+                                <dt>Time Saved</dt>
+                                <dd>{eb.timeSaved}</dd>
+                              </div>
+                            </dl>
+
+                            <ul className="rz-enterprise-metrics">
+                              {eb.impactMetrics.map((m) => (
+                                <li key={m}>{m}</li>
+                              ))}
+                            </ul>
+
+                            <div className="rz-enterprise-foot">
+                              <a
+                                href={eb.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="rz-enterprise-link"
+                              >
+                                {eb.urlLabel} <span aria-hidden>↗</span>
+                              </a>
+                              {eb.accessNote && (
+                                <span className="rz-enterprise-note">{eb.accessNote}</span>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* All Core Leadership & Marketing KRAs */}
+                  <ul className="rz-bullets">
+                    {role.bullets.map((b) => (
+                      <li key={b.text} className="rz-bullet">
+                        {b.label && <b>{b.label}</b>}
+                        <p>{b.text}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
 
             <div className="rz-earlier">
               <b>Earlier experience</b>
-              {earlierExperience}
+              <span>{earlierExperience}</span>
             </div>
           </div>
         </section>
 
-        {/* ── The seam ──────────────────────────────────────────────────────
-            The document pivots here: everything above is what he did inside
-            companies, everything below is what he built alone. The résumé's
-            own thesis sentence is set twice at identical coordinates and cut
-            along complementary halves of one diagonal, so the words carry
-            across the divide rather than stopping at it. */}
-        <div className="rz-seam">
-          {/* Establishes the section's height; the quote is layered over it. */}
-          <div className="rz-shell rz-seam-inner">
-            <p className="rz-seam-note">
-              Below this line: built alone, start to finish
-            </p>
-          </div>
-
-          {/* Two copies at identical coordinates, cut along complementary
-              halves of the one diagonal. Only the second is read aloud. */}
-          <div className="rz-quote-stack">
-            <div className="rz-quote rz-quote--under" aria-hidden="true">
-              <div className="rz-quote-wrap">
-                <p>
-                  &hellip;it is someone who understands <em>both</em> from the inside.
-                </p>
+        {/* ── 03 · Verified Recognition (links to /achievements for full proofs) ─ */}
+        {buildathon && (
+          <section id="achievements" className="rz-band">
+            <div className="rz-shell">
+              <div className="rz-sec-head">
+                <div>
+                  <p className="rz-eyebrow rz-eyebrow--ochre">03 / Verified Recognition</p>
+                  <h2 className="rz-h2">Recognition &amp; Prototype Shipper Milestones</h2>
+                </div>
+                <div className="rz-head-actions">
+                  {buildathon.profile && (
+                    <a
+                      href={buildathon.profile.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rz-btn rz-btn-ghost"
+                    >
+                      {buildathon.profile.label} ↗
+                    </a>
+                  )}
+                  <Link href="/achievements" className="rz-btn rz-btn-ghost">
+                    Inspect certificate proofs →
+                  </Link>
+                </div>
               </div>
-            </div>
-            <div className="rz-quote rz-quote--over">
-              <div className="rz-quote-wrap">
-                <p>
-                  &hellip;it is someone who understands <em>both</em> from the inside.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        {/* ── 04 · AI products ──────────────────────────────────────────── */}
-        <section id="products" className="rz-dark">
+              <p className="rz-ach-sub">
+                <strong>
+                  {buildathon.title} ({buildathon.edition})
+                </strong>{" "}
+                · {buildathon.issuer}
+                {buildathon.presentation && (
+                  <>
+                    {" "}
+                    · Presented{" "}
+                    <a
+                      href={buildathon.presentation.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rz-inline-link"
+                    >
+                      {buildathon.presentation.project} ↗
+                    </a>{" "}
+                    live at {buildathon.presentation.event}.
+                  </>
+                )}
+              </p>
+
+              {buildathon.milestones && (
+                <div className="rz-milestones">
+                  {buildathon.milestones.map((m) => (
+                    <a
+                      key={m.id}
+                      href={m.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`rz-milestone${m.featured ? " is-featured" : ""}`}
+                    >
+                      <div className="rz-milestone-badge">
+                        <Image
+                          src={m.image.src}
+                          alt={`${m.label} badge`}
+                          width={m.image.width}
+                          height={m.image.height}
+                          sizes="64px"
+                        />
+                      </div>
+                      <div className="rz-milestone-body">
+                        <div className="rz-milestone-top">
+                          <span className="rz-milestone-label">{m.label}</span>
+                          <span className="rz-milestone-date">{m.dateLabel}</span>
+                        </div>
+                        {m.credentialName && (
+                          <p className="rz-milestone-cred">{m.credentialName}</p>
+                        )}
+                        <span className="rz-milestone-verify">Verify badge ↗</span>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {/* ── 04 · Research, ORCID, Open Weights & Technical Writing ────── */}
+        <section id="research" className="rz-band rz-band--soft">
           <div className="rz-shell">
-            <Eyebrow index="04">Independent / self-initiated</Eyebrow>
-            <h2 className="rz-h2">AI products built</h2>
-            <p className="rz-lede">{projectsPreamble}</p>
+            <div className="rz-sec-head">
+              <div>
+                <p className="rz-eyebrow rz-eyebrow--indigo">04 / Research, Open Weights &amp; Writing</p>
+                <h2 className="rz-h2">Published Dataset, Models &amp; First-Person Engineering Notes</h2>
+              </div>
+            </div>
 
-            <p className="rz-eyebrow" style={{ color: "var(--emerald)", marginTop: "3rem" }}>
-              Flagship projects
-            </p>
+            <div className="rz-research-grid">
+              {/* Card 1: Dark-emerald Zenodo DOI + ORCID author identifier */}
+              <article className="rz-res-card rz-res-card--emerald">
+                <p className="rz-res-kicker">Zenodo Dataset · Persistent DOI</p>
+                <h3 className="rz-res-title">{researchRecord.zenodoTitle}</h3>
+                <p className="rz-res-copy">{researchRecord.zenodoDesc}</p>
+                <div className="rz-res-doi-box">
+                  <span>DOI</span>
+                  <a
+                    href={researchRecord.zenodoHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {researchRecord.zenodoDoi} ↗
+                  </a>
+                </div>
+                <p className="rz-res-orcid">
+                  Research author ID:{" "}
+                  <a
+                    href={identity.orcidHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    ORCID {identity.orcid} ↗
+                  </a>
+                </p>
+              </article>
+
+              {/* Card 2: Hugging Face Open-Weight Models with Benchmark Bars */}
+              <article className="rz-res-card rz-res-card--paper">
+                <div className="rz-res-head-row">
+                  <p className="rz-res-kicker rz-res-kicker--clay">Open-Weight Models</p>
+                  <a
+                    href={researchRecord.huggingFaceHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rz-inline-link"
+                  >
+                    Hugging Face ↗
+                  </a>
+                </div>
+                <h3 className="rz-res-title">Trained &amp; Fine-Tuned Solo</h3>
+                <div className="rz-benchmarks">
+                  {researchRecord.models.map((mod) => (
+                    <div key={mod.name} className="rz-bench">
+                      <div className="rz-bench-top">
+                        <Link href={mod.href} className="rz-bench-name">
+                          {mod.name} →
+                        </Link>
+                        <span className="rz-bench-val">{mod.metric}</span>
+                      </div>
+                      <div className="rz-bench-track" aria-hidden>
+                        <div
+                          className="rz-bench-fill"
+                          style={{ width: `${mod.barPct}%` }}
+                        />
+                      </div>
+                      <p className="rz-bench-meta">
+                        {mod.metricLabel} · {mod.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </article>
+
+              {/* Card 3: Dark-ink Technical Notebook */}
+              <article className="rz-res-card rz-res-card--ink">
+                <p className="rz-res-kicker rz-res-kicker--amber">Field Notebook</p>
+                <p className="rz-res-big">{researchRecord.notebookCount}</p>
+                <h3 className="rz-res-title">Published Technical &amp; AI-Builder Essays</h3>
+                <p className="rz-res-copy">{researchRecord.notebookSummary}</p>
+                <Link href={researchRecord.notebookHref} className="rz-res-cta">
+                  Read the Notebook →
+                </Link>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 05 · Complete Shipped Systems & Flagship Dossiers ─────────── */}
+        <section id="products" className="rz-band">
+          <div className="rz-shell">
+            <div className="rz-sec-head">
+              <div>
+                <p className="rz-eyebrow rz-eyebrow--forest">05 / Complete Portfolio Record</p>
+                <h2 className="rz-h2">Flagship &amp; Shipped AI Systems ({TOTAL_PRODUCTS})</h2>
+              </div>
+              <Link href="/projects" className="rz-btn rz-btn-ghost">
+                Open full archive →
+              </Link>
+            </div>
 
             <div className="rz-flagships">
               {flagshipProjects.map((project) => (
@@ -458,41 +660,41 @@ export default function ResumePage() {
                     </h3>
                     {project.status && (
                       <span
-                        className={`rz-status ${
+                        className={`rz-badge ${
                           project.status.toLowerCase() === "live"
-                            ? "rz-status--live"
-                            : "rz-status--testing"
+                            ? "rz-badge--live"
+                            : "rz-badge--testing"
                         }`}
                       >
                         {project.status}
                       </span>
                     )}
                   </div>
-                  <div className="rz-kv">
+                  <dl className="rz-kv">
                     {project.problem && (
                       <div className="rz-kv-row">
-                        <span className="rz-kv-k">Problem</span>
-                        <p className="rz-kv-v">{project.problem}</p>
+                        <dt>Problem</dt>
+                        <dd>{project.problem}</dd>
                       </div>
                     )}
-                    <div className="rz-kv-row rz-kv-row--built">
-                      <span className="rz-kv-k">Built</span>
-                      <p className="rz-kv-v">{project.built}</p>
+                    <div className="rz-kv-row">
+                      <dt>Built</dt>
+                      <dd>{project.built}</dd>
                     </div>
-                  </div>
+                  </dl>
                 </article>
               ))}
             </div>
 
-            <p className="rz-eyebrow" style={{ color: "var(--cyan)", marginTop: "3.5rem" }}>
-              Additional projects
+            <p className="rz-eyebrow rz-eyebrow--clay" style={{ marginTop: "2.5rem" }}>
+              Additional Shipped Products, Agents &amp; Tools ({additionalProjects.length})
             </p>
 
             <ol className="rz-index">
               {additionalProjects.map((project, i) => (
-                <li key={project.name}>
-                  <div className="rz-idx">
-                    <span className="rz-idx-n">{String(i + 1).padStart(2, "0")}</span>
+                <li key={project.name} className="rz-idx">
+                  <span className="rz-idx-n">{String(i + 1).padStart(2, "0")}</span>
+                  <div className="rz-idx-body">
                     <h3 className="rz-idx-name">
                       <ProjectName project={project} />
                     </h3>
@@ -501,43 +703,69 @@ export default function ResumePage() {
                 </li>
               ))}
             </ol>
+
+            {/* Beyond the two-page PDF */}
+            <div className="rz-beyond-box">
+              <p className="rz-eyebrow rz-eyebrow--clay">Not on the Two-Page PDF</p>
+              <div className="rz-cards">
+                {beyondTheResume.map((item) => (
+                  <Link key={item.name} href={item.href!} className="rz-card">
+                    <span className="rz-card-t">
+                      {item.name}
+                      <span aria-hidden>→</span>
+                    </span>
+                    <span className="rz-card-d">{item.built}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* ── 05 · Education ────────────────────────────────────────────── */}
-        {/* The converged register. Both halves are already present in this
-            section of the résumé itself — Oxford's Generative & Agentic AI sits
-            directly above an English Honours degree — so neither typeface wins. */}
-        <section className="rz-soil">
+        {/* ── 06 · Education & 25+ Verified Certifications ──────────────── */}
+        <section id="credentials" className="rz-band rz-band--soft">
           <div className="rz-shell">
-            <Eyebrow index="05">Foundations</Eyebrow>
-            <h2 className="rz-h2">Education</h2>
-            <ul className="rz-edu">
-              {education.map((entry) => (
-                <li key={entry.qualification}>
-                  <div>
-                    <p className="rz-edu-q">{entry.qualification}</p>
-                    <p className="rz-edu-i">{entry.institution}</p>
-                  </div>
-                  <p className="rz-edu-y">{entry.period}</p>
+            <div className="rz-sec-head">
+              <div>
+                <p className="rz-eyebrow rz-eyebrow--clay">06 / Foundations &amp; Continuous Learning</p>
+                <h2 className="rz-h2">Education &amp; Verified Credentials</h2>
+              </div>
+              <Link href="/learnings" className="rz-btn rz-btn-ghost">
+                All 25+ certificate PDFs →
+              </Link>
+            </div>
+
+            {/* Full-width dark-ink Oxford Saïd Business School featured banner */}
+            {oxford && (
+              <div className="rz-oxford-banner">
+                <div>
+                  <p className="rz-eyebrow rz-eyebrow--amber">Executive AI Programme</p>
+                  <h3 className="rz-oxford-q">{oxford.qualification}</h3>
+                  <p className="rz-oxford-i">{oxford.institution}</p>
+                </div>
+                <span className="rz-oxford-y">{oxford.period}</span>
+              </div>
+            )}
+
+            {/* Degrees row */}
+            <ul className="rz-edu-grid">
+              {otherDegrees.map((entry) => (
+                <li key={entry.qualification} className="rz-edu-card">
+                  <span className="rz-edu-y">{entry.period}</span>
+                  <p className="rz-edu-q">{entry.qualification}</p>
+                  <p className="rz-edu-i">{entry.institution}</p>
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
 
-        {/* ── 06 · Continuous learning ──────────────────────────────────── */}
-        <section className="rz-soil" style={{ paddingTop: 0 }}>
-          <div className="rz-shell">
-            <Eyebrow index="06">Continuous learning</Eyebrow>
-            <h2 className="rz-h2">Certifications</h2>
-            <div className="rz-certs">
+            {/* Balanced 2×2 Issuer Credential Cards */}
+            <div className="rz-certs-grid">
               {certifications.map((group) => (
-                <div key={group.issuer} className="rz-cert">
-                  <h3>
-                    {group.issuer}
+                <div key={group.issuer} className="rz-cert-card">
+                  <div className="rz-cert-head">
+                    <h3>{group.issuer}</h3>
                     {group.period && <span>{group.period}</span>}
-                  </h3>
+                  </div>
                   <ul>
                     {group.items.map((item) => (
                       <li key={item}>{item}</li>
@@ -547,59 +775,23 @@ export default function ResumePage() {
               ))}
             </div>
 
-            {/* The foot of the document — the last line before the page stops
-                being a résumé. An ORCID is an identifier, not an achievement,
-                so it sits here as a flat address rather than in the list above
-                it: free to register, no assessor, nothing earned. What it does
-                carry is the Zenodo dataset DOI, which is bound to this iD — so
-                it is the line that says the published artifact belongs to this
-                Suman Debnath. lib/resume.ts owns the value. */}
+            {/* Flat author-block ORCID line at the foot of the résumé record */}
             <p className="rz-orcid">
-              ORCID{" "}
+              Research Author Identifier · ORCID{" "}
               <a href={identity.orcidHref} target="_blank" rel="noopener noreferrer">
                 {identity.orcid}
-              </a>
+              </a>{" "}
+              · Last updated {RESUME_UPDATED_LABEL}
             </p>
           </div>
         </section>
 
-        {/* ── Beyond the résumé ─────────────────────────────────────────── */}
-        {/* Marked as an addition rather than blended in — the document above is
-            the document, and this is not part of it. */}
-        <section className="rz-beyond">
-          <div className="rz-shell">
-            <p className="rz-eyebrow" style={{ color: "var(--clay)" }}>
-              Not on the PDF
-            </p>
-            <h2 className="rz-h2">What two pages didn&apos;t have room for</h2>
-            <p className="rz-beyond-note">
-              ↓ Everything above is the résumé, verbatim. This part isn&apos;t.
-            </p>
-            <div className="rz-cards">
-              {beyondTheResume.map((project) => (
-                <Link key={project.name} href={project.href!} className="rz-card">
-                  <span className="rz-card-t">
-                    {project.name}
-                    <span aria-hidden>→</span>
-                  </span>
-                  <span className="rz-card-d">{project.built}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── The story under the document ──────────────────────────────── */}
-        {/* Placed here on purpose: by this point the reader has the whole record
-            and none of the reason for it. The résumé cannot carry that, because
-            a résumé is a list of outcomes with every wrong turn edited out — and
-            the wrong turns are the story. So it gets its own page, and this is
-            the door. */}
-        <section className="rz-journey">
+        {/* ── The Story Underneath the Résumé ───────────────────────────── */}
+        <section className="rz-band rz-journey-band">
           <div className="rz-shell">
             <Link href="/journey" className="rz-journey-card">
               <span className="rz-journey-copy">
-                <span className="rz-journey-eyebrow">The long version</span>
+                <span className="rz-eyebrow rz-eyebrow--clay">The long version</span>
                 <span className="rz-journey-h">
                   Something you won&apos;t find in my resume.
                 </span>
@@ -615,14 +807,10 @@ export default function ResumePage() {
                   <span aria-hidden>→</span>
                 </span>
                 <span className="rz-journey-meta">
-                  16 chapters · interactive · about 8 minutes · a plain-text version
-                  is on the page
+                  16 chapters · interactive · zero gates · plain-text version included
                 </span>
               </span>
 
-              {/* The opening drawing, given its own column. It was a CSS
-                  background before, which put the figure and the horizon straight
-                  through the headline and the paragraph. */}
               <span className="rz-journey-art" aria-hidden="true">
                 <Image
                   src="/journey-art/prologue.png"
@@ -636,7 +824,7 @@ export default function ResumePage() {
           </div>
         </section>
 
-        {/* ── Closing ───────────────────────────────────────────────────── */}
+        {/* ── Closing Dark Band (bridges cleanly into dark RelatedPages & Contact) */}
         <section className="rz-cta">
           <div className="rz-shell">
             <h2>Read it, or talk to it.</h2>
@@ -646,13 +834,13 @@ export default function ResumePage() {
               a conversation.
             </p>
             <div className="rz-actions">
-              <Link href="/contact" className="rz-btn rz-btn-solid">
+              <Link href="/contact" className="rz-btn rz-btn-light">
                 Start a conversation
               </Link>
-              <a href={RESUME_PDF} download className="rz-btn rz-btn-ghost">
+              <a href={RESUME_PDF} download className="rz-btn rz-btn-dark-ghost">
                 Download the PDF
               </a>
-              <Link href="/learnings" className="rz-btn rz-btn-ghost">
+              <Link href="/learnings" className="rz-btn rz-btn-dark-ghost">
                 See the certificates
               </Link>
             </div>
@@ -660,10 +848,6 @@ export default function ResumePage() {
         </section>
       </main>
 
-      {/* Dark, not paper. /resume opens on paper and deliberately turns dark for
-          its second half — the "Read it, or talk to it" close is already on the
-          void palette, so the paper variant would put a cream band between two
-          dark sections. Match what precedes the block, not the page's opening. */}
       <RelatedPages href="/resume" />
       <Contact />
     </MotionProvider>

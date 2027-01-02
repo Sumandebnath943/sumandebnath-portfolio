@@ -65,22 +65,6 @@ const articleJsonLd = {
 
 export default function JourneyPage() {
   return (
-    /*
-      MotionProvider is NOT optional, and its absence was the bug that made this
-      page look like it had no navbar and no footer.
-
-      This was the only page on the site rendering <Navigation /> outside a
-      MotionProvider. Both `Navigation` and `Contact` animate with `m.*`, and `m`
-      takes its animation features from `LazyMotion` **through context**. With no
-      provider the features never load, `animate` never runs, and the element
-      sits on its `initial` value forever — for the nav that is
-      `{ y: -20, opacity: 0 }`, i.e. invisible.
-
-      Nothing errors. The markup is all there and a crawler reads it fine, which
-      is why the page tested clean on every structural check while being visibly
-      broken. Exactly the failure already recorded in app/layout.tsx for
-      CommandPalette and SiteTour — same cause, different victim.
-    */
     <MotionProvider>
       <script
         type="application/ld+json"
@@ -88,28 +72,31 @@ export default function JourneyPage() {
       />
       <Navigation />
       <main className="jr">
+        {/* Compact horizontal editorial masthead: preserves 100% of visible
+            Breadcrumbs, h1, and JOURNEY_DECK for AEO/SEO/GEO while keeping the
+            full living architectural stage + story + controls above the fold. */}
         <header className="jr-mast sd-banner-host">
           <BannerArt seed="/journey" accent="#b4472a" variant="paper" />
-          <Breadcrumbs
-            trail={[{ label: "The Journey", href: "/journey" }]}
-            variant="paper"
-            className="mb-6"
-          />
-          <p className="jr-eyebrow">Suman Debnath · the long version</p>
-          <h1>{JOURNEY_TITLE}</h1>
-          <p className="jr-deck">{JOURNEY_DECK}</p>
+          <div className="jr-mast-inner">
+            <div className="jr-mast-left">
+              <Breadcrumbs
+                trail={[{ label: "The Journey", href: "/journey" }]}
+                variant="paper"
+                className="mb-1.5"
+              />
+              <h1>{JOURNEY_TITLE}</h1>
+            </div>
+            <p className="jr-deck">{JOURNEY_DECK}</p>
+          </div>
         </header>
 
         <JourneyStage />
 
         {/*
           The whole story again, as plain prose, rendered on the server.
-
-          This is not a fallback bolted on afterwards — it is the reason the
-          interactive version is allowed to exist. Search engines, AI crawlers
-          and screen readers all get every word without operating a single
-          control, and a recruiter who does not want to play a story can read
-          it in two minutes instead.
+          Search engines, AI crawlers and screen readers get every word without
+          operating a single control, and a recruiter who wants to skim can
+          read the full story in two minutes.
         */}
         <details className="jr-transcript">
           <summary>
@@ -142,8 +129,6 @@ export default function JourneyPage() {
         </details>
       </main>
 
-      {/* Both in the paper register — this page is cream and ink throughout, and
-          the dark closing would read as the page having been cut off. */}
       <RelatedPages href="/journey" variant="paper" surface="#ece4d6" />
       <Contact variant="light" />
     </MotionProvider>
